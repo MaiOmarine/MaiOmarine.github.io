@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<!-- © 2026 Mai Omarine. All rights reserved. Concept project, not an official school website. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schoul Gaasperech – Parents’ hub (concept)</title>
+<meta name="claude:search" content="A concept website homepage for a primary school in Gasperich, Luxembourg, in English, French and German. Dark hero with colourful pebble shapes, parent toolkit tiles, the four school cycles by age, a filterable news section and a contact block. Also known as a school parent portal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1c3f;--paper:#fdfaf6;--card:#fff;--muted:#4d5878;--line:#e3ddd6;--orange:#8a5650;--orange-t:#f5ebe9;--violet:#2b3a77;--violet-t:#e9ecf7;--teal:#4a6670;--teal-t:#e4edef;--coral:#9c4f55;--coral-t:#f6e6e7;--blue:#2b3a77;--blue-t:#e9ecf7;--sun:#7a5d20;--sun-t:#f4ecd8;--hl:#f4eeea;--mi:#0f1c3f;--g1:#0f1c3f;--g2:#1d2f72;--nv:#0f1c3f;--nv2:#1d2f72;--gold:#c69491;--gold-d:#8a5650;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3eee9;--paper:#0d1530;--card:#141f45;--muted:#b3bad6;--line:#2b3763;--orange:#d9a9a5;--orange-t:#2e2230;--violet:#aeb9ff;--violet-t:#1c2756;--teal:#93c3cf;--teal-t:#17303a;--coral:#eaa3a9;--coral-t:#38202c;--blue:#aeb9ff;--blue-t:#1c2756;--sun:#dfbc6e;--sun-t:#33290f;--hl:#1c2756;--mi:#3a3f35;--g1:#08102b;--g2:#111b4a;--nv:#08102b;--nv2:#111b4a;--gold:#c69491;--gold-d:#d9a9a5}}
+:root[data-theme="dark"]{--ink:#f3eee9;--paper:#0d1530;--card:#141f45;--muted:#b3bad6;--line:#2b3763;--orange:#d9a9a5;--orange-t:#2e2230;--violet:#aeb9ff;--violet-t:#1c2756;--teal:#93c3cf;--teal-t:#17303a;--coral:#eaa3a9;--coral-t:#38202c;--blue:#aeb9ff;--blue-t:#1c2756;--sun:#dfbc6e;--sun-t:#33290f;--hl:#1c2756;--mi:#3a3f35;--g1:#08102b;--g2:#111b4a;--nv:#08102b;--nv2:#111b4a;--gold:#c69491;--gold-d:#d9a9a5}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.08;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.util{background:var(--violet-t);color:var(--ink);font-size:.92rem}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;min-height:46px}
+.util nav{display:flex;gap:18px;flex-wrap:wrap}.util a{text-decoration:none;opacity:.9}.util a:hover{text-decoration:underline}
+.lang{position:relative}
+.gl{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:2px;border:2px solid var(--muted);background:transparent;color:var(--ink);font:700 .88rem "Nunito Sans",sans-serif;cursor:pointer}
+.gl svg{width:20px;height:20px}
+.lm{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:6px;z-index:20}
+.lm[hidden]{display:none}
+.lm button{display:block;width:100%;text-align:left;min-height:44px;padding:0 14px;border:0;background:transparent;color:inherit;font:700 1rem "Nunito Sans",sans-serif;border-radius:2px;cursor:pointer}
+.lm button:hover{background:var(--line)}
+.lm button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lm a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:2px;font-weight:700;color:inherit;opacity:1}
+.lm a:hover{background:var(--line);text-decoration:none}
+.util .wrap{justify-content:flex-end;gap:8px}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-top:10px;padding-bottom:10px}
+.logo{background:#fff;border-radius:2px;padding:5px 12px;display:inline-flex;border:1px solid var(--line)}
+.logo img{height:42px;width:auto;display:block}
+.mnav{display:flex;gap:22px;font-weight:700;overflow-x:auto;white-space:nowrap;order:3;width:100%}.mnav a{display:inline-flex;align-items:center;min-height:44px}#pq{color:inherit}#pq:hover,#pq:focus-visible,#pq:active{color:var(--orange)}.mnav a{text-decoration:none}.mnav a:hover{color:var(--orange)}
+@media(min-width:820px){.mnav{order:0;width:auto;overflow:visible}}
+.btn{text-decoration:none;font-weight:700;background:var(--orange);color:#fff;padding:10px 22px;border-radius:2px;min-height:44px;display:inline-flex;align-items:center;border:2px solid var(--orange)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#2a1205}}
+:root[data-theme="dark"] .btn:not(.ghost){color:#2a1205}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--violet-t) 0%,var(--coral-t) 55%,var(--orange-t) 100%);color:var(--ink);padding:84px 0 96px}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-.03em;max-width:19ch}
+.hero .rk{display:inline-block;background:#f5b82e;color:#1b1b48;font-weight:700;font-size:.95rem;padding:6px 14px;border-radius:2px;margin:0 0 18px}
+.hero p{font-size:1.25rem;max-width:46ch;margin:22px 0 32px;color:var(--muted)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.pb{position:absolute;opacity:.92;transition:transform .9s cubic-bezier(.65,0,.35,1),border-radius .9s cubic-bezier(.65,0,.35,1)}
+.p1{width:230px;height:230px;right:-30px;top:30px;background:#c69491;border-radius:50% 50% 50% 8%}
+.p2{width:170px;height:170px;right:210px;top:-50px;background:#961ca0;border-radius:50%}
+.p3{width:200px;height:120px;right:40px;bottom:-30px;background:#7d9094;border-radius:120px 120px 20px 120px}
+.p4{width:120px;height:160px;right:260px;bottom:40px;background:#60665a;border-radius:60px 60px 60px 10px}
+.p5{width:90px;height:90px;right:190px;top:190px;background:#d8a9a4;border-radius:8px 50% 8px 50%}
+.hero.s2 .p1{transform:translate(-90px,50px) rotate(90deg) scale(1.12);border-radius:8% 50% 50% 50%}
+.hero.s2 .p2{transform:translate(120px,150px) scale(.7)}
+.hero.s2 .p3{transform:translate(-130px,-70px) rotate(-18deg);border-radius:20px 120px 120px 120px}
+.hero.s2 .p4{transform:translate(90px,-110px) rotate(35deg) scale(1.15);border-radius:10px 60px 60px 60px}
+.hero.s2 .p5{transform:translate(-70px,-120px) rotate(180deg) scale(1.3);border-radius:50% 8px 50% 8px}
+@media(prefers-reduced-motion:reduce){.pb{transition:none}}
+@media(max-width:700px){.pb{opacity:.35}}
+section{margin-top:72px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:22px;letter-spacing:-.02em}
+.t1{background:var(--orange-t);border-radius:2px}.t2{background:var(--violet-t);border-radius:2px}.t3{background:var(--teal-t);border-radius:2px}.t4{background:var(--blue-t);border-radius:2px}.t5{background:var(--coral-t);border-radius:2px}.t6{background:var(--sun-t);border-radius:2px}
+.t1 h3{color:var(--orange)}.t2 h3{color:var(--violet)}.t3 h3{color:var(--teal)}.t4 h3{color:var(--blue)}.t5 h3{color:var(--coral)}.t6 h3{color:var(--sun)}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:3px solid var(--ink)}
+.cyc article{padding:22px 22px 28px 0;border-bottom:1px solid var(--line)}
+.cyc .age{font:800 3.6rem/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em}
+.cyc article:nth-child(1) .age{color:var(--orange)}.cyc article:nth-child(2) .age{color:var(--violet)}.cyc article:nth-child(3) .age{color:var(--teal)}.cyc article:nth-child(4) .age{color:var(--blue)}
+.cyc h3{font-size:1.25rem;margin:10px 0 4px}.cyc p{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stats div{padding:24px 22px;border-radius:2px;background:var(--card);border:1px solid var(--line)}
+.stats b{display:block;font:800 3.4rem/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;margin-bottom:6px}
+.stats span{color:var(--muted)}
+.stats div:nth-child(1) b{color:var(--orange)}.stats div:nth-child(2) b{color:var(--violet)}.stats div:nth-child(3) b{color:var(--teal)}.stats div:nth-child(4) b{color:var(--coral)}
+.sx{color:var(--muted);font-size:.92rem;margin:14px 0 0}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs button{font:700 1rem "Nunito Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.card i{display:block;height:90px}
+.card div{padding:16px 18px 20px}
+.card small{color:var(--muted);font-weight:700}
+.card h3{font-size:1.15rem;margin-top:6px}
+.contact{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%);color:var(--ink);border-radius:2px;padding:32px 22px;display:grid;grid-template-columns:1fr;gap:24px 40px;font-size:1rem}
+@media(min-width:720px){.contact{padding:44px 40px;grid-template-columns:1fr 1fr}}
+.contact .cth{grid-column:1/-1;font-size:clamp(1.6rem,4vw,2.3rem);margin:0}
+.cc2{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.cc2 h3{font-size:1.15rem;margin:0 0 4px}
+.crow{display:block;margin:0;padding:6px 0;line-height:1.5;color:var(--ink);font-size:1rem;overflow-wrap:anywhere;text-decoration:none}
+a.crow{text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}a.crow:hover{text-decoration-color:currentColor}
+.cc2 .btn{margin-top:8px}
+.contact .btn:not(.ghost){background:#dd8560;border-color:#dd8560;color:#2d3029!important;font-weight:800}
+.contact .btn:not(.ghost):hover{background:#e79a7a;border-color:#e79a7a}
+.contact .btn.ghost{color:var(--ink);border-color:var(--ink)}.contact .btn.ghost:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.contact h2{margin-bottom:10px}
+footer{padding:36px 0 30px;color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}html{scroll-behavior:auto}}
+
+#portal{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#portal[hidden]{display:none}
+#qc{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#qc[hidden]{display:none}
+.kb{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.kb .btn{cursor:pointer;font:700 1rem "Nunito Sans",sans-serif}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.ph .btn,.pcard .btn{cursor:pointer;font:700 1rem "Nunito Sans",sans-serif}
+.pcard{max-width:440px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:32px 28px}
+.pcard label{display:block;font-weight:700;margin:16px 0 6px}
+.pcard input[type=text],.pcard input[type=password]{width:100%;min-height:48px;border-radius:2px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font:inherit}
+.pcard .btn{margin-top:22px;width:100%;justify-content:center}
+.pm{color:var(--muted);font-size:.95rem;margin:14px 0 0}.pe{color:var(--coral);font-weight:700;margin:12px 0 0}
+.pt{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.pt button{font:700 1rem "Nunito Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.pt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pp{max-width:760px}
+.pp h2{margin-bottom:6px}.pp ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.pp li{padding:16px 4px;border-bottom:1px solid var(--line)}
+.pp li label{display:flex;gap:12px;align-items:center;min-height:44px}
+.pp input[type=checkbox]{width:22px;height:22px;accent-color:var(--orange)}
+.pp h3{margin:22px 0 8px;font-size:1.2rem}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pg figure{margin:0;overflow:hidden;color:var(--ink)}
+.pg svg{display:block;width:100%;height:auto;background:#fbfaff}
+.pg figcaption{padding:10px 14px 12px;font-weight:700}
+.cc{display:block;text-decoration:none;color:inherit;height:100%}.cc:hover h3{text-decoration:underline}
+.go{display:inline-block;margin-top:12px;font-weight:700;color:var(--orange)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:700;text-decoration:none}
+.cph{padding:18px 0 10px;border-bottom:3px solid var(--ac)}
+.cph .age{font:800 clamp(4rem,14vw,7.5rem)/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;color:var(--ac)}
+.cph h1{font-size:clamp(2rem,5vw,3rem);margin:8px 0 6px}.cph p{color:var(--muted);margin:0;max-width:52ch;font-size:1.15rem}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:20px 22px}
+.bc b{display:block;font-size:1.1rem}.bc p{margin:6px 0 12px}.bc a:not(.btn){color:var(--blue);font-weight:700}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.cpb h2{margin-top:44px}
+.mo{position:fixed;inset:0;z-index:60;background:rgba(10,10,30,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.mo[hidden]{display:none}
+.mb{background:var(--card);color:var(--ink);border-radius:2px;padding:28px;max-width:380px;width:100%}
+.mb p{color:var(--muted)}.mb .btn{cursor:pointer;font:700 1rem "Nunito Sans",sans-serif}
+button.btn{font:700 1rem "Nunito Sans",sans-serif;cursor:pointer}
+.hn{align-self:center;color:var(--muted);font-weight:700;margin-left:6px}
+.cm{max-height:70vh;overflow-y:auto;overscroll-behavior:contain;position:fixed;right:auto;top:0;left:0;width:min(340px,calc(100vw - 16px));z-index:40;padding:10px}
+.cm .ci{padding:10px 12px;border-radius:2px}.cm .ci b{display:block}.cm .ci small{color:var(--muted)}.cm .ci.nx{background:var(--orange-t)}
+.cm .ch{color:var(--muted);font-size:.85rem;margin:4px 12px 2px}
+.cm .ca{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:700;color:var(--orange);text-decoration:none;border-radius:2px}.cm .ca:hover{background:var(--line)}
+.bd{font-size:.85rem;font-weight:700;padding:4px 12px;border-radius:2px;background:var(--line);white-space:nowrap;align-self:center}.bd.nx{background:var(--orange-t);color:var(--orange)}
+.tl small{display:block;color:var(--muted)}
+.sm{background:var(--mi);color:#fff;border-radius:2px;padding:30px 28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.sm .n{font:800 clamp(3.5rem,12vw,6rem)/1 "Playfair Display",Georgia,serif;color:#f5b82e}.sm p{margin:4px 0 0;color:#e3e1ff}
+.cm a.ci{display:block;text-decoration:none;color:inherit}.cm a.ci:hover{background:var(--line)}
+.as .two{margin-top:18px}.as h3{font-size:1.1rem;margin:0 0 8px}.as .btn{margin-top:18px}
+html.mlock{overflow:hidden}
+.ef label{display:block;font-weight:700;margin:14px 0 6px}
+.ef input,.ef select,.ef textarea{width:100%;min-height:48px;border-radius:2px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px;font:inherit}
+.efr{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:420px){.efr{grid-template-columns:1fr}}
+.ef .btn{margin-top:18px}.ah{margin-top:30px}
+.al{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.al li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.al small{display:block;color:var(--muted)}
+.al .x{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:2px;min-height:44px;padding:0 16px;font:700 .95rem "Nunito Sans",sans-serif;cursor:pointer}
+.fw{overflow-x:auto;margin-top:14px}.ft{width:100%;border-collapse:collapse}.ft th,.ft td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.ft th:first-child,.ft td:first-child{text-align:left;font-weight:700}.ft th{font-size:.82rem;color:var(--muted)}.ft input{width:26px;height:26px;accent-color:var(--orange)}
+.st li{justify-content:flex-start;gap:16px;align-items:flex-start}.st li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange-t);color:var(--orange);display:inline-flex;align-items:center;justify-content:center}.st li span{padding-top:3px}
+.bh::before{content:"← ";margin-right:6px}
+.fl{margin-top:48px}.fl a{font-weight:700;color:var(--blue)}
+.cact{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.cact .btn{flex:1 1 200px;justify-content:center;text-align:center}
+.pcard select{width:100%;min-height:48px;border-radius:2px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font:inherit}
+.pcard label.ck{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:16px}.ck input{width:22px;height:22px;accent-color:var(--orange)}
+#sq{position:fixed;inset:0;z-index:55;background:var(--paper);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#sq[hidden]{display:none}
+.sqb{max-width:700px;margin:8px auto 60px}
+.sqf{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:0 20px;min-height:58px;margin-top:8px}
+.sqf:focus-within{border-color:var(--violet)}.sqf svg{width:22px;height:22px;flex:none;color:var(--muted)}
+.sqf input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.1rem;color:var(--ink);min-height:54px;outline:0}
+.sqh{margin:22px 0 8px;color:var(--muted);font-weight:700;font-size:.9rem}
+.sqc{display:flex;gap:8px;flex-wrap:wrap}.sqc button{min-height:44px;padding:0 16px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 .95rem "Nunito Sans",sans-serif;cursor:pointer}.sqc button:hover{border-color:var(--violet)}
+.sqn{margin:22px 0 0;color:var(--muted);font-weight:700;font-size:.9rem}
+.sqc[hidden],.sqh[hidden],.sqn[hidden]{display:none}
+.sqr{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.sri{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 18px}.sri:hover,.sri:focus-visible{border-color:var(--violet)}
+.sri small{display:block;color:var(--violet);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.74rem}
+.sri b{display:block;font-size:1.05rem;line-height:1.3}.sri span{display:block;color:var(--muted);font-size:.95rem}
+.sri mark{background:var(--violet-t);color:inherit;border-radius:2px;padding:0 2px}
+.hsr{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 18px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:600 1rem "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
+.hsr:hover,.hsr:focus-visible{border-color:var(--violet)}.hsr svg{width:20px;height:20px;flex:none}
+header.top .wrap.srow{padding-top:0;padding-bottom:10px}
+.util .wrap{justify-content:flex-end}
+
+/* ===== Refined theme: navy + rose gold, serif headings ===== */
+body{background:var(--paper)}
+h1,h2,h3{font-weight:600;letter-spacing:-.005em;line-height:1.15}
+.cyc .age,.stats b,.cph .age,.sm .n{font-weight:600;letter-spacing:0}
+.util{background:var(--nv);color:#fff}.util .gl{border:1px solid rgba(255,255,255,.55);color:#fff}
+header.top{border-bottom:1px solid var(--line)}
+.logo{border-radius:14px;border:1px solid var(--line);padding:6px 14px;background:#fff}
+.mnav a{font-weight:600;letter-spacing:.02em}.mnav a:hover,#pq:hover{color:var(--gold-d)}
+.btn{background:var(--ink);border:1px solid var(--ink);color:#fff;font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:12px 26px}
+.btn:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.hsr{border-radius:0;border:1px solid var(--line);font-weight:600}
+.hero{background:linear-gradient(135deg,var(--nv) 0%,var(--nv2) 100%);color:#fff;padding:112px 0 124px}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23c69491' stroke-width='1.4'><rect x='30' y='30' width='540' height='540'/><rect x='30' y='30' width='540' height='540' transform='rotate(45 300 300)'/><rect x='100' y='100' width='400' height='400'/><rect x='100' y='100' width='400' height='400' transform='rotate(45 300 300)'/><rect x='170' y='170' width='260' height='260'/><rect x='170' y='170' width='260' height='260' transform='rotate(45 300 300)'/><rect x='230' y='230' width='140' height='140'/><rect x='230' y='230' width='140' height='140' transform='rotate(45 300 300)'/><circle cx='300' cy='300' r='290'/><circle cx='300' cy='300' r='150'/><path d='M300 10V590M10 300H590M95 95L505 505M505 95L95 505'/></svg>") no-repeat right -220px center/auto 150%;opacity:.2;pointer-events:none}
+.hero h1{color:#fff;font-weight:600;letter-spacing:-.01em;max-width:20ch}
+.hero .rk{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:0;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;padding:8px 14px}
+.hero p{color:rgba(255,255,255,.84)}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:var(--nv)}.hero .btn:hover{background:#fff;border-color:#fff;color:var(--nv)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}.hero .btn.ghost:hover{background:#fff;color:var(--nv)}
+.hero .hn{color:rgba(255,255,255,.78)}
+.hero .pb{background:transparent;border:1px solid var(--gold);opacity:.6}.hero .p1{background:rgba(198,148,145,.16)}.hero .p4{background:rgba(255,255,255,.07)}
+@media(max-width:700px){.hero .pb{opacity:.3}}
+section{margin-top:104px}
+section>h2{text-align:center;color:var(--gold-d);font-size:clamp(2rem,4.6vw,3.1rem);margin-bottom:40px;letter-spacing:-.01em}
+section>h2::after{content:"";display:block;width:min(260px,52%);height:1px;background:var(--ink);margin:22px auto 0}
+.cyc{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.cyc article{padding:32px 26px 36px;border-bottom:0;border-right:1px solid var(--line)}.cyc article:last-child{border-right:0}
+.cyc article:nth-child(n) .age{color:var(--gold-d)}
+.cyc h3{font-size:1.3rem}
+.stats{gap:0}.stats div{background:transparent;border:0;border-top:1px solid var(--gold-d);border-radius:0;text-align:center;padding:30px 18px}
+.stats div:nth-child(n) b{color:var(--ink)}.stats b{font-size:3.6rem}
+.stats span{color:var(--gold-d);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700}
+.tabs{justify-content:center}.tabs button{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.tabs button[aria-pressed="true"],.pt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card{border-radius:0}.card i{height:5px}.card i.ni{height:150px;padding:0;background:#0f1c3f;position:relative;overflow:hidden}.card i.ni svg{display:block;width:100%;height:100%}.card div{padding:20px 22px 24px}
+.sf{margin-top:120px;background:linear-gradient(135deg,var(--nv) 0%,var(--nv2) 100%);color:#fff;position:relative;overflow:hidden;padding:72px 0 30px;font-size:1rem}
+.sf::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23c69491' stroke-width='1.4'><rect x='30' y='30' width='540' height='540'/><rect x='30' y='30' width='540' height='540' transform='rotate(45 300 300)'/><rect x='100' y='100' width='400' height='400'/><rect x='100' y='100' width='400' height='400' transform='rotate(45 300 300)'/><rect x='170' y='170' width='260' height='260'/><rect x='170' y='170' width='260' height='260' transform='rotate(45 300 300)'/><rect x='230' y='230' width='140' height='140'/><rect x='230' y='230' width='140' height='140' transform='rotate(45 300 300)'/><circle cx='300' cy='300' r='290'/><circle cx='300' cy='300' r='150'/><path d='M300 10V590M10 300H590M95 95L505 505M505 95L95 505'/></svg>") no-repeat right -160px bottom -260px/auto 170%;opacity:.18;pointer-events:none}
+.sf .wrap{position:relative}
+.sfg{display:grid;grid-template-columns:1fr;gap:40px}
+@media(min-width:900px){.sfg{grid-template-columns:1fr 1.25fr 1.25fr}.sfg>div+div{border-left:1px solid rgba(255,255,255,.2);padding-left:44px}}
+.sflg{display:inline-block;background:#fff;padding:10px 16px;border-radius:16px}.sflg img{height:56px;width:auto;display:block}
+.sfd{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;line-height:1.25;margin:22px 0 0;max-width:16ch}
+.sf h3{color:var(--gold);font-size:1.6rem;margin:0 0 16px}
+.sf a{color:#fff;text-decoration:none}.sf a:hover{color:var(--gold)}
+.sfr{display:flex;gap:14px;align-items:flex-start;padding:8px 0;line-height:1.5;overflow-wrap:anywhere}
+.sfr svg{width:22px;height:22px;flex:none;color:var(--gold);margin-top:2px}
+.sf .btn{margin-top:14px}
+.sf .btn.ghost{color:#fff;border-color:var(--gold)}.sf .btn.ghost:hover{background:var(--gold);color:var(--nv)}
+.sfq{display:grid;grid-template-columns:1fr;gap:0}.sfq a{display:flex;align-items:center;min-height:44px;padding:0;font-size:1.05rem;line-height:1.3}
+.sfn{position:relative;margin:56px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);color:var(--gold);font-size:.92rem}
+.mb,.pcard,.bc,.sri,.lm{border-radius:0}
+/* ===== Menu overlay ===== */
+.mnav{display:none!important}
+.hrt{display:flex;gap:10px;align-items:center}
+.mbn{gap:10px}.mbn svg{width:20px;height:20px}
+@media(max-width:600px){.qcb{display:none}}
+.mn{position:fixed;inset:0;z-index:45;background:linear-gradient(135deg,var(--nv) 0%,var(--nv2) 100%);color:#fff;overflow:auto;opacity:0;transition:opacity .35s ease;display:flex;flex-direction:column}
+.mn[hidden]{display:none}.mn.on{opacity:1}
+.mn::before{content:"";position:fixed;inset:0;background:url("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600' fill='none' stroke='%23c69491' stroke-width='1.4'><rect x='30' y='30' width='540' height='540'/><rect x='30' y='30' width='540' height='540' transform='rotate(45 300 300)'/><rect x='100' y='100' width='400' height='400'/><rect x='100' y='100' width='400' height='400' transform='rotate(45 300 300)'/><rect x='170' y='170' width='260' height='260'/><rect x='170' y='170' width='260' height='260' transform='rotate(45 300 300)'/><rect x='230' y='230' width='140' height='140'/><rect x='230' y='230' width='140' height='140' transform='rotate(45 300 300)'/><circle cx='300' cy='300' r='290'/><circle cx='300' cy='300' r='150'/><path d='M300 10V590M10 300H590M95 95L505 505M505 95L95 505'/></svg>") no-repeat right -200px center/auto 140%;opacity:.16;pointer-events:none}
+.mnt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 24px 0;position:relative}
+.mnt .btn{justify-self:start;color:#fff;border-color:rgba(255,255,255,.7)}.mnt .btn{white-space:nowrap}@media(max-width:480px){.mnt{padding-left:16px;padding-right:12px}.mnt .btn{padding:10px 12px;font-size:.7rem;letter-spacing:.06em;min-height:40px}.mnl img{height:36px}}.mnt .btn:hover{background:#fff;color:var(--nv)}
+.mnl{display:inline-block;background:#fff;border-radius:14px;padding:6px 14px}.mnl img{height:42px;width:auto;display:block}
+.mnxb{justify-self:end;width:48px;height:48px;background:transparent;border:0;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.mnxb svg{width:30px;height:30px}
+.mnb{position:relative;flex:1;max-width:1100px;width:100%;margin:0 auto;padding:36px 24px 24px}
+.mnn{display:flex;flex-direction:column;align-items:flex-start}
+.mnn>a{color:#fff;text-decoration:none;font-size:clamp(2rem,5.4vw,3.5rem);font-weight:600;line-height:1.25;padding:4px 0}
+.mns{display:flex;flex-direction:column;margin:2px 0 10px 4px;padding-left:20px;border-left:1px solid rgba(255,255,255,.28)}
+.mns a{color:rgba(255,255,255,.88);text-decoration:none;font-size:clamp(1.1rem,2.4vw,1.5rem);padding:6px 0}
+.mnn>a,.mns a{opacity:0;transform:translateX(-18px)}
+.mn.ins,.mn.ins .mnn>a,.mn.ins .mns a{transition:none!important}
+.mn.on .mnn>a,.mn.on .mns a{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms),color .2s}
+.mnn>a:hover,.mns a:hover,.mnn>a:focus-visible,.mns a:focus-visible{color:var(--gold)}
+.mnf{position:relative;max-width:1100px;width:100%;margin:0 auto;padding:18px 24px calc(30px + env(safe-area-inset-bottom,0px));color:var(--gold);display:flex;gap:10px 28px;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(255,255,255,.18)}
+.mnf a{color:#fff}
+@media(prefers-reduced-motion:reduce){.mn,.mn.on .mnn>a,.mn.on .mns a{transition:none}}
+/* ===== Visit page ===== */
+.vl{display:grid;gap:40px;margin-top:10px}
+@media(min-width:900px){.vl{grid-template-columns:1.6fr 1fr;align-items:start;gap:56px}}
+.vh{display:flex;gap:12px;align-items:center;font-size:1.5rem;margin:36px 0 14px!important}
+.vh b{width:34px;height:34px;border:1px solid var(--gold-d);color:var(--gold-d);display:inline-flex;align-items:center;justify-content:center;font:600 1rem "Nunito Sans",sans-serif;border-radius:50%;flex:none}
+.vn{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.vg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.vb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:16px 18px;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit;border-radius:0}
+.vb b{font-size:1.05rem}.vb span{color:var(--muted);font-size:.95rem;line-height:1.4}.vb small{color:var(--gold-d);font-weight:700}
+.vb:hover{border-color:var(--gold-d)}
+.vb[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--hl)}
+.vs{align-items:center;text-align:center}
+.vf label{display:block;font-weight:700;margin:14px 0 6px}
+.vf input,.vf select{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:inherit;border-radius:0}
+.vf .efr{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.vf .efr{grid-template-columns:1fr}}
+.vf .btn{margin-top:22px;cursor:pointer}
+.ve{color:var(--coral);font-weight:700;margin:14px 0 0}
+.vc{border:1px solid var(--ink);background:var(--card);padding:28px 26px;margin-top:30px}
+.vc h2{color:var(--gold-d);margin:0 0 6px!important}
+.vc .kb{margin-top:22px}
+.vside{background:var(--card);border:1px solid var(--line);padding:26px 24px}
+.vside h2{font-size:1.5rem;margin:0 0 12px!important}.vside p{margin:8px 0}.vside .btn{margin-top:10px}
+.vsp{margin-top:6px}
+
+.dif{background:linear-gradient(180deg,var(--nv) 0%,#0a1534 100%);color:#fff;padding:84px 0 76px;position:relative;overflow:hidden}
+.dif h2{text-align:center;color:var(--gold);font-weight:500;font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 52px;letter-spacing:0}
+.dg{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:820px){.dg{grid-template-columns:1fr 1fr;gap:32px}}
+.dc{position:relative;background:rgba(255,255,255,.045);border:1px solid rgba(198,148,145,.2);padding:38px 36px 40px}
+.dc h3{color:var(--gold);font-size:clamp(1.8rem,3.4vw,2.3rem);font-weight:500;line-height:1.2;margin:0 84px 30px 0}
+.dc p{margin:0;color:rgba(255,255,255,.9);line-height:1.75;font-size:1.02rem}
+.dic{position:absolute;top:34px;right:32px;width:68px;height:68px;color:#fff}
+.dl{display:inline-block;margin-top:18px;color:var(--gold);font-weight:700;text-decoration:none;letter-spacing:.04em}.dl:hover{color:#fff}
+.dn{text-align:center;color:rgba(255,255,255,.6);font-size:.88rem;margin:34px 0 0}
+
+h1,h2,h3,.cyc .age,.cph .age,.stats b,.sm .n,.sfd{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.sm{border-radius:0;background:linear-gradient(135deg,var(--nv),var(--nv2))}.sm .n{color:var(--gold)}.sm p{color:rgba(255,255,255,.8)}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:#fff;color:#0f1c3f;padding:12px 18px;border:2px solid #0f1c3f;font-weight:700;text-decoration:none;transition:top .15s}.skip:focus{top:12px}.vhx{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}.hero :focus-visible,.sf :focus-visible,.mn :focus-visible,.dif :focus-visible,.sm :focus-visible,.top .btn:focus-visible{outline:3px solid #f9c8c2;outline-offset:3px}.hero .btn:focus-visible,.sf a:focus-visible{box-shadow:0 0 0 6px rgba(15,28,63,.9)}main:focus{outline:none}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}@media(forced-colors:active){.btn,.card,.cyc>*{border:1px solid CanvasText}}.hero{padding:60px 0 68px}section{margin-top:64px}.sf{margin-top:72px;padding:56px 0 28px}.dif{padding:60px 0 56px}@media(max-width:600px){.hero{padding:44px 0 52px}section{margin-top:48px}.sf{margin-top:56px}.dif{padding:48px 0 44px}}.hrt{gap:10px}.hrt .lang{order:2}.hrt .mbn{order:3}.hrt .gl{border:1px solid var(--ink);color:var(--ink);min-height:44px;padding:0 12px;background:transparent}.hrt .gl:hover{background:var(--ink);color:var(--paper)}.hrt .lm{right:0;left:auto}@media(max-width:600px){.hrt .gl{padding:0 10px}}@media(max-width:600px){header.top .wrap{flex-wrap:nowrap;gap:8px}.hrt{gap:6px;flex:none}.hrt .gl{padding:0 9px;gap:5px}.hrt .mbn{padding:0 12px;gap:7px;letter-spacing:.06em}.logo{flex:none}}@media(max-width:360px){.hrt .mbn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hrt .mbn{padding:0 12px}}</style>
+</head>
+<body>
+<a class="skip" href="#" id="skp">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Schoul Gaasperech"><img src="data:image/png;base64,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" alt="Schoul Gaasperech"></a>
+  <nav class="mnav"><a href="#calendar" id="cal" data-i="u1"></a><a href="#cycles-all" id="cyb" aria-haspopup="true" aria-expanded="false" data-i="n2"></a><a href="#news-all" id="nwb" data-i="n3"></a><a href="#foyer" id="fyb" data-i="a4"></a><a href="#portal" id="pq" data-i="u3"></a></nav>
+  <div class="hrt"><a class="btn qcb" href="#contact" data-q data-i="cta"></a><div class="lang"><button class="gl" id="gl" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="cur">EN</span></button><div class="lm" id="lm" hidden><button data-l="en">English</button><button data-l="fr">Français</button><button data-l="de">Deutsch</button></div></div><button class="btn ghost mbn" id="mnb" type="button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i="mn"></span></button></div>
+</div>
+<div class="wrap srow"><button class="hsr" type="button" data-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i="sqt"></span></button></div><div class="lm cm" id="calm" role="menu" hidden></div><div class="lm cm" id="cym" role="menu" hidden></div><div class="lm cm" id="nwm" role="menu" hidden></div></header>
+<div id="mn" class="mn" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="mnt"><a class="btn ghost" href="#contact" data-q data-i="cta"></a><a class="mnl" href="#top" aria-label="Schoul Gaasperech"><img id="mni" alt=""></a><button class="mnxb" id="mnx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="mnb"><nav class="mnn" aria-label="Menu">
+<a href="#calendar" data-i="u1"></a>
+<a href="#cycles-all" data-i="n2"></a><div class="mns"><a href="#cycle-1" data-i="y1"></a><a href="#cycle-2" data-i="y2"></a><a href="#cycle-3" data-i="y3"></a><a href="#cycle-4" data-i="y4"></a></div>
+<a href="#news-all" data-i="n3"></a>
+<a href="#foyer" data-i="a4"></a>
+<a href="#committee" data-i="a1"></a>
+<a href="#visit" data-i="c2"></a>
+<a href="#portal" data-act="portal" data-i="u3"></a>
+</nav></div>
+<div class="mnf"><a class="gdl" href="school-guide-en.pdf" target="_blank" rel="noopener" data-i="gd"></a><span data-i="ca"></span></div>
+</div>
+<main id="top">
+<div class="hero">
+  <i class="pb p1"></i><i class="pb p2"></i><i class="pb p3"></i><i class="pb p4"></i><i class="pb p5"></i>
+  <div class="wrap">
+    <div id="hc" aria-live="polite"><p class="rk" id="hrk" data-i="rk"></p><h1 id="hh1" data-i="h1"></h1><p id="hsb" data-i="sub"></p></div>
+    <div class="row"><a class="btn" id="hbt" href="#contact" data-i="r1"></a><button class="btn ghost" id="hnx" type="button" data-i="c1"></button><span class="hn" id="hn">1 / 2</span></div>
+  </div>
+</div>
+<div class="wrap">
+<section id="cycles">
+  <h2 data-i="cy"></h2>
+  <div class="cyc">
+    <article><a class="cc" href="#cycle-1"><div class="age">3–5</div><h3 data-i="y1"></h3><p data-i="z1"></p><span class="go" data-i="xmore"></span></a></article>
+    <article><a class="cc" href="#cycle-2"><div class="age">6–7</div><h3 data-i="y2"></h3><p data-i="z2"></p><span class="go" data-i="xmore"></span></a></article>
+    <article><a class="cc" href="#cycle-3"><div class="age">8–9</div><h3 data-i="y3"></h3><p data-i="z3"></p><span class="go" data-i="xmore"></span></a></article>
+    <article><a class="cc" href="#cycle-4"><div class="age">10–11</div><h3 data-i="y4"></h3><p data-i="z4"></p><span class="go" data-i="xmore"></span></a></article>
+  </div>
+</section>
+</div>
+<section class="dif" id="difference"><div class="wrap">
+<h2 data-i="dt"></h2>
+<div class="dg">
+<article class="dc"><svg class="dic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h36a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H26l-10 9v-9H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><path d="M52 26h12a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-4v9l-10-9H34a4 4 0 0 1-4-4v-4"/><path d="M14 22h24M14 30h14"/></svg><h3><span>Gaasperech</span><br><span data-i="d1t"></span></h3><p data-i="d1b"></p></article>
+<article class="dc"><svg class="dic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="16" r="8"/><circle cx="16" cy="54" r="8"/><circle cx="56" cy="54" r="8"/><circle cx="36" cy="16" r="3"/><circle cx="16" cy="54" r="3"/><circle cx="56" cy="54" r="3"/><path d="M31 23L20 47M41 23l11 24M24 54h24"/></svg><h3><span>Gaasperech</span><br><span data-i="d2t"></span></h3><p data-i="d2b"></p><a class="dl" href="#committee" data-i="xmore"></a></article>
+<article class="dc"><svg class="dic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 34L36 10l28 24v28H8z"/><path d="M36 54s-10-6-10-12.5a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3C46 48 36 54 36 54z"/></svg><h3><span>Gaasperech</span><br><span data-i="d3t"></span></h3><p data-i="d3b"></p><a class="dl" href="#foyer" data-i="xmore"></a></article>
+<article class="dc"><svg class="dic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="54" cy="16" r="7"/><path d="M54 3v3M54 26v3M41 16h3M64 16h3M45 7l2 2M63 25l-2-2M63 7l-2 2M45 25l2-2"/><circle cx="26" cy="34" r="16"/><path d="M26 50v18M18 68h16M26 58l-8-8M26 56l8-8"/></svg><h3><span>Gaasperech</span><br><span data-i="d4t"></span></h3><p data-i="d4b"></p></article>
+</div><p class="dn" data-i="dn"></p></div></section>
+<div class="wrap">
+<section id="numbers">
+  <h2 data-i="sn"></h2>
+  <div class="stats">
+    <div><b>240</b><span data-i="s1"></span></div>
+    <div><b>12</b><span data-i="s2"></span></div>
+    <div><b>35</b><span data-i="s3"></span></div>
+    <div><b>3</b><span data-i="s4"></span></div>
+  </div>
+  <p class="sx" data-i="sx"></p>
+</section>
+<section id="news">
+  <h2 data-i="nw"></h2>
+  <div class="tabs" role="group"><button data-f="all" data-i="tAll"></button><button data-f="news" data-i="tNews"></button><button data-f="story" data-i="tSt"></button></div>
+  <div class="news">
+    <article class="card" data-t="news"><i style="background:var(--orange)"></i><div><small data-i="tNews"></small><h3 data-i="m1"></h3></div></article>
+    <article class="card" data-t="story"><i style="background:var(--violet)"></i><div><small data-i="tSt"></small><h3 data-i="m2"></h3></div></article>
+    <article class="card" data-t="news"><i style="background:var(--teal)"></i><div><small data-i="tNews"></small><h3 data-i="m3"></h3></div></article>
+    <article class="card" data-t="story"><i style="background:var(--coral)"></i><div><small data-i="tSt"></small><h3 data-i="m4"></h3></div></article>
+  </div>
+</section>
+</div>
+
+</main>
+<div id="sq" role="dialog" aria-modal="true" aria-labelledby="sqti" hidden><div class="wrap"><div class="ph"><button class="btn ghost bh" id="sqx" type="button" data-i="dbk"></button><h3 id="sqti" data-i="sqt"></h3></div>
+<div class="sqb"><label class="sqf" for="sqi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="sqi" type="search" autocomplete="off" enterkeyhint="search"></label>
+<p class="sqh" id="sqhh" data-i="sqh"></p><div class="sqc" id="sqc"></div>
+<p class="sqn" id="sqnn" hidden></p><ul class="sqr" id="sqr"></ul></div></div></div>
+<main id="cp" hidden><div class="wrap" id="cpb"></div></main>
+<footer class="sf" id="contact"><div class="wrap"><div class="sfg">
+<div><div class="sflg"><img id="sfi" alt="Schoul Gaasperech"></div><p class="sfd" data-i="ct"></p></div>
+<div><h3 data-i="loc"></h3>
+<div class="sfr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span data-i="ca"></span></div>
+<a class="sfr" href="tel:+35247966580"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i="cp"></span></a>
+<a class="sfr" href="mailto:comite@luxe-gasp.edumail.lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span data-i="cp2"></span></a>
+<a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=17+rue+Verdi+L-2664+Luxembourg" target="_blank" rel="noopener" data-i="mp"></a></div>
+<div><h3 data-i="ql"></h3><div class="sfq">
+<a href="#calendar" data-i="u1"></a><a href="#cycles-all" data-i="n2"></a><a href="#news-all" data-i="n3"></a><a href="#foyer" data-i="a4"></a>
+<a href="#portal" id="sfp" data-i="u3"></a><a href="#committee" data-i="a1"></a><a href="#visit" data-i="c2"></a><a class="gdl" href="school-guide-en.pdf" target="_blank" rel="noopener" data-i="gds"></a>
+<a href="#contact" data-q data-i="cta"></a></div></div>
+</div><p class="sfn" data-i="note"></p></div></footer>
+<template id="qtpl"><div class="wrap"><div class="ph"><button class="btn ghost bh" id="kc" data-i="dbk"></button><h3 data-i="kt"></h3></div>
+<form class="pcard" id="kf"><h2 data-i="kt"></h2><p class="pm" data-i="kd"></p>
+<label for="kk1" data-i="k1"></label><select id="kk1"></select>
+<label for="kk2" data-i="k2"></label><select id="kk2"></select>
+<button class="btn" type="submit" data-i="kgo"></button><p class="pm" data-i="kdemo"></p></form>
+<div class="pp" id="kr" hidden></div></div></template>
+<div id="qc" role="dialog" aria-modal="true" aria-label="Quick contact" hidden></div>
+<template id="ptpl"><div class="mo" id="pm" role="alertdialog" aria-modal="true" aria-labelledby="pmt" hidden><div class="mb"><h3 id="pmt" data-i="oq"></h3><p data-i="oqt"></p><div class="kb"><button class="btn" id="pyes" type="button" data-i="oy"></button><button class="btn ghost" id="pno" type="button" data-i="oc"></button></div></div></div><div class="wrap">
+<div class="ph"><button class="btn ghost bh" id="pc" data-i="dbk"></button><h3 data-i="u3"></h3></div>
+<form class="pcard" id="pl"><h2 data-i="u3"></h2>
+<label for="pk1" data-i="pl1"></label><input type="text" id="pk1" autocomplete="off">
+<label for="pk2" data-i="pl2"></label><input type="password" id="pk2" autocomplete="off">
+<label class="ck"><input type="checkbox" id="pstay"><span data-i="pstay"></span></label>
+<button class="btn" type="submit" data-i="pgo"></button>
+<p class="pe" id="pe" hidden data-i="perr"></p><p class="pm" data-i="pdemo"></p></form>
+<div class="pcard" id="pso" hidden><h2 data-i="oso"></h2><p class="pm" data-i="osd"></p><button class="btn" id="pbk" type="button" data-i="oback"></button><button class="btn ghost" id="pbs" type="button" data-i="ob"></button></div>
+<div class="pp" id="pd" hidden>
+<h2 data-i="phi"></h2><p class="pm" data-i="psub"></p>
+<div class="pt"><button data-p="a" data-i="pa"></button><button data-p="b" data-i="pb"></button><button data-p="c" data-i="pcc"></button><button data-p="d" data-i="pdd"></button><button data-p="e" data-i="pae"></button><button data-p="f" data-i="pfy"></button><button data-p="r" data-i="pmr"></button><button id="po" data-i="pout"></button></div>
+<div data-v="a"><ul><li><label><input type="checkbox"><span data-i="ph1"></span></label></li><li><label><input type="checkbox"><span data-i="ph2"></span></label></li><li><label><input type="checkbox"><span data-i="ph3"></span></label></li></ul></div>
+<div data-v="b" hidden><ul><li data-i="pn1"></li><li data-i="pn2"></li></ul></div>
+<div data-v="c" hidden><h3 data-i="ai"></h3><ul><li data-i="ai1"></li><li data-i="ai2"></li></ul><h3 data-i="ao"></h3><ul><li data-i="ao1"></li><li data-i="ao2"></li></ul></div>
+<div data-v="r" hidden><form class="ef" id="mf" novalidate><h3 data-i="mr_t"></h3><p class="pm" data-i="mr_d"></p><label for="mr1" data-i="mr_to"></label><select id="mr1"></select><label for="mr2" data-i="mr_m"></label><textarea id="mr2" rows="4" maxlength="500"></textarea><button class="btn" type="submit" data-i="mr_s"></button><p class="pe" id="mre" hidden></p><p class="pm" id="mro" hidden role="status"></p></form></div>
+<div data-v="f" hidden><form class="ef" id="ff" novalidate><h3 data-i="fy_pt"></h3><p class="pm" data-i="fy_pd"></p><div class="fw" id="fgrid"></div><button class="btn" type="submit" data-i="fy_ps"></button><p class="pm" id="fok" hidden role="status"></p></form></div>
+<div data-v="e" hidden><form class="ef" id="af" novalidate><h3 data-i="ae_t"></h3><p class="pm" data-i="ae_d"></p>
+<div class="efr"><div><label for="af1" data-i="ae_f"></label><input type="date" id="af1" required></div><div><label for="af2" data-i="ae_to"></label><input type="date" id="af2"></div></div>
+<label for="af3" data-i="ae_r"></label><select id="af3"><option value="1" data-i="ae_r1"></option><option value="2" data-i="ae_r2"></option><option value="3" data-i="ae_r3"></option><option value="4" data-i="ae_r4"></option></select>
+<label for="af4" data-i="ae_n"></label><textarea id="af4" rows="3"></textarea>
+<button class="btn" type="submit" data-i="ae_s"></button><p class="pe" id="aer" hidden></p><p class="pm" id="aok" hidden role="status"></p></form>
+<h3 class="ah" data-i="ae_l"></h3><ul class="al" id="alist"></ul></div>
+<div data-v="d" hidden><div class="pg"><figure style="background:var(--orange-t);border-radius:30px 60px 30px 60px"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M60 92L72 40M100 92L88 40M80 92V44" stroke="#1b1b48" stroke-width="4" stroke-linecap="round"/><rect x="48" y="14" width="64" height="46" rx="4" fill="#fff" stroke="#1b1b48" stroke-width="3"/><circle cx="66" cy="34" r="9" fill="#ec692c"/><circle cx="86" cy="30" r="7" fill="#7a2fa8"/><path d="M72 50q14-14 30-4" stroke="#2457c5" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="130" cy="74" rx="18" ry="12" fill="#f5b82e"/><circle cx="124" cy="72" r="3" fill="#e9486b"/><circle cx="134" cy="68" r="3" fill="#2457c5"/><circle cx="136" cy="78" r="3" fill="#3aa6a6"/></svg><figcaption data-i="g1"></figcaption></figure><figure style="background:var(--teal-t);border-radius:60px 30px 60px 30px"><svg viewBox="0 0 160 100" aria-hidden="true"><circle cx="132" cy="22" r="11" fill="#f5b82e"/><rect x="46" y="76" width="8" height="12" fill="#1b1b48"/><rect x="79" y="76" width="8" height="12" fill="#1b1b48"/><rect x="110" y="76" width="8" height="12" fill="#1b1b48"/><path d="M30 78L50 30L70 78ZM60 78L82 22L104 78ZM96 78L114 40L132 78Z" fill="#1f7f80"/><path d="M0 88Q70 76 160 90V100H0Z" fill="#3aa6a6" opacity=".6"/></svg><figcaption data-i="g2"></figcaption></figure><figure style="background:var(--violet-t);border-radius:30px 30px 60px 30px"><svg viewBox="0 0 160 100" aria-hidden="true"><ellipse cx="60" cy="42" rx="32" ry="10" fill="#fff" stroke="#1b1b48" stroke-width="3"/><path d="M28 42V78Q60 94 92 78V42" fill="#7a2fa8" stroke="#1b1b48" stroke-width="3"/><path d="M44 52L60 80L76 52" stroke="#fff" stroke-width="3" fill="none"/><path d="M118 70V26l22-6v44" stroke="#1b1b48" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="112" cy="72" r="8" fill="#e9486b"/><circle cx="134" cy="66" r="8" fill="#e9486b"/></svg><figcaption data-i="g3"></figcaption></figure><figure style="background:var(--blue-t);border-radius:60px 30px 30px 30px"><svg viewBox="0 0 160 100" aria-hidden="true"><rect y="84" width="160" height="16" fill="#1b1b48" opacity=".2"/><g stroke="#1f7f80" stroke-width="4" stroke-linecap="round" fill="none"><path d="M34 86V50M80 86V36M126 86V56M80 66q-18-2-22-14M126 70q16-4 18-16"/></g><circle cx="34" cy="44" r="12" fill="#ec692c"/><circle cx="34" cy="44" r="4" fill="#f5b82e"/><circle cx="80" cy="30" r="14" fill="#e9486b"/><circle cx="80" cy="30" r="5" fill="#f5b82e"/><circle cx="126" cy="50" r="12" fill="#7a2fa8"/><circle cx="126" cy="50" r="4" fill="#f5b82e"/></svg><figcaption data-i="g4"></figcaption></figure><figure style="background:var(--coral-t);border-radius:30px 60px 30px 30px"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M0 86H160" stroke="#1b1b48" stroke-width="3"/><circle cx="58" cy="56" r="26" fill="#fff" stroke="#1b1b48" stroke-width="3"/><path d="M58 42l11 8-4 13H51l-4-13Z" fill="#1b1b48"/><path d="M58 30v12M69 50l12-4M65 63l8 10M51 63l-8 10M47 50l-12-4" stroke="#1b1b48" stroke-width="3" fill="none"/><path d="M104 86l10-30 10 30Z" fill="#ec692c"/><path d="M132 86l8-24 8 24Z" fill="#e9486b"/></svg><figcaption data-i="g5"></figcaption></figure><figure style="background:var(--sun-t);border-radius:30px 30px 30px 60px"><svg viewBox="0 0 160 100" aria-hidden="true"><rect x="14" y="14" width="62" height="64" rx="4" fill="none" stroke="#1b1b48" stroke-width="3"/><path d="M14 46H76" stroke="#1b1b48" stroke-width="3"/><rect x="22" y="22" width="8" height="21" fill="#ec692c"/><rect x="32" y="18" width="8" height="25" fill="#2457c5"/><rect x="42" y="25" width="8" height="18" fill="#7a2fa8"/><rect x="22" y="53" width="10" height="21" fill="#3aa6a6"/><rect x="34" y="50" width="8" height="24" fill="#e9486b"/><ellipse cx="116" cy="84" rx="34" ry="10" fill="#e9486b"/><path d="M92 62q12-8 24 0q12-8 24 0V76q-12-8-24 0q-12-8-24 0Z" fill="#fff" stroke="#1b1b48" stroke-width="3"/></svg><figcaption data-i="g6"></figcaption></figure></div>
+<p class="pm" data-i="pn"></p></div>
+</div></div></template>
+<div id="portal" role="dialog" aria-modal="true" aria-label="Parent portal" hidden></div>
+<script>
+var T={
+en:{u1:"Calendar",u3:"Parent portal",n1:"Parents",n2:"Cycles",n3:"News",n4:"Contact",cta:"Quick contact",rk:"Charity event · Date to be announced",r1:"Join the run",h1:"Run for hope: our charity race for children with cancer",sub:"Pupils, families and teachers from Gasperich are lacing up to raise money for children fighting cancer. Run, walk or cheer us on. Every step counts.",c1:"Next news →",rk2:"Family event · Date to be announced",hh2:"Picnic in the school garden: bring your family and a blanket",sb2:"Join us for a relaxed afternoon in the school garden. Bring a picnic, meet other families and let the children play. Everyone is welcome.",r2:"Join the picnic",c2:"Plan a visit",need:"What do you need today?",a1:"Committee and parents",b1:"School committee and parent representatives",a2:"Calendar",b2:"School days, holidays and events",a4:"Maison Relais",b4:"Hours, registration and contacts",a5:"Absences",b5:"Report an absence or ask for leave",a6:"Contact",b6:"Teachers, secretariat and head teacher",cy:"Find your child’s cycle",y1:"Cycle 1",z1:"First steps: play, language and friends.",y2:"Cycle 2",z2:"Learning to read, write and count.",y3:"Cycle 3",z3:"Growing independent in every subject.",y4:"Cycle 4",z4:"Getting ready for secondary school.",sn:"Schoul Gaasperech in numbers",s1:"pupils",s2:"classes",s3:"teachers and staff",s4:"languages in daily use",sx:"Sample figures for this concept project.",nw:"News and stories",tAll:"All",tNews:"News",tSt:"Stories",m1:"Welcome meeting for new families",m2:"A day in Cycle 1",m3:"School closed for the Christmas holidays from 19 December",m4:"Meet our school librarian",ct:"Questions? We’re here to help",cp:"Concierge: +352 4796 6580",cp2:"School committee: comite@luxe-gasp.edumail.lu",loc:"Our location",mp:"Open in Google Maps",ql:"Quick links",ca:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",note:"© 2026 Mai Omarine · Concept project by Mai Omarine with sample content. Not an official school website."},
+fr:{u1:"Calendrier",u3:"Portail parents",n1:"Parents",n2:"Cycles",n3:"Actualités",n4:"Contact",cta:"Contact rapide",rk:"Événement solidaire · Date à annoncer",r1:"Rejoindre la course",h1:"Courir pour l’espoir : notre course solidaire pour les enfants atteints de cancer",sub:"Élèves, familles et enseignants de Gasperich se mobilisent pour récolter des fonds en faveur des enfants atteints de cancer. Courez, marchez ou venez encourager. Chaque pas compte.",c1:"Actualité suivante →",rk2:"Événement familial · Date à annoncer",hh2:"Pique-nique dans le jardin de l’école : venez en famille avec une couverture",sb2:"Rejoignez-nous pour un après-midi détendu dans le jardin de l’école. Apportez votre pique-nique, rencontrez d’autres familles et laissez les enfants jouer. Tout le monde est le bienvenu.",r2:"Rejoindre le pique-nique",c2:"Planifier une visite",need:"De quoi avez-vous besoin aujourd’hui ?",a1:"Comité et parents",b1:"Comité d’école et représentants des parents",a2:"Calendrier",b2:"Jours de classe, vacances et événements",a4:"Maison Relais",b4:"Horaires, inscription et contacts",a5:"Absences",b5:"Signaler une absence ou demander un congé",a6:"Contact",b6:"Enseignants, secrétariat et direction",cy:"Trouvez le cycle de votre enfant",y1:"Cycle 1",z1:"Premiers pas : jeu, langage et amitiés.",y2:"Cycle 2",z2:"Apprendre à lire, écrire et compter.",y3:"Cycle 3",z3:"Gagner en autonomie dans chaque matière.",y4:"Cycle 4",z4:"Se préparer à l’enseignement secondaire.",sn:"Schoul Gaasperech en chiffres",s1:"élèves",s2:"classes",s3:"enseignants et membres du personnel",s4:"langues utilisées au quotidien",sx:"Chiffres d’exemple pour ce projet conceptuel.",nw:"Actualités et témoignages",tAll:"Tout",tNews:"Actualités",tSt:"Témoignages",m1:"Réunion d’accueil pour les nouvelles familles",m2:"Une journée en Cycle 1",m3:"École fermée pour les vacances de Noël dès le 19 décembre",m4:"Rencontre avec notre bibliothécaire",ct:"Une question ? Nous sommes là",cp:"Concierge : +352 4796 6580",cp2:"Comité d’école : comite@luxe-gasp.edumail.lu",loc:"Où nous trouver",mp:"Ouvrir dans Google Maps",ql:"Liens rapides",ca:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",note:"© 2026 Mai Omarine · Projet conceptuel de Mai Omarine avec du contenu d’exemple. Ce n’est pas le site officiel de l’école."},
+de:{u1:"Kalender",u3:"Elternportal",n1:"Eltern",n2:"Zyklen",n3:"Aktuelles",n4:"Kontakt",cta:"Schnellkontakt",rk:"Spendenlauf · Termin folgt",r1:"Beim Lauf mitmachen",h1:"Laufen für die Hoffnung: unser Spendenlauf für krebskranke Kinder",sub:"Schülerinnen, Schüler, Familien und Lehrkräfte aus Gasperich sammeln Spenden für krebskranke Kinder. Laufen, gehen oder anfeuern: Jeder Schritt zählt.",c1:"Nächste Meldung →",rk2:"Familienfest · Termin folgt",hh2:"Picknick im Schulgarten: Kommen Sie mit Familie und Decke",sb2:"Verbringen Sie mit uns einen entspannten Nachmittag im Schulgarten. Bringen Sie ein Picknick mit, lernen Sie andere Familien kennen und lassen Sie die Kinder spielen. Alle sind willkommen.",r2:"Beim Picknick mitmachen",c2:"Besuch planen",need:"Was brauchen Sie heute?",a1:"Komitee und Eltern",b1:"Schulkomitee und Elternvertreter",a2:"Kalender",b2:"Schultage, Ferien und Veranstaltungen",a4:"Maison Relais",b4:"Zeiten, Anmeldung und Kontakte",a5:"Fehlzeiten",b5:"Abwesenheit melden oder Urlaub beantragen",a6:"Kontakt",b6:"Lehrkräfte, Sekretariat und Schulleitung",cy:"Finden Sie den Zyklus Ihres Kindes",y1:"Zyklus 1",z1:"Erste Schritte: Spiel, Sprache und Freunde.",y2:"Zyklus 2",z2:"Lesen, Schreiben und Rechnen lernen.",y3:"Zyklus 3",z3:"In jedem Fach selbstständiger werden.",y4:"Zyklus 4",z4:"Vorbereitung auf die weiterführende Schule.",sn:"Schoul Gaasperech in Zahlen",s1:"Schülerinnen und Schüler",s2:"Klassen",s3:"Lehrkräfte und Mitarbeitende",s4:"Sprachen im Alltag",sx:"Beispielzahlen für dieses Konzeptprojekt.",nw:"Aktuelles und Geschichten",tAll:"Alle",tNews:"Aktuelles",tSt:"Geschichten",m1:"Willkommenstreffen für neue Familien",m2:"Ein Tag im Zyklus 1",m3:"Weihnachtsferien beginnen am 19. Dezember",m4:"Unsere Schulbibliothekarin stellt sich vor",ct:"Fragen? Wir helfen gern",cp:"Concierge: +352 4796 6580",cp2:"Schulkomitee: comite@luxe-gasp.edumail.lu",loc:"So finden Sie uns",mp:"In Google Maps öffnen",ql:"Schnellzugriff",ca:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",note:"© 2026 Mai Omarine · Konzeptprojekt von Mai Omarine mit Beispielinhalten. Keine offizielle Schulwebsite."}
+};
+var P={
+en:{pcl:"Close",pl1:"School code",pl2:"Parent code",pgo:"Sign in",pdemo:"Demo codes: GASP and 2026. All content is made up.",perr:"The codes don’t match. Try the demo codes.",pout:"Sign out",phi:"Lina’s page",psub:"Cycle 2 · Class 2B (fictional pupil)",pa:"Homework",pb:"Teacher notes",pcc:"Activities",pdd:"Photos",ph1:"Reading: pages 12–14, due Thursday",ph2:"Maths: sums up to 100, due Friday",ph3:"Draw your favourite animal, due Monday",pn1:"Lina read aloud with confidence this week. – Ms Weber",pn2:"She helped a classmate with fractions today. Well done! – Ms Weber",ai:"Inside school",ao:"Outside school",ai1:"Painting club, Tuesdays 15:30",ai2:"Music circle, Thursdays 14:00",ao1:"Forest walk, 14 January",ao2:"Swimming lessons, Mondays",g1:"Painting day",g2:"Forest walk",g3:"Music circle",g4:"Class garden",g5:"Sports day",g6:"Reading corner",pn:"Illustrations stand in for photos. Real photos would only appear with parents’ consent."},
+fr:{pcl:"Fermer",pl1:"Code de l’école",pl2:"Code parent",pgo:"Se connecter",pdemo:"Codes de démo : GASP et 2026. Tout le contenu est fictif.",perr:"Les codes ne correspondent pas. Essayez les codes de démo.",pout:"Se déconnecter",phi:"Page de Lina",psub:"Cycle 2 · Classe 2B (élève fictive)",pa:"Devoirs",pb:"Notes de l’enseignante",pcc:"Activités",pdd:"Photos",ph1:"Lecture : pages 12 à 14, pour jeudi",ph2:"Maths : additions jusqu’à 100, pour vendredi",ph3:"Dessiner son animal préféré, pour lundi",pn1:"Lina a lu à voix haute avec assurance cette semaine. – Mme Weber",pn2:"Elle a aidé un camarade avec les fractions aujourd’hui. Bravo ! – Mme Weber",ai:"À l’école",ao:"En dehors de l’école",ai1:"Atelier peinture, mardi 15 h 30",ai2:"Cercle musical, jeudi 14 h",ao1:"Promenade en forêt, 14 janvier",ao2:"Cours de natation, lundi",g1:"Journée peinture",g2:"Promenade en forêt",g3:"Cercle musical",g4:"Jardin de classe",g5:"Journée sportive",g6:"Coin lecture",pn:"Des illustrations remplacent les photos. De vraies photos n’apparaîtraient qu’avec l’accord des parents."},
+de:{pcl:"Schließen",pl1:"Schulcode",pl2:"Elterncode",pgo:"Anmelden",pdemo:"Democodes: GASP und 2026. Alle Inhalte sind erfunden.",perr:"Die Codes stimmen nicht überein. Probieren Sie die Democodes.",pout:"Abmelden",phi:"Linas Seite",psub:"Zyklus 2 · Klasse 2B (fiktive Schülerin)",pa:"Hausaufgaben",pb:"Notizen der Lehrerin",pcc:"Aktivitäten",pdd:"Fotos",ph1:"Lesen: Seiten 12–14, bis Donnerstag",ph2:"Mathe: Aufgaben bis 100, bis Freitag",ph3:"Lieblingstier zeichnen, bis Montag",pn1:"Lina hat diese Woche selbstbewusst vorgelesen. – Frau Weber",pn2:"Sie hat heute einer Mitschülerin bei Brüchen geholfen. Super! – Frau Weber",ai:"In der Schule",ao:"Außerhalb der Schule",ai1:"Malclub, dienstags 15:30 Uhr",ai2:"Musikkreis, donnerstags 14 Uhr",ao1:"Waldspaziergang, 14. Januar",ao2:"Schwimmunterricht, montags",g1:"Maltag",g2:"Waldspaziergang",g3:"Musikkreis",g4:"Klassengarten",g5:"Sporttag",g6:"Leseecke",pn:"Illustrationen ersetzen Fotos. Echte Fotos gäbe es nur mit Zustimmung der Eltern."}
+};
+for(var k in P)Object.assign(T[k],P[k]);
+var O={
+en:{oq:"Sign out?",oqt:"Are you sure you want to sign out of the Parent portal?",oy:"Yes, sign out",oc:"Cancel",oso:"You’ve been signed out",osd:"See you soon! You can sign in again whenever you need.",oback:"Back to Parent portal",ob:"Back to site"},
+fr:{oq:"Se déconnecter ?",oqt:"Voulez-vous vraiment vous déconnecter du portail parents ?",oy:"Oui, me déconnecter",oc:"Annuler",oso:"Vous êtes déconnecté",osd:"À bientôt ! Vous pouvez vous reconnecter quand vous voulez.",oback:"Retour au portail parents",ob:"Retour au site"},
+de:{oq:"Abmelden?",oqt:"Möchten Sie sich wirklich vom Elternportal abmelden?",oy:"Ja, abmelden",oc:"Abbrechen",oso:"Sie sind abgemeldet",osd:"Bis bald! Sie können sich jederzeit wieder anmelden.",oback:"Zurück zum Elternportal",ob:"Zurück zur Website"}
+};
+for(var k in O)Object.assign(T[k],O[k]);
+var K={
+en:{kt:"Quick contact",mn:"Menu",dt:"The Gaasperech difference",d1t:"Languages",d1b:"Children grow up with Luxembourgish, German and French. Lessons, songs and stories build confidence in each language step by step, from the first years to the end of primary school.",d2t:"Together",d2b:"Parents are partners. The school committee, parent representatives and the Parent portal keep families close to school life, with homework, notes and messages in one place.",d3t:"After school",d3b:"The Maison Relais welcomes children before and after lessons and during school holidays, with lunch, play, activities and homework support in a calm, caring setting.",d4t:"Outdoors",d4b:"The school garden is a classroom too. Family picnics, charity runs and nature days help children move, explore and feel part of a community.",dn:"Sample text for this concept project.",ql:"Quick links",gd:"Download the school guide (PDF)",gds:"School guide",sq:"Search",sqt:"Search the site",sqp:"Ask anything, e.g. Christmas holidays",sqn:"No results. Try another word, like “holiday”, “email” or “Maison Relais”.",sqh:"Popular searches",sqch:"Christmas holidays|Absence|Maison Relais|Teacher email|Address",sqa:"Report an absence",sqad:"Parent portal · tell the school your child will be absent",sqw:"Homework and teacher notes",sqwd:"Parent portal · weekly homework, notes and activities",sqg:"Find my child’s teacher",sqgd:"Quick contact · choose cycle and class, no code needed",sqc:"School address and phone",sqs:"Service Enseignement (City of Luxembourg)",sqnow:"Now",sqin:"in {n} days",sqr:"results",pstay:"Stay signed in on this device",cm_ft:"School committee and parents",pmr:"Messages",mr_t:"Message a representative",mr_d:"Write to the school committee or your cycle’s parent representative. No email needed.",mr_to:"To",mr_m:"Message",mr_s:"Send message",mr_e:"Please write a message.",mr_ok:"Message sent (demo) to: ",pfy:"Maison Relais",fy_pt:"Register Lina’s days",fy_pd:"Choose the days and times Lina needs care. The foyer confirms the request.",fy_s1:"Lunch 12:30–14:00",fy_s2:"Activities 14:00–16:00",fy_s3:"Snack 16:00–18:30",fy_ps:"Send request",fy_ok:"Request sent to the foyer: ",fy_no:"Please tick at least one slot.",pae:"Absences",ae_t:"Report an absence for Lina",ae_d:"Ms Weber and the secretariat are notified in one step. No call or email needed.",ae_f:"From",ae_to:"To (optional)",ae_r:"Reason",ae_r1:"Illness",ae_r2:"Medical appointment",ae_r3:"Family reason",ae_r4:"Other",ae_n:"Note (optional)",ae_s:"Send absence",ae_e1:"Please choose a start date.",ae_e2:"The end date can’t be before the start date.",ae_ok:"Absence sent to Ms Weber and the secretariat.",ae_l:"Reported absences",ae_em:"No absences reported yet.",ae_c:"Cancel",ae_st:"Sent",ae_cx:"Cancelled",chint:"Tip: double-click Cycles to open the full page.",nhint:"Tip: double-click News to open the full page.",nwall:"View all news →",nws:"All the school’s news and stories, newest first.",nwsx:"Sample dates and content for this concept project.",yall:"View all cycles →",yat:"All cycles",yas:"Ages, buildings, teachers and contacts for Cycles 1 to 4, all in one place.",dttl:"School calendar 2026/2027",dall:"View full calendar →",dhint:"Tip: double-click Calendar to open the full page.",dkey:"Key dates",dhol:"School holidays",dsm:"Summer holidays 2027",dcd:"days until the summer holidays",dev:"School events (sample)",dnow:"Now",dnx:"Next",dpast:"Past",dsrc:"Official dates from the Luxembourg Ministry of Education (MENJE).",dpdf:"Official PDF",dbk:"Back to home",hAll:"All Saints Day holidays",hChr:"Christmas holidays",hCar:"Carnival holidays",hEas:"Easter holidays",hPen:"Pentecost holidays",hSum:"Summer holidays",kStart:"First day of school",kEnd:"Last day of school",kAsc:"Ascension Day (day off)",kPm:"Pentecost Monday (public holiday)",kGd:"Grand Duke’s birthday (public holiday)",eRun:"Charity run for children with cancer",ePic:"Family picnic in the school garden",kd:"Choose your child’s cycle and class to see the teacher, building and contacts. No code needed.",k1:"Cycle",k2:"Class",kgo:"Show contacts",kerr:"These details don’t match. Try the demo values.",kdemo:"Sample classes, teachers and emails for this concept project.",kcy:"Cycle",kcl:"Class",krm:"Room",kte:"Teacher",kbu:"Building",kem:"Email",kph:"School phone",kop:"Open cycle page",kag:"Search again"},
+fr:{kt:"Contact rapide",mn:"Menu",dt:"La différence Gaasperech",d1t:"Langues",d1b:"Les enfants grandissent avec le luxembourgeois, l’allemand et le français. Leçons, chansons et histoires renforcent la confiance dans chaque langue, pas à pas, des premières années à la fin de l’école primaire.",d2t:"Ensemble",d2b:"Les parents sont des partenaires. Le comité d’école, les représentants des parents et l’espace parents rapprochent les familles de la vie de l’école : devoirs, notes et messages au même endroit.",d3t:"Après l’école",d3b:"La Maison Relais accueille les enfants avant et après les cours et pendant les vacances scolaires, avec repas, jeux, activités et aide aux devoirs dans un cadre calme et bienveillant.",d4t:"Dehors",d4b:"Le jardin de l’école est aussi une salle de classe. Pique-niques en famille, courses solidaires et journées nature aident les enfants à bouger, explorer et se sentir membres d’une communauté.",dn:"Texte d’exemple pour ce projet conceptuel.",ql:"Liens rapides",gd:"Télécharger le guide de l’école (PDF)",gds:"Guide de l’école",sq:"Rechercher",sqt:"Rechercher sur le site",sqp:"Posez une question, ex. vacances de Noël",sqn:"Aucun résultat. Essayez un autre mot, comme « vacances », « e-mail » ou « Maison Relais ».",sqh:"Recherches fréquentes",sqch:"Vacances de Noël|Absence|Maison Relais|E-mail enseignant|Adresse",sqa:"Signaler une absence",sqad:"Espace parents · prévenez l’école de l’absence de votre enfant",sqw:"Devoirs et notes de l’enseignant",sqwd:"Espace parents · devoirs de la semaine, notes et activités",sqg:"Trouver l’enseignant de mon enfant",sqgd:"Contact rapide · choisissez cycle et classe, sans code",sqc:"Adresse et téléphone de l’école",sqs:"Service Enseignement (Ville de Luxembourg)",sqnow:"En cours",sqin:"dans {n} jours",sqr:"résultats",pstay:"Rester connecté sur cet appareil",cm_ft:"Comité d’école et parents",pmr:"Messages",mr_t:"Écrire à un représentant",mr_d:"Écrivez au comité d’école ou au représentant des parents de votre cycle. Pas besoin d’e-mail.",mr_to:"À",mr_m:"Message",mr_s:"Envoyer le message",mr_e:"Veuillez écrire un message.",mr_ok:"Message envoyé (démo) à : ",pfy:"Maison Relais",fy_pt:"Inscrire les jours de Lina",fy_pd:"Choisissez les jours et créneaux dont Lina a besoin. Le foyer confirme la demande.",fy_s1:"Repas 12 h 30–14 h",fy_s2:"Activités 14 h–16 h",fy_s3:"Goûter 16 h–18 h 30",fy_ps:"Envoyer la demande",fy_ok:"Demande envoyée au foyer : ",fy_no:"Veuillez cocher au moins un créneau.",pae:"Absences",ae_t:"Signaler une absence pour Lina",ae_d:"Mme Weber et le secrétariat sont prévenus en une étape. Pas besoin d’appeler ni d’écrire.",ae_f:"Du",ae_to:"Au (facultatif)",ae_r:"Motif",ae_r1:"Maladie",ae_r2:"Rendez-vous médical",ae_r3:"Motif familial",ae_r4:"Autre",ae_n:"Remarque (facultatif)",ae_s:"Envoyer l’absence",ae_e1:"Veuillez choisir une date de début.",ae_e2:"La date de fin ne peut pas précéder la date de début.",ae_ok:"Absence envoyée à Mme Weber et au secrétariat.",ae_l:"Absences signalées",ae_em:"Aucune absence signalée pour l’instant.",ae_c:"Annuler",ae_st:"Envoyée",ae_cx:"Annulée",chint:"Astuce : double-cliquez sur Cycles pour ouvrir la page complète.",nhint:"Astuce : double-cliquez sur Actualités pour ouvrir la page complète.",nwall:"Voir toutes les actualités →",nws:"Toutes les actualités et témoignages de l’école, des plus récents aux plus anciens.",nwsx:"Dates et contenus d’exemple pour ce projet conceptuel.",yall:"Voir tous les cycles →",yat:"Tous les cycles",yas:"Âges, bâtiments, enseignants et contacts des cycles 1 à 4, au même endroit.",dttl:"Calendrier scolaire 2026/2027",dall:"Voir le calendrier complet →",dhint:"Astuce : double-cliquez sur Calendrier pour ouvrir la page complète.",dkey:"Dates clés",dhol:"Vacances scolaires",dsm:"Vacances d’été 2027",dcd:"jours avant les vacances d’été",dev:"Événements de l’école (exemples)",dnow:"En cours",dnx:"Prochaines",dpast:"Terminées",dsrc:"Dates officielles du ministère de l’Éducation nationale du Luxembourg (MENJE).",dpdf:"PDF officiel",dbk:"Retour à l’accueil",hAll:"Congé de la Toussaint",hChr:"Vacances de Noël",hCar:"Congé de Carnaval",hEas:"Vacances de Pâques",hPen:"Congé de la Pentecôte",hSum:"Vacances d’été",kStart:"Rentrée des classes",kEnd:"Fin de l’année scolaire",kAsc:"Ascension (jour de congé)",kPm:"Lundi de Pentecôte (jour férié)",kGd:"Anniversaire du Grand-Duc (jour férié)",eRun:"Course solidaire pour les enfants atteints de cancer",ePic:"Pique-nique en famille dans le jardin de l’école",kd:"Choisissez le cycle et la classe de votre enfant pour voir l’enseignant, le bâtiment et les contacts. Aucun code nécessaire.",k1:"Cycle",k2:"Classe",kgo:"Afficher les contacts",kerr:"Ces informations ne correspondent pas. Essayez les valeurs de démo.",kdemo:"Classes, enseignants et e-mails d’exemple pour ce projet conceptuel.",kcy:"Cycle",kcl:"Classe",krm:"Salle",kte:"Enseignant",kbu:"Bâtiment",kem:"E-mail",kph:"Téléphone de l’école",kop:"Ouvrir la page du cycle",kag:"Nouvelle recherche"},
+de:{kt:"Schnellkontakt",mn:"Menü",dt:"Der Gaasperech-Unterschied",d1t:"Sprachen",d1b:"Die Kinder wachsen mit Luxemburgisch, Deutsch und Französisch auf. Unterricht, Lieder und Geschichten stärken das Selbstvertrauen in jeder Sprache, Schritt für Schritt, von den ersten Jahren bis zum Ende der Grundschule.",d2t:"Gemeinsam",d2b:"Eltern sind Partner. Schulkomitee, Elternvertreter und das Elternportal halten Familien nah am Schulleben: Hausaufgaben, Notizen und Nachrichten an einem Ort.",d3t:"Nach der Schule",d3b:"Die Maison Relais betreut die Kinder vor und nach dem Unterricht und in den Schulferien, mit Mittagessen, Spiel, Aktivitäten und Hausaufgabenhilfe in ruhiger, fürsorglicher Umgebung.",d4t:"Draußen",d4b:"Auch der Schulgarten ist ein Klassenzimmer. Familienpicknicks, Spendenläufe und Naturtage helfen den Kindern, sich zu bewegen, zu entdecken und sich als Teil einer Gemeinschaft zu fühlen.",dn:"Beispieltext für dieses Konzeptprojekt.",ql:"Schnellzugriff",gd:"Schulführer herunterladen (PDF)",gds:"Schulführer",sq:"Suchen",sqt:"Website durchsuchen",sqp:"Frage stellen, z. B. Weihnachtsferien",sqn:"Keine Treffer. Versuchen Sie ein anderes Wort, z. B. „Ferien“, „E-Mail“ oder „Maison Relais“.",sqh:"Beliebte Suchen",sqch:"Weihnachtsferien|Abwesenheit|Maison Relais|Lehrer E-Mail|Adresse",sqa:"Abwesenheit melden",sqad:"Elternportal · Schule über die Abwesenheit Ihres Kindes informieren",sqw:"Hausaufgaben und Lehrernotizen",sqwd:"Elternportal · Wochenaufgaben, Notizen und Aktivitäten",sqg:"Lehrkraft meines Kindes finden",sqgd:"Schnellkontakt · Zyklus und Klasse wählen, ohne Code",sqc:"Adresse und Telefon der Schule",sqs:"Service Enseignement (Stadt Luxemburg)",sqnow:"Jetzt",sqin:"in {n} Tagen",sqr:"Treffer",pstay:"Auf diesem Gerät angemeldet bleiben",cm_ft:"Schulkomitee und Eltern",pmr:"Nachrichten",mr_t:"Vertreter anschreiben",mr_d:"Schreiben Sie dem Schulkomitee oder dem Elternvertreter Ihres Zyklus. Keine E-Mail nötig.",mr_to:"An",mr_m:"Nachricht",mr_s:"Nachricht senden",mr_e:"Bitte eine Nachricht schreiben.",mr_ok:"Nachricht gesendet (Demo) an: ",pfy:"Maison Relais",fy_pt:"Linas Tage anmelden",fy_pd:"Wählen Sie die Tage und Zeiten, an denen Lina Betreuung braucht. Der Foyer bestätigt die Anfrage.",fy_s1:"Mittag 12:30–14:00",fy_s2:"Aktivitäten 14:00–16:00",fy_s3:"Snack 16:00–18:30",fy_ps:"Anfrage senden",fy_ok:"Anfrage an den Foyer gesendet: ",fy_no:"Bitte mindestens einen Zeitraum ankreuzen.",pae:"Fehlzeiten",ae_t:"Fehlzeit für Lina melden",ae_d:"Frau Weber und das Sekretariat werden in einem Schritt informiert. Kein Anruf, keine E-Mail nötig.",ae_f:"Von",ae_to:"Bis (optional)",ae_r:"Grund",ae_r1:"Krankheit",ae_r2:"Arzttermin",ae_r3:"Familiärer Grund",ae_r4:"Sonstiges",ae_n:"Notiz (optional)",ae_s:"Fehlzeit senden",ae_e1:"Bitte ein Startdatum wählen.",ae_e2:"Das Enddatum darf nicht vor dem Startdatum liegen.",ae_ok:"Fehlzeit an Frau Weber und das Sekretariat gesendet.",ae_l:"Gemeldete Fehlzeiten",ae_em:"Noch keine Fehlzeiten gemeldet.",ae_c:"Stornieren",ae_st:"Gesendet",ae_cx:"Storniert",chint:"Tipp: Doppelklick auf Zyklen öffnet die ganze Seite.",nhint:"Tipp: Doppelklick auf Aktuelles öffnet die ganze Seite.",nwall:"Alle Meldungen ansehen →",nws:"Alle Meldungen und Geschichten der Schule, die neuesten zuerst.",nwsx:"Beispieldaten und -inhalte für dieses Konzeptprojekt.",yall:"Alle Zyklen ansehen →",yat:"Alle Zyklen",yas:"Alter, Gebäude, Lehrkräfte und Kontakte der Zyklen 1 bis 4 an einem Ort.",dttl:"Schulkalender 2026/2027",dall:"Ganzen Kalender ansehen →",dhint:"Tipp: Doppelklick auf Kalender öffnet die ganze Seite.",dkey:"Wichtige Termine",dhol:"Schulferien",dsm:"Sommerferien 2027",dcd:"Tage bis zu den Sommerferien",dev:"Schulveranstaltungen (Beispiele)",dnow:"Aktuell",dnx:"Als Nächstes",dpast:"Vorbei",dsrc:"Offizielle Termine des luxemburgischen Bildungsministeriums (MENJE).",dpdf:"Offizielles PDF",dbk:"Zurück zur Startseite",hAll:"Allerheiligenferien",hChr:"Weihnachtsferien",hCar:"Karnevalsferien",hEas:"Osterferien",hPen:"Pfingstferien",hSum:"Sommerferien",kStart:"Schulbeginn",kEnd:"Schuljahresende",kAsc:"Christi Himmelfahrt (freier Tag)",kPm:"Pfingstmontag (Feiertag)",kGd:"Geburtstag des Großherzogs (Feiertag)",eRun:"Spendenlauf für krebskranke Kinder",ePic:"Familienpicknick im Schulgarten",kd:"Wählen Sie Zyklus und Klasse Ihres Kindes, um Lehrkraft, Gebäude und Kontakte zu sehen. Kein Code nötig.",k1:"Zyklus",k2:"Klasse",kgo:"Kontakte anzeigen",kerr:"Die Angaben stimmen nicht überein. Probieren Sie die Demowerte.",kdemo:"Beispielklassen, Lehrkräfte und E-Mails für dieses Konzeptprojekt.",kcy:"Zyklus",kcl:"Klasse",krm:"Raum",kte:"Lehrkraft",kbu:"Gebäude",kem:"E-Mail",kph:"Telefon der Schule",kop:"Zyklusseite öffnen",kag:"Neue Suche"}
+};
+for(var k in K)Object.assign(T[k],K[k]);
+var C={
+en:{xback:"All cycles",xmore:"See details →",xw:"Where to find this cycle",xt:"Teachers",xts:"Sample names for this concept project. The school confirms the real teachers each year.",xi:"Important contacts",xcm:"School committee",xcn:"Concierge (phone)",xed:"City Education Service",xhrs:"Mon–Fri, 8:00–12:00 and 13:30–17:00",xmap:"Open in Google Maps",xsrc:"Addresses and contacts from the City of Luxembourg website.",xtr:"Transition class (cycles 2–4)",xcl:"Class"},
+fr:{xback:"Tous les cycles",xmore:"Voir les détails →",xw:"Où trouver ce cycle",xt:"Enseignants",xts:"Noms d’exemple pour ce projet conceptuel. L’école confirme chaque année les vrais enseignants.",xi:"Contacts importants",xcm:"Comité d’école",xcn:"Concierge (téléphone)",xed:"Service Enseignement de la Ville",xhrs:"Lun.–ven., 8 h–12 h et 13 h 30–17 h",xmap:"Ouvrir dans Google Maps",xsrc:"Adresses et contacts issus du site de la Ville de Luxembourg.",xtr:"Classe de transition (cycles 2 à 4)",xcl:"Classe"},
+de:{xback:"Alle Zyklen",xmore:"Details ansehen →",xw:"Wo Sie diesen Zyklus finden",xt:"Lehrkräfte",xts:"Beispielnamen für dieses Konzeptprojekt. Die Schule bestätigt die tatsächlichen Lehrkräfte jedes Jahr.",xi:"Wichtige Kontakte",xcm:"Schulkomitee",xcn:"Concierge (Telefon)",xed:"Bildungsdienst der Stadt",xhrs:"Mo–Fr, 8–12 Uhr und 13:30–17 Uhr",xmap:"In Google Maps öffnen",xsrc:"Adressen und Kontakte von der Website der Stadt Luxemburg.",xtr:"Übergangsklasse (Zyklen 2–4)",xcl:"Klasse"}
+};
+for(var k in C)Object.assign(T[k],C[k]);
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=T[l][e.getAttribute("data-i")]});
+  document.querySelectorAll(".lm button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});document.getElementById("cur").textContent=l.toUpperCase();
+  document.title="Schoul Gaasperech";
+}
+function setFilter(f){
+  document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.f===f)});
+  document.querySelectorAll(".card").forEach(function(c){c.hidden=!(f==="all"||c.dataset.t===f)});
+}
+var M=[[document.getElementById("gl"),document.getElementById("lm")]];
+function closeAll(){M.forEach(function(m){m[1].hidden=true;m[0].setAttribute("aria-expanded","false")})}
+M.forEach(function(m){m[0].addEventListener("click",function(e){e.stopPropagation();var o=m[1].hidden;closeAll();m[1].hidden=!o;m[0].setAttribute("aria-expanded",String(o))})});
+document.addEventListener("click",closeAll);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
+document.querySelectorAll(".lm button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.l)})});
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setFilter(b.dataset.f)})});
+var n=(navigator.language||"en").slice(0,2);
+setLang(T[n]?n:"en");setFilter("all");
+function goHome(){if(typeof CUR!=="undefined"&&(CUR||CAL||ALL||NWP||FYP||CMP||VSP))location.hash="top"}
+var pt=document.getElementById("portal"),plf,pd,pe,pm,pso,pin=false;
+function pTab(t){document.querySelectorAll("#pd [data-v]").forEach(function(v){v.hidden=v.dataset.v!==t});document.querySelectorAll("#pd [data-p]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===t)})}
+function pInit(){
+  pt.appendChild(document.getElementById("ptpl").content.cloneNode(true));
+  plf=document.getElementById("pl");pd=document.getElementById("pd");pe=document.getElementById("pe");pm=document.getElementById("pm");pso=document.getElementById("pso");
+  document.getElementById("pc").addEventListener("click",function(){pClose();goHome()});
+  plf.addEventListener("submit",function(e){e.preventDefault();
+    if(document.getElementById("pk1").value.trim().toUpperCase()==="GASP"&&document.getElementById("pk2").value.trim()==="2026"){plf.hidden=true;pe.hidden=true;pd.hidden=false;try{if(document.getElementById("pstay").checked)localStorage.setItem("gp-stay","1")}catch(x){}pTab(goT||"a");if(goT==="r")mrRend();goT=""}else{pe.hidden=false}});
+  document.querySelectorAll("#pd [data-p]").forEach(function(b){b.addEventListener("click",function(){pTab(b.dataset.p)})});
+  document.getElementById("po").addEventListener("click",function(){pm.hidden=false;document.getElementById("pno").focus()});
+  document.getElementById("pno").addEventListener("click",function(){pm.hidden=true});
+  document.getElementById("pyes").addEventListener("click",function(){pm.hidden=true;pd.hidden=true;plf.reset();pe.hidden=true;pso.hidden=false;try{localStorage.removeItem("gp-stay")}catch(x){}document.getElementById("pbk").focus()});
+  document.getElementById("pbk").addEventListener("click",function(){pso.hidden=true;plf.hidden=false;document.getElementById("pk1").focus()});
+  document.getElementById("pbs").addEventListener("click",function(){pso.hidden=true;plf.hidden=false;pClose()});
+  aInit();fInit();mrInit();try{if(localStorage.getItem("gp-stay")==="1"){plf.hidden=true;pd.hidden=false;pTab(goT||"a");if(goT==="r")mrRend();goT=""}}catch(x){}setLang(document.documentElement.lang);pin=true}
+function pOpen(){if(!pin)pInit();pt.hidden=false;document.body.style.overflow="hidden";document.getElementById("pk1").focus()}
+function pClose(){pt.hidden=true;document.body.style.overflow="";document.getElementById("pq").focus()}
+document.getElementById("pq").addEventListener("click",function(e){e.preventDefault();pOpen()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pt.hidden){if(pm&&!pm.hidden)pm.hidden=true;else pClose()}});
+var CY={1:{a:"3–5",c:"var(--orange)",b:[["GPVEP","19, rue Verdi","L-2664"],["GPVRO","8, rue Gioachino Rossini","L-2451"],["GPVGA","46, rue de Gasperich","L-1617"]],t:[["1A","C. Schmit"],["1B","M. Costa"],["1C","L. Hoffmann"]]},
+2:{a:"6–7",c:"var(--violet)",b:[["GPVER","17, rue Verdi","L-2664"],["GPV15","15, rue Verdi","L-2664",1]],t:[["2A","P. Reuter"],["2B","S. Weber"],["2C","N. Kieffer"]]},
+3:{a:"8–9",c:"var(--teal)",b:[["GPVER","17, rue Verdi","L-2664"],["GPV15","15, rue Verdi","L-2664",1]],t:[["3A","A. Thill"],["3B","J. Bernard"],["3C","R. Ferreira"]]},
+4:{a:"10–11",c:"var(--blue)",b:[["GPVGA","46, rue de Gasperich","L-1617"],["GPV15","15, rue Verdi","L-2664",1]],t:[["4A","T. Wagner"],["4B","E. Muller"],["4C","M. Santos"]]}};
+var CUR=0;
+function renderCy(n){
+  var d=CY[n],t=T[document.documentElement.lang],m="https://www.google.com/maps/search/?api=1&query=";
+  var bs=d.b.map(function(b){return '<div class="bc"><b>'+b[0]+(b[3]?" · "+t.xtr:"")+'</b><p>'+b[1]+', '+b[2]+' Luxembourg</p><a class="btn" target="_blank" rel="noopener" href="'+m+encodeURIComponent(b[1]+" "+b[2]+" Luxembourg")+'">'+t.xmap+'</a></div>'}).join("");
+  var ts=d.t.map(function(x){return '<li><b>'+t.xcl+' '+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("");
+  document.getElementById("cpb").innerHTML='<a class="back" href="#cycles">← '+t.xback+'</a><div class="cph" style="--ac:'+d.c+'"><div class="age">'+d.a+'</div><h1>'+t["y"+n]+'</h1><p>'+t["z"+n]+'</p></div>'
+   +'<div class="cpb"><h2>'+t.xw+'</h2><div class="cg">'+bs+'</div>'
+   +'<h2>'+t.xt+'</h2><ul class="tl">'+ts+'</ul><p class="sx">'+t.xts+'</p>'
+   +'<h2>'+t.xi+'</h2><div class="cg"><div class="bc"><b>'+t.xcm+'</b><p><a href="mailto:comite@luxe-gasp.edumail.lu">comite@luxe-gasp.edumail.lu</a></p></div><div class="bc"><b>'+t.xcn+'</b><p><a href="tel:+35247966580">+352 4796 6580</a></p></div><div class="bc"><b>'+t.xed+'</b><p><a href="mailto:enseignement@vdl.lu">enseignement@vdl.lu</a><br><a href="tel:+35247962955">+352 4796 2955</a><br>20, rue du Commerce, L-1351 Luxembourg</p><p class="sx">'+t.xhrs+'</p></div></div>'
+   +'<p class="sx">'+t.xsrc+' <a href="https://www.vdl.lu/fr/vivre/education-et-formations/scolariser-ses-enfants/ecoles-de-la-ville/ecole-gasperich" target="_blank" rel="noopener">vdl.lu</a></p></div>';
+}
+var CAL=false,ALL=false,NWP=false,FYP=false,CMP=false,VSP=false,_sl=setLang;setLang=function(l){_sl(l);if(CAL)renderCal();else if(ALL)renderAll();else if(NWP)renderNews();else if(FYP)renderFoyer();else if(CMP)renderCommittee();else if(CUR)renderCy(CUR);renderCalMenu();renderCyMenu();renderNwMenu()};
+function route(){
+  calClose();cyClose();nwClose();
+  var m=/^#cycle-([1-4])$/.exec(location.hash),isC=location.hash==="#calendar",isA=location.hash==="#cycles-all",isN=location.hash==="#news-all",isF=location.hash==="#foyer",isM=location.hash==="#committee",isV=location.hash==="#visit",home=document.getElementById("top"),cp=document.getElementById("cp");
+  if(m||isC||isA||isN||isF||isM||isV){CUR=m?+m[1]:0;CAL=isC;ALL=isA;NWP=isN;FYP=isF;CMP=isM;VSP=isV;if(!home.hidden)homeY=window.scrollY;home.hidden=true;cp.hidden=false;if(isC)renderCal();else if(isA)renderAll();else if(isN)renderNews();else if(isF)renderFoyer();else if(isM)renderCommittee();else if(isV)renderVisit();else renderCy(CUR);window.scrollTo({top:0,behavior:"instant"});if(ready){if(isC||isA||isN||isF||isM||isV)rise(cp,600);else reveal(cp,700)}}
+  else{var wc=CAL||ALL||NWP||FYP||CMP||VSP,was=CUR||CAL||ALL||NWP||FYP||CMP||VSP;CUR=0;CAL=false;ALL=false;NWP=false;FYP=false;CMP=false;VSP=false;cp.hidden=true;home.hidden=false;var el=document.getElementById(location.hash.slice(1));if(was&&BK){window.scrollTo({top:homeY,behavior:"instant"})}else if(was&&el)el.scrollIntoView({behavior:"instant"});BK=false;if(was){if(wc)rise(home,600);else reveal(home,700)}}
+  ready=true;
+}
+var ready=false,homeY=0,BK=false;
+var MNF=null;
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a.back"),l=e.target.closest&&e.target.closest("a");BK=!!a;
+  if(a&&MNF&&!/^#(calendar|cycles-all|news-all|foyer|committee|visit|cycle-\d)$/.test(a.getAttribute("href")||"")){
+    e.preventDefault();var h=MNF.h;MNF=null;
+    mnOpen(true);
+    if((location.hash||"#top")!==h)location.hash=h;
+  }else if(l&&!a&&!l.closest("#mn")&&(l.getAttribute("href")||"").charAt(0)==="#")MNF=null;
+},true);
+var lx=innerWidth/2,ly=innerHeight/2;
+document.addEventListener("click",function(e){if(e.detail===0){var b=e.target.getBoundingClientRect();lx=b.left+b.width/2;ly=b.top+b.height/2}else{lx=e.clientX;ly=e.clientY}},true);
+function rise(el,ms){
+  if(!el.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  el.animate([{opacity:0,transform:"translateY(28px)"},{opacity:1,transform:"none"}],{duration:ms,easing:"cubic-bezier(.22,.7,.2,1)"});
+}
+function reveal(el,ms){
+  if(!el.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var r=el.getBoundingClientRect(),x=lx-r.left,y=ly-r.top,R=Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y));
+  el.animate([{clipPath:"circle(0px at "+x+"px "+y+"px)"},{clipPath:"circle("+R+"px at "+x+"px "+y+"px)"}],{duration:ms||700,easing:"cubic-bezier(.4,0,.2,1)"});
+}
+var QROOM={"1A":3,"1B":4,"1C":5,"2A":13,"2B":14,"2C":15,"3A":23,"3B":24,"3C":25,"4A":33,"4B":34,"4C":35};
+var qc=document.getElementById("qc"),qin=false,QK=false,qf,qr;
+function qOpts(){
+  var t=T[document.documentElement.lang],c=document.getElementById("kk1"),k=document.getElementById("kk2"),cv=c.value||"1",kv=k.value;
+  c.innerHTML=[1,2,3,4].map(function(n){return '<option value="'+n+'">'+t["y"+n]+' · '+CY[n].a+'</option>'}).join("");c.value=cv;
+  k.innerHTML=CY[+c.value].t.map(function(x){return '<option value="'+x[0]+'">'+t.xcl+' '+x[0]+'</option>'}).join("");
+  if(kv&&Array.prototype.some.call(k.options,function(o){return o.value===kv}))k.value=kv;
+}
+function qRender(){
+  var t=T[document.documentElement.lang],n=+document.getElementById("kk1").value,cls=document.getElementById("kk2").value,d=CY[n];
+  var te=d.t.filter(function(x){return x[0]===cls})[0][1],b=n===1?d.b["ABC".indexOf(cls.charAt(1))]:d.b[0],em=te.toLowerCase().replace(/\s+/g,"")+"@demo.example";
+  function row(a,v){return '<li><b>'+a+'</b><span>'+v+'</span></li>'}
+  qr.innerHTML='<h2>'+t.xcl+' '+cls+'</h2><ul class="tl">'+row(t.kcy,t["y"+n])+row(t.krm,QROOM[cls])+row(t.kte,te)+row(t.kbu,b[0]+' · '+b[1]+', '+b[2]+' Luxembourg')+row(t.kem,'<a href="mailto:'+em+'">'+em+'</a>')+row(t.kph,'<a href="tel:+35247966580">+352 4796 6580</a>')+'</ul><div class="kb"><a class="btn kop" href="#cycle-'+n+'">'+t.kop+'</a><button class="btn ghost" id="kag" type="button">'+t.kag+'</button></div><p class="pm">'+t.kdemo+'</p>';
+}
+function qInit(){
+  qc.appendChild(document.getElementById("qtpl").content.cloneNode(true));
+  qf=document.getElementById("kf");qr=document.getElementById("kr");
+  document.getElementById("kc").addEventListener("click",function(){qClose();goHome()});
+  document.getElementById("kk1").addEventListener("change",function(){document.getElementById("kk2").innerHTML="";qOpts()});
+  qf.addEventListener("submit",function(e){e.preventDefault();QK=true;qf.hidden=true;qr.hidden=false;qRender()});
+  qr.addEventListener("click",function(e){
+    if(e.target.id==="kag"){qr.hidden=true;qf.hidden=false;QK=false}
+    else if(e.target.classList.contains("kop")){qClose()}});
+  setLang(document.documentElement.lang);qOpts();qin=true}
+function qOpen(){if(!qin)qInit();qc.hidden=false;document.body.style.overflow="hidden";if(!qf.hidden)document.getElementById("kk1").focus()}
+function qClose(){qc.hidden=true;document.body.style.overflow=""}
+document.querySelectorAll("[data-q]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();qOpen()})});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!qc.hidden)qClose()});
+var _s2=setLang;setLang=function(l){_s2(l);if(qin){qOpts();if(QK)qRender()}};
+var HS=0,HK=[["rk","h1","sub","r1"],["rk2","hh2","sb2","r2"]];
+document.getElementById("hnx").addEventListener("click",function(){
+  HS=1-HS;
+  document.querySelector(".hero").classList.toggle("s2",HS===1);
+  ["hrk","hh1","hsb","hbt"].forEach(function(id,i){document.getElementById(id).setAttribute("data-i",HK[HS][i])});
+  setLang(document.documentElement.lang);
+  document.getElementById("hn").textContent=(HS+1)+" / 2";
+  var c=document.getElementById("hc");
+  if(c.animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches)c.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}],{duration:800,easing:"ease-in-out"});
+});
+var HOL=[["hAll","2026-10-31","2026-11-08"],["hChr","2026-12-19","2027-01-03"],["hCar","2027-02-06","2027-02-14"],["hEas","2027-03-27","2027-04-11"],["hPen","2027-05-29","2027-06-06"],["hSum","2027-07-16","2027-09-14"]];
+var KEY=[["kStart","2026-09-15"],["kEnd","2027-07-15"],["kAsc","2027-05-06"],["kPm","2027-05-17"],["kGd","2027-06-23"]];
+function pdt(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function fdt(d,o){return d.toLocaleDateString(document.documentElement.lang,o||{day:"numeric",month:"short",year:"numeric"})}
+function rng(a,b){return fdt(pdt(a))+" – "+fdt(pdt(b))}
+function day0(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function renderCalMenu(){
+  var t=T[document.documentElement.lang],td=day0(),up=HOL.slice(0,5).filter(function(x){return pdt(x[2])>=td}).slice(0,3).concat([HOL[5]]);
+  document.getElementById("calm").innerHTML=up.map(function(x,i){return '<div class="ci'+(i===0?' nx':'')+'" role="none"><b>'+t[x[0]]+'</b><small>'+rng(x[1],x[2])+'</small></div>'}).join("")+(CAL?'<a class="ca" role="menuitem" href="#top">← '+t.dbk+'</a>':'<p class="ch">'+t.dhint+'</p><a class="ca" role="menuitem" href="#calendar">'+t.dall+'</a>');
+}
+function renderCal(){
+  var t=T[document.documentElement.lang],td=day0(),nx=-1;
+  HOL.forEach(function(x,i){if(nx<0&&pdt(x[2])>=td)nx=i});
+  var hs=HOL.slice(0,5).map(function(x,i){var s=pdt(x[1]),e=pdt(x[2]),b=e<td?[t.dpast,""]:(s<=td?[t.dnow," nx"]:(i===nx?[t.dnx," nx"]:["",""]));
+    return '<li><div><b>'+t[x[0]]+'</b><small>'+rng(x[1],x[2])+'</small></div>'+(b[0]?'<span class="bd'+b[1]+'">'+b[0]+'</span>':'')+'</li>'}).join("");
+  var ks=KEY.map(function(x){return '<li><div><b>'+t[x[0]]+'</b><small>'+fdt(pdt(x[1]),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</small></div></li>'}).join("");
+  var ev=["eRun","ePic"].map(function(k){return '<li><div><b>'+t[k]+'</b><small>'+t.tbc+'</small></div></li>'}).join("");
+  var days=Math.max(0,Math.ceil((pdt(HOL[5][1])-td)/864e5));
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--orange)"><div class="age">26/27</div><h1>'+t.dttl+'</h1></div><div class="cpb">'
+   +'<h2>'+t.dsm+'</h2><div class="sm"><div class="n">'+days+'</div><div><b>'+t.dcd+'</b><p>'+rng(HOL[5][1],HOL[5][2])+'</p></div></div>'
+   +'<h2>'+t.dkey+'</h2><ul class="tl">'+ks+'</ul><h2>'+t.dhol+'</h2><ul class="tl">'+hs+'</ul><h2>'+t.dev+'</h2><ul class="tl">'+ev+'</ul>'
+   +'<p class="sx">'+t.dsrc+' <a href="https://men.public.lu/en/vacances-scolaires.html" target="_blank" rel="noopener">men.public.lu</a> · <a href="https://men.public.lu/content/dam/men/fr/vacances-scolaires/calendrier-vacances-scolaires-2026-2027.pdf" target="_blank" rel="noopener">'+t.dpdf+'</a></p></div>';
+}
+var calEl=document.getElementById("cal"),calM=document.getElementById("calm");
+function calClose(){calM.hidden=true;calEl.setAttribute("aria-expanded","false")}
+function calOpen(){
+  renderCalMenu();calM.hidden=false;calEl.setAttribute("aria-expanded","true");
+  var r=calEl.getBoundingClientRect(),w=calM.offsetWidth;
+  calM.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";calM.style.top=(r.bottom+6)+"px";
+}
+calEl.addEventListener("click",function(){closeAll();cyClose()});
+document.getElementById("gl").addEventListener("click",function(){calClose();cyClose();nwClose()});
+document.addEventListener("click",function(e){if(!calM.contains(e.target))calClose();if(!cyM.contains(e.target))cyClose();if(!nwM.contains(e.target))nwClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){calClose();cyClose();nwClose()}});
+renderCalMenu();
+var cyEl=document.getElementById("cyb"),cyM=document.getElementById("cym");
+function cyClose(){if(!cyM)return;cyM.hidden=true;cyEl.setAttribute("aria-expanded","false")}
+function renderCyMenu(){
+  if(!cyM)return;var t=T[document.documentElement.lang];
+  cyM.innerHTML=[1,2,3,4].map(function(n){return '<a class="ci" role="menuitem" href="#cycle-'+n+'"><b>'+t["y"+n]+' · '+CY[n].a+'</b><small>'+t["z"+n]+'</small></a>'}).join("")
+   +(ALL?'<a class="ca" role="menuitem" href="#top">← '+t.dbk+'</a>':'<p class="ch">'+t.chint+'</p><a class="ca" role="menuitem" href="#cycles-all">'+t.yall+'</a>');
+}
+function cyOpen(){
+  renderCyMenu();cyM.hidden=false;cyEl.setAttribute("aria-expanded","true");
+  var r=cyEl.getBoundingClientRect(),w=cyM.offsetWidth;
+  cyM.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";cyM.style.top=(r.bottom+6)+"px";
+}
+cyEl.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();closeAll();calClose();nwClose();cyM.hidden?cyOpen():cyClose()});
+cyEl.addEventListener("dblclick",function(e){e.preventDefault();cyClose();location.hash="cycles-all"});
+function renderAll(){
+  var t=T[document.documentElement.lang];
+  var secs=[1,2,3,4].map(function(n){var d=CY[n];
+    var bs=d.b.map(function(b){return '<li><b>'+b[0]+(b[3]?' · '+t.xtr:'')+'</b><span>'+b[1]+', '+b[2]+'</span></li>'}).join("");
+    var ts=d.t.map(function(x){return '<li><b>'+t.xcl+' '+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("");
+    return '<section class="as" style="--ac:'+d.c+'"><div class="cph"><div class="age">'+d.a+'</div><h2>'+t["y"+n]+'</h2><p>'+t["z"+n]+'</p></div><div class="two"><div><h3>'+t.xw+'</h3><ul class="tl">'+bs+'</ul></div><div><h3>'+t.xt+'</h3><ul class="tl">'+ts+'</ul></div></div><a class="btn" href="#cycle-'+n+'">'+t.xmore+'</a></section>'}).join("");
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--ink)"><h1>'+t.yat+'</h1><p>'+t.yas+'</p></div>'+secs
+   +'<section><h2>'+t.xi+'</h2><div class="cg"><div class="bc"><b>'+t.xcm+'</b><p><a href="mailto:comite@luxe-gasp.edumail.lu">comite@luxe-gasp.edumail.lu</a></p></div><div class="bc"><b>'+t.xcn+'</b><p><a href="tel:+35247966580">+352 4796 6580</a></p></div><div class="bc"><b>'+t.xed+'</b><p><a href="mailto:enseignement@vdl.lu">enseignement@vdl.lu</a><br><a href="tel:+35247962955">+352 4796 2955</a></p></div></div><a class="btn ghost" href="#committee" style="margin-top:18px">'+t.cm_ft+'</a><p class="sx">'+t.xts+' '+t.xsrc+'</p></section>';
+}
+renderCyMenu();
+var NWL=[["eRun","2026-12-09","news"],["ePic","2026-12-05","news"],["m3","2026-12-02","news"],["m1","2026-11-20","news"],["m2","2026-11-12","story"],["m4","2026-10-28","story"]];
+var NWC=["var(--orange)","var(--violet)","var(--teal)","var(--coral)","var(--blue)","var(--sun)"];
+var nwEl=document.getElementById("nwb"),nwM=document.getElementById("nwm");
+function nwClose(){if(!nwM)return;nwM.hidden=true;nwEl.setAttribute("aria-expanded","false")}
+function renderNwMenu(){
+  if(!nwM)return;var t=T[document.documentElement.lang];
+  nwM.innerHTML=NWL.slice(0,3).map(function(n,i){return '<a class="ci'+(i===0?' nx':'')+'" role="menuitem" href="#news-all"><b>'+t[n[0]]+'</b><small>'+(n[2]==="story"?t.tSt:t.tNews)+' · '+fdt(pdt(n[1]))+'</small></a>'}).join("")
+   +(NWP?'<a class="ca" role="menuitem" href="#top">← '+t.dbk+'</a>':'<p class="ch">'+t.nhint+'</p><a class="ca" role="menuitem" href="#news-all">'+t.nwall+'</a>');
+}
+function nwOpen(){
+  renderNwMenu();nwM.hidden=false;nwEl.setAttribute("aria-expanded","true");
+  var r=nwEl.getBoundingClientRect(),w=nwM.offsetWidth;
+  nwM.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";nwM.style.top=(r.bottom+6)+"px";
+}
+nwEl.addEventListener("click",function(){closeAll();cyClose()});
+
+var NIM=["run","pic","book","star","leaf","sun"];
+function nIll(i){var m=NIM[i%NIM.length],c1="#c69491",c2="#f9c8c2",c3="#7d9094",b='<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ng'+i+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1c3f"/><stop offset="1" stop-color="#1d2f72"/></linearGradient></defs><rect width="300" height="150" fill="url(#ng'+i+')"/><g fill="none" stroke="'+c1+'" stroke-opacity=".45" stroke-width="1">';
+var d={
+run:'<ellipse cx="150" cy="80" rx="120" ry="48"/><ellipse cx="150" cy="80" rx="92" ry="34"/><ellipse cx="150" cy="80" rx="64" ry="20"/></g><path d="M40 110 Q110 40 170 85 T270 50" fill="none" stroke="'+c2+'" stroke-width="3" stroke-linecap="round"/><circle cx="270" cy="50" r="9" fill="'+c1+'"/><circle cx="40" cy="110" r="6" fill="'+c3+'"/>',
+pic:'<rect x="70" y="30" width="160" height="95" rx="6"/><path d="M70 105l45-38 35 28 25-20 55 30"/></g><circle cx="205" cy="58" r="12" fill="'+c1+'"/><path d="M70 125l45-58 35 48 25-30 55 40z" fill="'+c3+'" fill-opacity=".5"/>',
+book:'<path d="M150 40v90M150 40C120 25 80 28 55 38v88c25-10 65-13 95 4 30-17 70-14 95-4V38c-25-10-65-13-95 2z"/></g><path d="M150 40C120 25 80 28 55 38v88c25-10 65-13 95 4z" fill="'+c1+'" fill-opacity=".4"/><circle cx="240" cy="30" r="8" fill="'+c2+'"/>',
+star:'<circle cx="150" cy="75" r="62"/><circle cx="150" cy="75" r="40"/></g><path d="M150 32l12 28 30 3-23 20 7 30-26-16-26 16 7-30-23-20 30-3z" fill="'+c2+'"/><circle cx="60" cy="40" r="5" fill="'+c3+'"/><circle cx="250" cy="110" r="7" fill="'+c1+'"/>',
+leaf:'<path d="M0 120Q80 90 150 120T300 110"/><path d="M0 138Q80 108 150 138T300 128"/></g><path d="M150 110C110 100 100 60 150 30c50 30 40 70 0 80z" fill="'+c3+'"/><path d="M150 108V50" stroke="'+c2+'" stroke-width="2"/><circle cx="235" cy="40" r="14" fill="'+c1+'"/>',
+sun:'<circle cx="150" cy="150" r="110"/><circle cx="150" cy="150" r="80"/></g><circle cx="150" cy="95" r="30" fill="'+c2+'"/><path d="M0 130h300v20H0z" fill="'+c3+'" fill-opacity=".55"/><circle cx="60" cy="40" r="5" fill="'+c1+'"/><circle cx="250" cy="60" r="4" fill="'+c1+'"/>'};
+return b+d[m]+'</svg>'}
+document.querySelectorAll("#news .card").forEach(function(c,i){var e=c.querySelector("i");if(e){e.className="ni";e.removeAttribute("style");e.innerHTML=nIll(i+2)}});
+function renderNews(){
+  var t=T[document.documentElement.lang];
+  var cards=NWL.map(function(n,i){return '<article class="card"><i class="ni">'+nIll(i)+'</i><div><small>'+(n[2]==="story"?t.tSt:t.tNews)+' · '+fdt(pdt(n[1]))+'</small><h3>'+t[n[0]]+'</h3></div></article>'}).join("");
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--orange)"><h1>'+t.nw+'</h1><p>'+t.nws+'</p></div><div class="cpb"><div class="news" style="margin-top:24px">'+cards+'</div><p class="sx">'+t.nwsx+'</p></div>';
+}
+renderNwMenu();
+(function(){
+  var ms=[calM,cyM,nwM];
+  function any(){return ms.some(function(m){return !m.hidden})}
+  function sync(){document.documentElement.classList.toggle("mlock",any())}
+  var mo=new MutationObserver(sync);
+  ms.forEach(function(m){mo.observe(m,{attributes:true,attributeFilter:["hidden"]})});
+  function guard(e){
+    if(!any())return;
+    var m=e.target.closest&&e.target.closest(".cm");
+    if(!m||m.scrollHeight<=m.clientHeight)e.preventDefault();
+  }
+  document.addEventListener("wheel",guard,{passive:false});
+  document.addEventListener("touchmove",guard,{passive:false});
+})();
+var goT="",ABS=[{id:1,f:"2026-12-03",t:"2026-12-03",r:"1",n:"",s:"sent"}],ABN=2;
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function aRend(){
+  var ul=document.getElementById("alist");if(!ul)return;var t=T[document.documentElement.lang],td=iso(new Date());
+  ul.innerHTML=ABS.length?ABS.map(function(a){
+    var d=a.t&&a.t!==a.f?rng(a.f,a.t):fdt(pdt(a.f)),can=a.s==="sent"&&(a.t||a.f)>=td;
+    return '<li><div><b>'+d+'</b><small>'+t["ae_r"+a.r]+(a.n?' · '+a.n.replace(/[<>&]/g,"")+'':'')+'</small><span class="bd'+(a.s==="sent"?' nx':'')+'">'+(a.s==="sent"?t.ae_st:t.ae_cx)+'</span></div>'+(can?'<button class="x" type="button" data-a="'+a.id+'">'+t.ae_c+'</button>':'')+'</li>'}).join(""):'<li>'+t.ae_em+'</li>';
+}
+function aInit(){
+  var f=document.getElementById("af"),f1=document.getElementById("af1"),f2=document.getElementById("af2"),er=document.getElementById("aer"),ok=document.getElementById("aok"),td=iso(new Date());
+  f1.min=td;f2.min=td;f1.value=td;
+  f.addEventListener("submit",function(e){
+    e.preventDefault();var t=T[document.documentElement.lang];ok.hidden=true;
+    if(!f1.value){er.textContent=t.ae_e1;er.hidden=false;return}
+    if(f2.value&&f2.value<f1.value){er.textContent=t.ae_e2;er.hidden=false;return}
+    er.hidden=true;
+    ABS.unshift({id:ABN++,f:f1.value,t:f2.value||"",r:document.getElementById("af3").value,n:document.getElementById("af4").value.trim().slice(0,200),s:"sent"});
+    f.reset();f1.value=td;ok.textContent=t.ae_ok;ok.hidden=false;aRend();
+  });
+  document.getElementById("alist").addEventListener("click",function(e){
+    var id=e.target.getAttribute&&e.target.getAttribute("data-a");if(!id)return;
+    ABS.forEach(function(a){if(a.id==+id)a.s="cancelled"});aRend();
+  });
+  aRend();
+}
+var _s3=setLang;setLang=function(l){_s3(l);aRend();var ok=document.getElementById("aok");if(ok)ok.hidden=true;var er=document.getElementById("aer");if(er)er.hidden=true};
+function openAbs(){goT="e";pOpen();if(pd&&!pd.hidden){pTab("e");goT=""}}
+var FYS={
+en:{t:"Maison Relais (after-school care)",sub:"Care after school and during school holidays for children aged 3 to 12, run by the City’s Foyers scolaires. Activities are play-based and mostly in Luxembourgish.",hT:"Term-time hours (Monday to Friday)",
+rows:[["11:50–12:30","Arrival of early-learning and preschool children"],["12:00–12:30","Arrival of Cycle 2–4 children (Mon, Wed, Fri)"],["12:30–14:00","Lunch and activities"],["14:00–16:00","Activities and projects, with homework supervision (Tue, Thu)"],["15:50","Cycle 1 arrivals (Mon, Wed, Fri)"],["16:00–18:00","Snack, activities and homework supervision (Mon, Wed, Fri)"],["18:00–18:30","Supervision and activities"]],
+hH:"School holidays",hHt:"Open Monday to Friday, 7:30–18:30. Closed at weekends and on public holidays, and from 14:00 on 24 December to 1 January.",
+wT:"Where to find us",w1:"Foyer Gasperich (Cycles 1–4)",w2:"Foyer Transition (Cycles 1–4)",tel:"Phone",map:"Open in Google Maps",
+rT:"How to register",r:["Contact the foyer to book an enrolment appointment. Enrolment takes place each spring, so ask the foyer for this year’s dates.","Bring a copy of your childcare voucher contract (Contrat d’adhésion au chèque-service) and a social security certificate for the parents or guardians. EU staff and parents working abroad can give an employment certificate instead.","Parents are usually told the result in mid-June. Your child may be placed on a waiting list."],
+cT:"Costs",cD:"The City applies Chèque-Service Accueil (CSA) rates, and every enrolled child must hold a CSA card.",csa:"About the Chèque-Service Accueil",reg:"Register days in the Parent portal",src:"Information from the City of Luxembourg website. Check with the foyer for current details."},
+fr:{t:"Maison Relais (accueil après l’école)",sub:"Accueil après l’école et pendant les vacances scolaires pour les enfants de 3 à 12 ans, assuré par les Foyers scolaires de la Ville. Les activités sont ludiques et se déroulent surtout en luxembourgeois.",hT:"Horaires en période scolaire (du lundi au vendredi)",
+rows:[["11 h 50–12 h 30","Arrivée des enfants de l’éducation précoce et du préscolaire"],["12 h–12 h 30","Arrivée des enfants des cycles 2 à 4 (lun., mer., ven.)"],["12 h 30–14 h","Repas et activités"],["14 h–16 h","Activités et projets, avec surveillance des devoirs (mar., jeu.)"],["15 h 50","Arrivées du cycle 1 (lun., mer., ven.)"],["16 h–18 h","Goûter, activités et surveillance des devoirs (lun., mer., ven.)"],["18 h–18 h 30","Surveillance et activités"]],
+hH:"Vacances scolaires",hHt:"Ouvert du lundi au vendredi, de 7 h 30 à 18 h 30. Fermé le week-end et les jours fériés, ainsi que du 24 décembre à 14 h au 1er janvier.",
+wT:"Où nous trouver",w1:"Foyer Gasperich (cycles 1 à 4)",w2:"Foyer Transition (cycles 1 à 4)",tel:"Téléphone",map:"Ouvrir dans Google Maps",
+rT:"Comment s’inscrire",r:["Contactez le foyer pour prendre rendez-vous pour l’inscription. Les inscriptions ont lieu chaque printemps : demandez les dates de cette année au foyer.","Apportez une copie de votre contrat d’adhésion au chèque-service et une attestation de sécurité sociale des parents ou tuteurs. Le personnel des institutions européennes et les parents travaillant à l’étranger peuvent fournir une attestation d’emploi.","Les parents sont en général informés du résultat à la mi-juin. Votre enfant peut être placé sur liste d’attente."],
+cT:"Coûts",cD:"La Ville applique les tarifs du Chèque-Service Accueil (CSA), et chaque enfant inscrit doit avoir une carte CSA.",csa:"À propos du Chèque-Service Accueil",reg:"Inscrire des jours dans le portail parents",src:"Informations issues du site de la Ville de Luxembourg. Vérifiez les détails actuels auprès du foyer."},
+de:{t:"Maison Relais (Betreuung nach der Schule)",sub:"Betreuung nach der Schule und in den Schulferien für Kinder von 3 bis 12 Jahren, organisiert von den Foyers scolaires der Stadt. Die Aktivitäten sind spielerisch und finden meist auf Luxemburgisch statt.",hT:"Zeiten im Schuljahr (Montag bis Freitag)",
+rows:[["11:50–12:30","Ankunft der Kinder der Früherziehung und Vorschule"],["12:00–12:30","Ankunft der Kinder der Zyklen 2–4 (Mo, Mi, Fr)"],["12:30–14:00","Mittagessen und Aktivitäten"],["14:00–16:00","Aktivitäten und Projekte, mit Hausaufgabenbetreuung (Di, Do)"],["15:50","Ankunft Zyklus 1 (Mo, Mi, Fr)"],["16:00–18:00","Snack, Aktivitäten und Hausaufgabenbetreuung (Mo, Mi, Fr)"],["18:00–18:30","Betreuung und Aktivitäten"]],
+hH:"Schulferien",hHt:"Geöffnet von Montag bis Freitag, 7:30–18:30 Uhr. Geschlossen an Wochenenden und Feiertagen sowie vom 24. Dezember ab 14 Uhr bis 1. Januar.",
+wT:"So finden Sie uns",w1:"Foyer Gasperich (Zyklen 1–4)",w2:"Foyer Transition (Zyklen 1–4)",tel:"Telefon",map:"In Google Maps öffnen",
+rT:"So melden Sie an",r:["Kontaktieren Sie den Foyer für einen Anmeldetermin. Die Anmeldung findet jedes Frühjahr statt, fragen Sie den Foyer nach den Terminen dieses Jahres.","Bringen Sie eine Kopie Ihres Vertrags für den Chèque-Service (Contrat d’adhésion) und eine Sozialversicherungsbescheinigung der Eltern oder Erziehungsberechtigten mit. EU-Mitarbeitende und im Ausland arbeitende Eltern können stattdessen eine Arbeitsbescheinigung vorlegen.","Eltern erfahren das Ergebnis meist Mitte Juni. Ihr Kind kann auf eine Warteliste kommen."],
+cT:"Kosten",cD:"Die Stadt wendet die Tarife des Chèque-Service Accueil (CSA) an, und jedes angemeldete Kind braucht eine CSA-Karte.",csa:"Mehr zum Chèque-Service Accueil",reg:"Tage im Elternportal anmelden",src:"Angaben von der Website der Stadt Luxemburg. Aktuelle Details erfragen Sie beim Foyer."}};
+var FYL=[["w1","60, rue de Gasperich","L-1617","+352 4796 3231","+35247963231"],["w2","15, rue Verdi","L-2664","+352 4796 6212","+35247966212"]];
+function renderFoyer(){
+  var l=document.documentElement.lang,f=FYS[l],t=T[l];
+  var rows=f.rows.map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>'}).join("");
+  var locs=FYL.map(function(x){return '<div class="bc"><b>'+f[x[0]]+'</b><p>'+x[1]+', '+x[2]+' Luxembourg</p><p>'+f.tel+': <a href="tel:'+x[4]+'">'+x[3]+'</a></p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x[1]+" "+x[2]+" Luxembourg")+'">'+f.map+'</a></div>'}).join("");
+  var steps=f.r.map(function(s,i){return '<li><b>'+(i+1)+'</b><span>'+s+'</span></li>'}).join("");
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--orange)"><h1>'+f.t+'</h1><p>'+f.sub+'</p></div><div class="cpb">'
+   +'<h2>'+f.hT+'</h2><ul class="tl">'+rows+'</ul><h2>'+f.hH+'</h2><p>'+f.hHt+'</p>'
+   +'<h2>'+f.wT+'</h2><div class="cg">'+locs+'</div>'
+   +'<h2>'+f.rT+'</h2><ul class="tl st">'+steps+'</ul><button class="btn" id="fyreg" type="button" style="margin-top:18px">'+f.reg+'</button>'
+   +'<h2>'+f.cT+'</h2><p>'+f.cD+' <a href="https://www.vdl.lu/fr/vivre/aides-et-services/soutenir-les-familles/cheque-service-accueil" target="_blank" rel="noopener">'+f.csa+'</a></p>'
+   +'<p class="sx">'+f.src+' <a href="https://www.vdl.lu/en/living/aid-and-assistance/families/foyers-scolaires" target="_blank" rel="noopener">vdl.lu</a></p></div>';
+}
+document.getElementById("cpb").addEventListener("click",function(e){if(e.target.id==="fyreg"){goT="f";pOpen();if(pd&&!pd.hidden){pTab("f");goT=""}}});
+var FSEL={};
+function fRend(){
+  var g=document.getElementById("fgrid");if(!g)return;var t=T[document.documentElement.lang];
+  var days=[14,15,16,17,18].map(function(d){return new Date(2026,11,d).toLocaleDateString(document.documentElement.lang,{weekday:"long"})});
+  g.innerHTML='<table class="ft"><thead><tr><th></th><th>'+t.fy_s1+'</th><th>'+t.fy_s2+'</th><th>'+t.fy_s3+'</th></tr></thead><tbody>'+days.map(function(d,i){return '<tr><td>'+d+'</td>'+[1,2,3].map(function(s){var k=i+"-"+s;return '<td><input type="checkbox" data-k="'+k+'" aria-label="'+d+' · '+t["fy_s"+s]+'"'+(FSEL[k]?' checked':'')+'></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+}
+function fInit(){
+  fRend();
+  document.getElementById("fgrid").addEventListener("change",function(e){var k=e.target.getAttribute("data-k");if(k)FSEL[k]=e.target.checked});
+  document.getElementById("ff").addEventListener("submit",function(e){
+    e.preventDefault();var t=T[document.documentElement.lang],n=Object.keys(FSEL).filter(function(k){return FSEL[k]}).length,ok=document.getElementById("fok");
+    ok.textContent=n?t.fy_ok+n:t.fy_no;ok.hidden=false;
+  });
+}
+var _s4=setLang;setLang=function(l){_s4(l);fRend();var o=document.getElementById("fok");if(o)o.hidden=true};
+var CMS={
+en:{t:"School committee and parent representatives",sub:"Who speaks for pupils and families at Gasperich school, and how to reach them.",aT:"What they do",a1:"School committee",a1d:"Brings the school team together to organise school life and plan the school year.",a2:"Parent representatives",a2d:"Parents who speak for families. Share your questions, ideas or concerns with them.",cT:"Contact the school committee",em:"Email",ph:"Phone",rT:"Parent representatives by cycle",rs:"Sample names for this concept project.",msg:"Send a message",mT:"Committee meetings (sample dates)",mt:"Committee meeting",mw:"Add to my calendar",src:"Committee contact details from the City of Luxembourg website.",cy:"Cycle",rep:"Representative",
+mrc:"School committee"},
+fr:{t:"Comité d’école et représentants des parents",sub:"Qui parle au nom des élèves et des familles à l’école de Gasperich, et comment les joindre.",aT:"Leur rôle",a1:"Comité d’école",a1d:"Réunit l’équipe de l’école pour organiser la vie scolaire et planifier l’année.",a2:"Représentants des parents",a2d:"Des parents qui parlent au nom des familles. Partagez avec eux vos questions, idées ou préoccupations.",cT:"Contacter le comité d’école",em:"E-mail",ph:"Téléphone",rT:"Représentants des parents par cycle",rs:"Noms d’exemple pour ce projet conceptuel.",msg:"Envoyer un message",mT:"Réunions du comité (dates d’exemple)",mt:"Réunion du comité",mw:"Ajouter à mon calendrier",src:"Coordonnées du comité issues du site de la Ville de Luxembourg.",cy:"Cycle",rep:"Représentant",
+mrc:"Comité d’école"},
+de:{t:"Schulkomitee und Elternvertreter",sub:"Wer an der Schule Gasperich für Schülerinnen, Schüler und Familien spricht und wie Sie sie erreichen.",aT:"Ihre Aufgaben",a1:"Schulkomitee",a1d:"Bringt das Schulteam zusammen, um das Schulleben zu organisieren und das Schuljahr zu planen.",a2:"Elternvertreter",a2d:"Eltern, die für die Familien sprechen. Teilen Sie ihnen Fragen, Ideen oder Anliegen mit.",cT:"Das Schulkomitee kontaktieren",em:"E-Mail",ph:"Telefon",rT:"Elternvertreter nach Zyklus",rs:"Beispielnamen für dieses Konzeptprojekt.",msg:"Nachricht senden",mT:"Sitzungen des Komitees (Beispieltermine)",mt:"Sitzung des Komitees",mw:"In meinen Kalender",src:"Kontaktdaten des Komitees von der Website der Stadt Luxemburg.",cy:"Zyklus",rep:"Vertreter",
+mrc:"Schulkomitee"}};
+var REPS=[["1","A. Martins"],["2","K. Becker"],["3","D. Lopes"],["4","S. Hansen"]];
+var MTG=["2027-01-19","2027-03-16","2027-05-18"];
+function gcalHref(d,title){var s=d.replace(/-/g,"");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+s+"T183000/"+s+"T200000&ctz=Europe/Luxembourg"}
+function renderCommittee(){
+  var l=document.documentElement.lang,c=CMS[l],t=T[l];
+  var reps=REPS.map(function(r){return '<div class="bc"><b>'+c.cy+' '+r[0]+'</b><p>'+c.rep+': '+r[1]+'</p><button class="btn" type="button" data-r="'+r[0]+'">'+c.msg+'</button></div>'}).join("");
+  var mt=MTG.map(function(d){return '<li><div><b>'+c.mt+'</b><small>'+fdt(pdt(d),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+' · 18:30</small></div><a class="btn ghost" target="_blank" rel="noopener" href="'+gcalHref(d,c.mt)+'">'+c.mw+'</a></li>'}).join("");
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--violet)"><h1>'+c.t+'</h1><p>'+c.sub+'</p></div><div class="cpb">'
+   +'<h2>'+c.aT+'</h2><div class="cg"><div class="bc"><b>'+c.a1+'</b><p>'+c.a1d+'</p></div><div class="bc"><b>'+c.a2+'</b><p>'+c.a2d+'</p></div></div>'
+   +'<h2>'+c.cT+'</h2><div class="cg"><div class="bc"><b>Comité d’école Gasperich</b><p>17, rue Verdi, L-2664 Luxembourg</p><p>'+c.em+': <a href="mailto:comite@luxe-gasp.edumail.lu">comite@luxe-gasp.edumail.lu</a></p><p>'+c.ph+': <a href="tel:+35247966580">+352 4796 6580</a></p><button class="btn" type="button" data-r="c">'+c.msg+'</button></div></div>'
+   +'<h2>'+c.rT+'</h2><div class="cg">'+reps+'</div><p class="sx">'+c.rs+'</p>'
+   +'<h2>'+c.mT+'</h2><ul class="tl">'+mt+'</ul><p class="sx">'+c.src+' <a href="https://www.vdl.lu/fr/vivre/education-et-formations/scolariser-ses-enfants/ecoles-de-la-ville/ecole-gasperich" target="_blank" rel="noopener">vdl.lu</a></p></div>';
+}
+var MR_SEL="c";
+function openMsg(r){MR_SEL=r;goT="r";pOpen();if(pd&&!pd.hidden){pTab("r");goT="";mrRend()}}
+document.getElementById("cpb").addEventListener("click",function(e){var r=e.target.getAttribute&&e.target.getAttribute("data-r");if(r)openMsg(r)});
+function mrRend(){
+  var s=document.getElementById("mr1");if(!s)return;var c=CMS[document.documentElement.lang];
+  s.innerHTML='<option value="c">'+c.mrc+'</option>'+REPS.map(function(r){return '<option value="'+r[0]+'">'+c.cy+' '+r[0]+' · '+r[1]+'</option>'}).join("");
+  s.value=MR_SEL;
+}
+function mrInit(){
+  mrRend();
+  document.getElementById("mr1").addEventListener("change",function(e){MR_SEL=e.target.value});
+  document.getElementById("mf").addEventListener("submit",function(e){
+    e.preventDefault();var t=T[document.documentElement.lang],m=document.getElementById("mr2"),er=document.getElementById("mre"),ok=document.getElementById("mro"),s=document.getElementById("mr1");
+    ok.hidden=true;
+    if(!m.value.trim()){er.textContent=t.mr_e;er.hidden=false;return}
+    er.hidden=true;ok.textContent=t.mr_ok+s.options[s.selectedIndex].text;ok.hidden=false;m.value="";
+  });
+}
+var _s5=setLang;setLang=function(l){_s5(l);mrRend();var o=document.getElementById("mro");if(o)o.hidden=true;var e=document.getElementById("mre");if(e)e.hidden=true};
+window.addEventListener("hashchange",route);route();
+
+/* ===== Smart site search ===== */
+var KW={hol:"holiday holidays vacation break closed school closed vacances conge fermeture ferien frei feiertag schulfrei noel weihnachten christmas easter paques ostern carnival carnaval fasching summer ete sommer toussaint allerheiligen all saints pentecote pfingsten pentecost",
+ date:"date when quand wann calendar calendrier kalender",
+ cy:"cycle cycles class classes classe klasse level niveau age ans jahre",
+ bu:"building batiment gebaude school ecole schule address adresse anschrift map carte karte where ou wo",
+ te:"teacher teachers enseignant enseignante instituteur institutrice lehrer lehrerin classroom room salle raum email mail courriel e-mail contact",
+ fy:"maison relais foyer after school care periscolaire accueil betreuung lunch repas mittagessen hours horaires offnungszeiten holiday",
+ rg:"register registration inscription anmeldung enrol enrolment sign up how to csa cheque service accueil",
+ cm:"committee comite parents representatives representants eltern vertreter elternvertretung meeting reunion sitzung",
+ nw:"news story stories actualite nachrichten neuigkeiten event evenement veranstaltung",
+ ct:"contact address adresse anschrift phone telephone telefon tel email mail courriel e-mail visit visite besuch where ou wo location",
+ ab:"absence absent absences sick ill malade krank abwesend abwesenheit illness excuse",
+ hw:"homework devoirs hausaufgaben notes teacher notes activities activites aktivitaten photos fotos portal"};
+function sqN(x){return String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"'")}
+function sqE(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var SQSTOP="a an the is are do does did i my me we our of for to in on at and or what when where how which who can could would should please s la le les un une des du de d l est sont quand ou comment quel quelle qui pour sur dans et mon ma mes der die das ein eine ist sind wann wo wie welche wer fur und oder mein meine im am zu".split(" ");
+function sqIdx(){
+  var l=document.documentElement.lang,t=T[l],td=day0(),L=[];
+  function E(g,ti,de,kw,href,act){L.push({g:g,t:ti,d:de,k:sqN(kw||""),h:href,a:act,nt:sqN(ti),nd:sqN(de||"")})}
+  function st(a,b){var A=pdt(a),B=pdt(b);if(A<=td&&td<=B)return " · "+t.sqnow;if(A>td)return " · "+t.sqin.replace("{n}",Math.round((A-td)/864e5));return ""}
+  var hs=HOL.slice().sort(function(x,y){var px=pdt(x[2])<td?1:0,py=pdt(y[2])<td?1:0;return px-py});
+  hs.forEach(function(x){E(t.u1,t[x[0]],rng(x[1],x[2])+st(x[1],x[2]),KW.hol+" "+KW.date,"#calendar")});
+  KEY.forEach(function(x){E(t.u1,t[x[0]],fdt(pdt(x[1])),KW.date+" school year rentree schuljahr","#calendar")});
+  var seen={};
+  [1,2,3,4].forEach(function(n){var d=CY[n];
+    E(t.n2,t["y"+n]+" · "+d.a,t["z"+n],KW.cy,"#cycle-"+n);
+    d.b.forEach(function(b){if(seen[b[0]])return;seen[b[0]]=1;E(t.n2,b[0]+" · "+b[1],b[2]+" Luxembourg · "+t["y"+n],KW.bu,"#cycle-"+n)});
+    d.t.forEach(function(x){var em=x[1].toLowerCase().replace(/\s+/g,"")+"@demo.example";E(t.n2,t.xcl+" "+x[0]+" · "+x[1],t["y"+n]+" · "+t.krm+" "+QROOM[x[0]]+" · "+em,KW.te,"#cycle-"+n)})});
+  var f=FYS[l];
+  E(t.a4,f.t,f.sub,KW.fy,"#foyer");
+  f.rows.forEach(function(r){E(t.a4,r[0]+" · "+r[1],f.hT,KW.fy,"#foyer")});
+  f.r.forEach(function(r,i){E(t.a4,(i+1)+". "+r,f.t,KW.fy+" "+KW.rg,"#foyer")});
+  FYL.forEach(function(x){E(t.a4,f[x[0]],x[1]+", "+x[2]+" Luxembourg · "+x[3],KW.fy+" "+KW.bu+" phone telephone","#foyer")});
+  var c=CMS[l];
+  E(t.a1,c.cT,"comite@luxe-gasp.edumail.lu · +352 4796 6580",KW.cm+" "+KW.ct,"#committee");
+  REPS.forEach(function(r){E(t.a1,c.cy+" "+r[0]+" · "+r[1],c.rep,KW.cm,"#committee")});
+  MTG.forEach(function(d){E(t.a1,c.mt,fdt(pdt(d),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · 18:30",KW.cm+" "+KW.date,"#committee")});
+  NWL.forEach(function(n){E(t.n3,t[n[0]],fdt(pdt(n[1])),KW.nw,"#news-all")});
+  E(t.a6,t.sqc,"17, rue Verdi, L-2664 Luxembourg · +352 4796 6580",KW.ct,"#contact");
+  E(t.a6,t.sqs,"20, rue du Commerce, L-1351 · +352 4796 2955 · enseignement@vdl.lu · 8:00–12:00 · 13:30–17:00",KW.ct+" city ville stadt","#contact");
+  E(t.a6,t.c2,VIS[l].sub,"visit tour school book appointment rendez-vous besuch termin fuhrung rundgang",  "#visit");
+  E(t.u3,t.sqa,t.sqad,KW.ab,"#portal","abs");
+  E(t.u3,t.sqw,t.sqwd,KW.hw,"#portal","portal");
+  E(t.kt,t.sqg,t.sqgd,KW.te+" "+KW.cy,"#contact","qc");
+  return L}
+function sqFind(q){
+  var toks=sqN(q).split(/[^a-z0-9@.'-]+/).filter(Boolean);
+  var keep=toks.filter(function(w){return SQSTOP.indexOf(w)<0});if(keep.length)toks=keep;
+  if(!toks.length)return[];
+  var out=[];
+  sqIdx().forEach(function(e,i){
+    var sc=0,all=true;
+    toks.forEach(function(w){
+      var vs=[w];if(w.length>3&&w.charAt(w.length-1)==="s")vs.push(w.slice(0,-1));if(w.length>=6)vs.push(w.slice(0,w.length-2));
+      var best=0;vs.forEach(function(v){if(e.nt.indexOf(v)>-1)best=Math.max(best,3);else if(e.nd.indexOf(v)>-1||e.k.indexOf(v)>-1)best=Math.max(best,1)});
+      if(!best)all=false;sc+=best});
+    if(all)out.push({e:e,s:sc,i:i})});
+  out.sort(function(a,b){return b.s-a.s||a.i-b.i});
+  return out.slice(0,8).map(function(x){return x.e})}
+function sqMark(x,toks){var h=sqE(x);toks.forEach(function(w){if(w.length<2)return;h=h.replace(new RegExp("("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig"),"<mark>$1</mark>")});return h}
+var sq=document.getElementById("sq"),sqi=document.getElementById("sqi"),sqr=document.getElementById("sqr"),sqnn=document.getElementById("sqnn"),sqh=document.getElementById("sqhh"),sqc=document.getElementById("sqc");
+function sqRender(){
+  var t=T[document.documentElement.lang],q=sqi.value.trim();
+  sqi.placeholder=t.sqp;
+  sqc.innerHTML=t.sqch.split("|").map(function(x){return '<button type="button">'+sqE(x)+'</button>'}).join("");
+  if(!q){sqr.innerHTML="";sqnn.hidden=true;sqh.hidden=false;sqc.hidden=false;return}
+  sqh.hidden=true;sqc.hidden=true;
+  var rs=sqFind(q),toks=q.split(/\s+/).filter(Boolean);
+  if(!rs.length){sqr.innerHTML="";sqnn.hidden=false;sqnn.textContent=t.sqn;return}
+  sqnn.hidden=false;sqnn.textContent=rs.length+" "+t.sqr;
+  sqr.innerHTML=rs.map(function(e){return '<li><a class="sri" href="'+e.h+'"'+(e.a?' data-act="'+e.a+'"':'')+'><small>'+sqE(e.g)+'</small><b>'+sqMark(e.t,toks)+'</b><span>'+sqMark(e.d||"",toks)+'</span></a></li>'}).join("")}
+function sqOpen(){sq.hidden=false;document.body.style.overflow="hidden";sqRender();sqi.focus()}
+function sqClose(){sq.hidden=true;document.body.style.overflow=""}
+document.querySelectorAll("[data-search]").forEach(function(b){b.addEventListener("click",sqOpen)});
+document.getElementById("sqx").addEventListener("click",sqClose);
+sqi.addEventListener("input",sqRender);
+sqc.addEventListener("click",function(e){if(e.target.tagName==="BUTTON"){sqi.value=e.target.textContent;sqRender();sqi.focus()}});
+sqr.addEventListener("click",function(e){var a=e.target.closest("a.sri");if(!a)return;var k=a.getAttribute("data-act");sqClose();
+  if(k){e.preventDefault();if(k==="abs")openAbs();else if(k==="portal")document.getElementById("pq").click();else if(k==="qc")qOpen()}});
+sqi.addEventListener("keydown",function(e){if(e.key==="Enter"){var a=sqr.querySelector("a.sri");if(a){e.preventDefault();a.click()}}});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!sq.hidden)sqClose();
+  else if(e.key==="/"&&sq.hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||"")){e.preventDefault();sqOpen()}});
+var _s6=setLang;setLang=function(l){_s6(l);sqRender()};
+
+/* ===== Reveal on scroll ===== */
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var sel="#top section>h2,#top .tiles>li,#top .cyc>article,#top .stats>div,#top .sx,#top .tabs,#top .news>.card,.sfg>div,#top .dc";
+  var els=Array.prototype.slice.call(document.querySelectorAll(sel)),cnt=new Map();
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);
+    var d=el.__d||0;el.style.transitionDelay=d+"ms";el.classList.add("in");
+    setTimeout(function(){el.classList.remove("rv","in");el.style.transitionDelay=""},d+950)})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(function(el){var p=el.parentNode,n=cnt.get(p)||0;cnt.set(p,n+1);el.__d=Math.min(n,5)*90;el.classList.add("rv");io.observe(el)});
+})();
+
+var GB={},GDK=null;
+function gPre(l){if(GB[l])return;try{fetch("school-guide-"+l+".pdf").then(function(r){return r.ok?r.blob():null}).then(function(b){if(b)GB[l]=b}).catch(function(){})}catch(e){}}
+(function(){
+  var as=document.querySelectorAll(".gdl");
+  if(window.claude&&claude.use)claude.use("downloads").then(function(d){GDK=d}).catch(function(){});
+  as.forEach(function(a){a.addEventListener("click",function(e){
+    var l=document.documentElement.lang,fn="school-guide-"+l+".pdf";
+    if(!GDK)return;
+    e.preventDefault();
+    var go=function(b){GDK.save({filename:fn,data:b}).catch(function(err){if(err&&err.code!=="declined")window.open(fn,"_blank")})};
+    if(GB[l])go(GB[l]);else fetch(fn).then(function(r){return r.blob()}).then(go).catch(function(){window.open(fn,"_blank")})})});
+})();
+
+var _s7=setLang;setLang=function(l){_s7(l);document.querySelectorAll(".gdl").forEach(function(a){a.setAttribute("href","school-guide-"+l+".pdf")});gPre(l)};
+setLang(document.documentElement.lang);
+
+document.getElementById("sfi").src=document.querySelector("header .logo img").src;
+document.getElementById("sfp").addEventListener("click",function(e){e.preventDefault();document.getElementById("pq").click()});
+
+/* ===== Full-screen menu ===== */
+var mn=document.getElementById("mn"),mnb=document.getElementById("mnb");
+document.getElementById("mni").src=document.querySelector("header .logo img").src;
+function mnOpen(instant){
+  if(instant){mn.classList.add("ins");setTimeout(function(){mn.classList.remove("ins")},700)}
+  mn.hidden=false;document.body.style.overflow="hidden";mnb.setAttribute("aria-expanded","true");
+  mn.querySelectorAll(".mnn>a,.mns a").forEach(function(a,i){a.style.setProperty("--d",(120+i*55)+"ms")});
+  if(instant)mn.classList.add("on");else requestAnimationFrame(function(){requestAnimationFrame(function(){mn.classList.add("on")})});
+  document.getElementById("mnx").focus()}
+function mnClose(keep){
+  mn.classList.remove("on");mnb.setAttribute("aria-expanded","false");
+  if(!keep)document.body.style.overflow="";
+  setTimeout(function(){if(!mn.classList.contains("on"))mn.hidden=true},320)}
+mnb.addEventListener("click",mnOpen);
+document.getElementById("mnx").addEventListener("click",function(){mnClose();mnb.focus()});
+mn.addEventListener("click",function(e){
+  var a=e.target.closest("a");if(!a)return;
+  var q=a.hasAttribute("data-q");
+  if(!q&&(a.getAttribute("href")||"").charAt(0)==="#"&&a.getAttribute("href")!=="#top")MNF={h:location.hash||"#top"};
+  mnClose(q);
+  if(a.getAttribute("data-act")==="portal"){e.preventDefault();document.getElementById("pq").click()}
+  else if(a.classList.contains("gdl")){/* download handler runs */}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!mn.hidden){mnClose();mnb.focus()}});
+
+/* ===== Plan a visit ===== */
+var VS={type:"",day:"",time:"",people:"2",name:"",email:"",done:false,err:false};
+var VTY=[["tour",30],["teacher",20],["enrol",20]],VTM=["09:00","10:30","14:00","15:30"];
+var VIS={
+en:{t:"Plan a visit",sub:"Meet the team, see the classrooms and ask your questions. Choose what you would like to do, a day and a time.",
+ ty:{tour:["School tour","See the classrooms, the playground and the garden with a member of the team."],teacher:["Meet a teacher","Talk about your child’s cycle and how the school day works."],enrol:["Enrolment and Maison Relais","Ask how to enrol your child and about after-school care."]},
+ s1:"What would you like to do?",s2:"Choose a day",s2n:"Visits take place on Tuesdays and Thursdays (sample slots). School holidays are skipped.",s3:"Choose a time",s4:"Your details",
+ pe:"Number of people",nm:"Your name",em:"Email (optional)",bk:"Book my visit",er:"Please choose a type, a day and a time, and enter your name.",
+ ok:"Your visit is booked",okd:"Demo only: nothing is sent or stored. On a real website you would also get a confirmation email.",
+ kt:"What",kd:"Day",kh:"Time",kp:"People",kn:"Name",gc:"Add to Google Calendar",dr:"Directions",ch:"Change my booking",
+ hw:"How to get here",ad:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",dm:"Open directions in Google Maps",tip:"Please arrive 10 minutes early and ask for the concierge at the main entrance (sample).",
+ hr:"Questions before you book?",ph:"Phone",sv:"Service Enseignement, 20, rue du Commerce, L-1351 Luxembourg",svh:"Mon–Fri 8:00–12:00 and 13:30–17:00",smp:"Sample booking flow for this concept project.",min:"min"},
+fr:{t:"Planifier une visite",sub:"Rencontrez l’équipe, découvrez les classes et posez vos questions. Choisissez ce que vous souhaitez faire, un jour et une heure.",
+ ty:{tour:["Visite de l’école","Découvrez les classes, la cour et le jardin avec un membre de l’équipe."],teacher:["Rencontrer un enseignant","Parlez du cycle de votre enfant et du déroulement de la journée."],enrol:["Inscription et Maison Relais","Renseignez-vous sur l’inscription de votre enfant et l’accueil après l’école."]},
+ s1:"Que souhaitez-vous faire ?",s2:"Choisissez un jour",s2n:"Les visites ont lieu les mardis et jeudis (créneaux d’exemple). Les vacances scolaires sont exclues.",s3:"Choisissez une heure",s4:"Vos coordonnées",
+ pe:"Nombre de personnes",nm:"Votre nom",em:"E-mail (facultatif)",bk:"Réserver ma visite",er:"Choisissez un type, un jour et une heure, et saisissez votre nom.",
+ ok:"Votre visite est réservée",okd:"Démonstration : rien n’est envoyé ni enregistré. Sur un vrai site, vous recevriez aussi un e-mail de confirmation.",
+ kt:"Quoi",kd:"Jour",kh:"Heure",kp:"Personnes",kn:"Nom",gc:"Ajouter à Google Agenda",dr:"Itinéraire",ch:"Modifier ma réservation",
+ hw:"Comment venir",ad:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",dm:"Ouvrir l’itinéraire dans Google Maps",tip:"Merci d’arriver 10 minutes à l’avance et de demander la conciergerie à l’entrée principale (exemple).",
+ hr:"Des questions avant de réserver ?",ph:"Téléphone",sv:"Service Enseignement, 20, rue du Commerce, L-1351 Luxembourg",svh:"Lun–Ven 8h00–12h00 et 13h30–17h00",smp:"Exemple de parcours de réservation pour ce projet conceptuel.",min:"min"},
+de:{t:"Besuch planen",sub:"Lernen Sie das Team kennen, sehen Sie die Klassenräume und stellen Sie Ihre Fragen. Wählen Sie, was Sie möchten, einen Tag und eine Uhrzeit.",
+ ty:{tour:["Schulrundgang","Sehen Sie Klassenräume, Pausenhof und Garten mit einem Teammitglied."],teacher:["Lehrkraft treffen","Sprechen Sie über den Zyklus Ihres Kindes und den Schultag."],enrol:["Anmeldung und Maison Relais","Fragen Sie nach der Anmeldung Ihres Kindes und der Betreuung nach der Schule."]},
+ s1:"Was möchten Sie tun?",s2:"Tag wählen",s2n:"Besuche finden dienstags und donnerstags statt (Beispieltermine). Schulferien werden übersprungen.",s3:"Uhrzeit wählen",s4:"Ihre Angaben",
+ pe:"Anzahl der Personen",nm:"Ihr Name",em:"E-Mail (optional)",bk:"Besuch buchen",er:"Bitte Art, Tag und Uhrzeit wählen und Ihren Namen eingeben.",
+ ok:"Ihr Besuch ist gebucht",okd:"Nur eine Demo: Es wird nichts gesendet oder gespeichert. Auf einer echten Website erhielten Sie auch eine Bestätigungs-E-Mail.",
+ kt:"Was",kd:"Tag",kh:"Uhrzeit",kp:"Personen",kn:"Name",gc:"Zu Google Kalender hinzufügen",dr:"Route",ch:"Buchung ändern",
+ hw:"Anfahrt",ad:"École fondamentale Gasperich, 17, rue Verdi, L-2664 Luxembourg",dm:"Route in Google Maps öffnen",tip:"Bitte kommen Sie 10 Minuten früher und fragen Sie am Haupteingang nach dem Concierge (Beispiel).",
+ hr:"Fragen vor der Buchung?",ph:"Telefon",sv:"Service Enseignement, 20, rue du Commerce, L-1351 Luxembourg",svh:"Mo–Fr 8:00–12:00 und 13:30–17:00",smp:"Beispielhafter Buchungsablauf für dieses Konzeptprojekt.",min:"Min."}};
+function vIso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function vHol(d){return HOL.some(function(x){return d>=pdt(x[1])&&d<=pdt(x[2])})||KEY.slice(2).some(function(x){return +pdt(x[1])===+d})}
+function vDays(){var out=[],d=day0();d.setDate(d.getDate()+1);var a=pdt("2026-09-15"),b=pdt("2027-07-15");
+  while(out.length<8&&d<=b){var w=d.getDay();if((w===2||w===4)&&d>=a&&!vHol(d))out.push(new Date(d));d.setDate(d.getDate()+1)}return out}
+function vGcal(){var v=VIS[document.documentElement.lang],o=v.ty[VS.type],m=VTY.filter(function(x){return x[0]===VS.type})[0][1];
+  var d=VS.day.replace(/-/g,""),h=VS.time.split(":"),st=new Date(2000,0,1,+h[0],+h[1]),en=new Date(st.getTime()+m*60000);
+  var p=function(x){return ("0"+x.getHours()).slice(-2)+("0"+x.getMinutes()).slice(-2)+"00"};
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(o[0]+" · Schoul Gaasperech")+"&dates="+d+"T"+p(st)+"/"+d+"T"+p(en)+"&location="+encodeURIComponent(v.ad)+"&details="+encodeURIComponent(v.smp)+"&ctz=Europe/Luxembourg"}
+function renderVisit(){
+  var l=document.documentElement.lang,v=VIS[l],t=T[l],M="https://www.google.com/maps/",addr=encodeURIComponent("École fondamentale Gasperich, 17 rue Verdi, L-2664 Luxembourg");
+  var side='<aside class="vside"><h2>'+v.hw+'</h2><p>'+sqE(v.ad)+'</p><a class="btn" target="_blank" rel="noopener" href="'+M+'dir/?api=1&destination='+addr+'">'+v.dm+'</a><p style="margin-top:18px">'+v.tip+'</p><h2 style="margin-top:26px!important">'+v.hr+'</h2><p><a href="tel:+35247966580">+352 4796 6580</a></p><p>'+v.sv+'<br>'+v.svh+'</p></aside>';
+  var main;
+  if(VS.done){
+    var o=v.ty[VS.type],dd=pdt(VS.day);
+    var rows=[[v.kt,o[0]],[v.kd,fdt(dd,{weekday:"long",day:"numeric",month:"long",year:"numeric"})],[v.kh,VS.time],[v.kp,VS.people],[v.kn,VS.name]].map(function(r){return '<li><b>'+r[0]+'</b><span>'+sqE(r[1])+'</span></li>'}).join("");
+    main='<div class="vc" role="status"><h2>'+v.ok+'</h2><ul class="tl">'+rows+'</ul><p class="pm">'+v.okd+'</p><div class="kb"><a class="btn" target="_blank" rel="noopener" href="'+vGcal()+'">'+v.gc+'</a><a class="btn ghost" target="_blank" rel="noopener" href="'+M+'dir/?api=1&destination='+addr+'">'+v.dr+'</a><button class="btn ghost" type="button" id="vchg">'+v.ch+'</button></div></div>';
+  }else{
+    var types=VTY.map(function(x){var o=v.ty[x[0]];return '<button type="button" class="vb" data-vt="'+x[0]+'" aria-pressed="'+(VS.type===x[0])+'"><b>'+o[0]+'</b><span>'+o[1]+'</span><small>'+x[1]+' '+v.min+'</small></button>'}).join("");
+    var days=vDays().map(function(d){var k=vIso(d);return '<button type="button" class="vb vs" data-vd="'+k+'" aria-pressed="'+(VS.day===k)+'"><b>'+fdt(d,{weekday:"short"})+'</b><span>'+fdt(d,{day:"numeric",month:"short"})+'</span></button>'}).join("");
+    var times=VTM.map(function(x){return '<button type="button" class="vb vs" data-vh="'+x+'" aria-pressed="'+(VS.time===x)+'"><b>'+x+'</b></button>'}).join("");
+    var ppl=[1,2,3,4,5,6].map(function(n){return '<option'+(String(n)===VS.people?' selected':'')+'>'+n+'</option>'}).join("");
+    main='<div class="vf"><h2 class="vh"><b>1</b>'+v.s1+'</h2><div class="vg2">'+types+'</div>'
+     +'<h2 class="vh"><b>2</b>'+v.s2+'</h2><p class="vn">'+v.s2n+'</p><div class="vg">'+days+'</div>'
+     +'<h2 class="vh"><b>3</b>'+v.s3+'</h2><div class="vg">'+times+'</div>'
+     +'<h2 class="vh"><b>4</b>'+v.s4+'</h2><div class="efr"><div><label for="vpe">'+v.pe+'</label><select id="vpe">'+ppl+'</select></div><div><label for="vnm">'+v.nm+'</label><input id="vnm" type="text" autocomplete="off" value="'+sqE(VS.name).replace(/"/g,"&quot;")+'"></div></div>'
+     +'<label for="vem">'+v.em+'</label><input id="vem" type="email" autocomplete="off" value="'+sqE(VS.email).replace(/"/g,"&quot;")+'">'
+     +(VS.err?'<p class="ve" role="alert">'+v.er+'</p>':'')+'<button class="btn" type="button" id="vsub">'+v.bk+'</button><p class="pm">'+v.smp+'</p></div>';
+  }
+  document.getElementById("cpb").innerHTML='<a class="back" href="#top">← '+t.dbk+'</a><div class="cph" style="--ac:var(--gold-d)"><h1>'+v.t+'</h1><p>'+v.sub+'</p></div><div class="cpb vsp"><div class="vl"><div>'+main+'</div>'+side+'</div></div>';
+}
+(function(){var c=document.getElementById("cpb");
+  c.addEventListener("click",function(e){if(!VSP)return;var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.vt){VS.type=b.dataset.vt;renderVisit()}
+    else if(b.dataset.vd){VS.day=b.dataset.vd;renderVisit()}
+    else if(b.dataset.vh){VS.time=b.dataset.vh;renderVisit()}
+    else if(b.id==="vsub"){VS.err=!(VS.type&&VS.day&&VS.time&&VS.name.trim());VS.done=!VS.err;renderVisit();window.scrollTo({top:0,behavior:"smooth"})}
+    else if(b.id==="vchg"){VS.done=false;VS.err=false;renderVisit()}});
+  c.addEventListener("input",function(e){if(!VSP)return;if(e.target.id==="vnm")VS.name=e.target.value;else if(e.target.id==="vem")VS.email=e.target.value});
+  c.addEventListener("change",function(e){if(VSP&&e.target.id==="vpe")VS.people=e.target.value})})();
+var _s8=setLang;setLang=function(l){_s8(l);if(VSP)renderVisit()};
+
+(function(){
+var sk=document.getElementById("skp");
+var skl={en:"Skip to content",fr:"Aller au contenu",de:"Zum Inhalt springen"};
+function mainEl(){var a=document.getElementById("cp");return a&&!a.hidden?a:document.getElementById("top")}
+sk.addEventListener("click",function(e){e.preventDefault();var m=mainEl();m.setAttribute("tabindex","-1");m.focus({preventScroll:true});m.scrollIntoView({block:"start"})});
+function skl2(){sk.textContent=skl[document.documentElement.lang]||skl.en}
+skl2();new MutationObserver(skl2).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+/* focus trap + focus return for dialogs */
+var DL=["mn","sq","qc","portal"].map(function(i){return document.getElementById(i)}).filter(Boolean);
+var outF=null,ret=new Map();
+function inDlg(n){return DL.some(function(d){return d.contains(n)})}
+document.addEventListener("focusin",function(e){if(!inDlg(e.target))outF=e.target});
+DL.forEach(function(d){new MutationObserver(function(){
+  if(!d.hidden){ret.set(d,outF)}
+  else{var r=ret.get(d);ret.delete(d);setTimeout(function(){var a=document.activeElement;if(r&&document.contains(r)&&(!a||a===document.body||d.contains(a)))try{r.focus({preventScroll:true})}catch(x){}},30)}
+}).observe(d,{attributes:true,attributeFilter:["hidden"]})});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Tab")return;
+  var o=DL.filter(function(d){return !d.hidden}).pop();if(!o)return;
+  var pm=document.getElementById("pm");if(pm&&!pm.hidden)o=pm;
+  var f=[].slice.call(o.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return x.offsetParent!==null||x===document.activeElement});
+  if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(!o.contains(document.activeElement)){e.preventDefault();a.focus();return}
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+/* subpage: move focus to heading after route change */
+window.addEventListener("hashchange",function(){setTimeout(function(){var c=document.getElementById("cp");if(c&&!c.hidden&&!DL.some(function(d){return !d.hidden})){var h=c.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}}},120)});
+/* live regions */
+var sn=document.getElementById("sqnn");if(sn)sn.setAttribute("role","status");
+var sr=document.getElementById("sqr");if(sr)sr.setAttribute("aria-live","polite");
+/* counters */
+var st=[].slice.call(document.querySelectorAll(".stats b"));
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+st.forEach(function(b){var n=parseInt(b.textContent,10);if(isNaN(n))return;b.setAttribute("data-n",n);
+  b.innerHTML='<span aria-hidden="true">'+n+'</span><span class="vhx">'+n+'</span>'});
+if(!rm&&"IntersectionObserver"in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);
+    var b=en.target,n=+b.getAttribute("data-n"),sp=b.firstChild,t0=null,D=1300+Math.min(n,240)*2;
+    function tk(t){if(!t0)t0=t;var p=Math.min((t-t0)/D,1),e=1-Math.pow(1-p,3);sp.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(tk)}
+    sp.textContent="0";requestAnimationFrame(tk)})},{threshold:.6});
+  st.forEach(function(b){if(b.getAttribute("data-n"))io.observe(b)});
+}
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parents’ hub · Case study · Mai Omarine</title>
+<meta name="claude:search" content="A UX case study for a concept parents' website for a primary school in Luxembourg, in English, French and German. It covers the problem parents face, design decisions such as a quick contact toolkit, a parent portal and a calendar, with screenshots. Black, white and amber-yellow portfolio style.">
+<meta name="description" content="UX case study: a concept parents’ hub for a primary school in Luxembourg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#f7b32b;--y2:#e09a12;--k:#111;--w:#fff;--soft:#555}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--k);font:16px/1.7 Montserrat,system-ui,sans-serif;background:#cfcfcf radial-gradient(circle at 20% 10%,#e6e6e6 0,transparent 45%);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+.top{background:var(--y);padding:12px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top .logo{width:42px;height:42px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.sheet{background:var(--w);max-width:1000px;margin:32px auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.hero{background:var(--k);color:var(--w);padding:clamp(28px,6vw,64px)}
+.kick{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 10px}
+.hero h1 span{color:var(--y)}
+.hero p{color:#ccc;max-width:40em;margin:0 0 24px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#333;margin-top:28px}
+.facts div{background:var(--k);padding:14px 16px}
+.facts b{display:block;color:var(--y);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.facts span{font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 26px;border-radius:99px;box-shadow:0 4px 0 var(--y2)}
+.btn.ghost{background:transparent;color:var(--w);border:2px solid var(--w);box-shadow:none}
+.shot{display:block;width:100%;height:auto;border-bottom:2px solid var(--k)}
+.sec{padding:clamp(24px,5vw,56px)}
+.sec+.sec{border-top:1px dashed #ccc}
+.sec h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:14px}
+.sec h2 small{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--y2);margin-bottom:6px}
+.sec p{color:#333;max-width:44em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.two img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.cards div{border-left:4px solid var(--y);padding:4px 0 4px 14px}
+.cards b{display:block;font-size:15px}
+.cards span{font-size:14px;color:var(--soft)}
+.dec{display:grid;gap:36px;margin-top:10px}
+.dec article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.dec article:nth-child(even) .pic{order:2}
+.dec .n{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.dec h3{font-size:22px;margin:4px 0 8px}
+.dec .pic img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.it{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.it li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid #eee;padding-top:14px}
+.it .tagk{background:var(--k);color:var(--y);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;text-align:center}
+.it b{display:block}
+.it span{color:var(--soft);font-size:15px}
+.out{background:var(--y)}
+.out p{color:var(--k)}
+.out ul{margin:10px 0 0;padding-left:20px}
+footer{max-width:1000px;margin:0 auto 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8c8c8c;padding:0 16px}
+@media(max-width:760px){.two,.dec article{grid-template-columns:minmax(0,1fr)}.dec article:nth-child(even) .pic{order:0}.it li{grid-template-columns:minmax(0,1fr);gap:6px}.it .tagk{justify-self:start}.sheet{margin:16px 8px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Home">MO</a>
+  <nav><a href="../index.html#projects">← All projects</a><a href="../parents-hub/index.html">View the site</a></nav>
+</header>
+
+<article class="sheet">
+  <div class="hero">
+    <span class="kick">Case study · Concept website</span>
+    <h1>Parents’ <span>hub</span></h1>
+    <p>A concept redesign of a primary school website in Luxembourg, built around what parents actually need to do: report an absence, check dates, find the right contact, in the language they’re most comfortable with.</p>
+    <div class="btns"><a class="btn" href="../parents-hub/index.html">View the site</a></div>
+    <div class="facts">
+      <div><b>Role</b><span>UI &amp; UX design</span></div>
+      <div><b>Users</b><span>Parents of children aged 3–11</span></div>
+      <div><b>Languages</b><span>English, French and German</span></div>
+      <div><b>Status</b><span>Unofficial concept with sample content</span></div>
+    </div>
+  </div>
+  <img class="shot" src="img/hub1.jpg" alt="Homepage hero with a featured school event and clear navigation" width="1200" height="820">
+
+  <section class="sec">
+    <h2><small>01 · The problem</small>School information is hard to find</h2>
+    <p>Parents in Luxembourg often juggle several languages, and school information is spread across different pages, PDFs and city websites. Simple tasks like reporting that a child is sick, or checking when the holidays start, take too many clicks.</p>
+    <p><b>Goal:</b> one clear home for parents, where the most common tasks are one tap away.</p>
+  </section>
+
+  <section class="sec">
+    <h2><small>02 · Design decisions</small>Tasks first, information second</h2>
+    <div class="cards">
+      <div><b>Parent toolkit</b><span>Quick contact forms for everyday tasks, right from the homepage.</span></div>
+      <div><b>Three languages</b><span>Switch between EN, FR and DE at any time. Every text and the school guide PDF follow your choice.</span></div>
+      <div><b>Cycles by age</b><span>Parents look for their child’s age, not for school jargon, so each cycle starts with the age range.</span></div>
+      <div><b>Calendar that helps</b><span>Key dates, school holidays and events, with “add to calendar” links.</span></div>
+      <div><b>Parent portal</b><span>A personal page per child with class, teacher and room in one place.</span></div>
+      <div><b>Search and filters</b><span>Site search and news filtered by type, so parents find things quickly.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>03 · Screens</small>A calm, trustworthy look</h2>
+    <div class="dec">
+      <article>
+        <div class="pic"><img src="img/hub2.jpg" alt="School cycles by age and the school’s strengths" width="1200" height="820"></div>
+        <div><div class="n">1</div><h3>Clear structure</h3><p>A deep navy base with warm accents and a classic serif gives the school a calm, trustworthy voice. Large age numbers make the cycles easy to scan.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/hub4.jpg" alt="Footer with location, contact details and quick links" width="1200" height="820"></div>
+        <div><div class="n">2</div><h3>Help is always close</h3><p>Every page ends with the location, contact options and quick links, so parents never get stuck.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec out">
+    <h2><small style="color:var(--k)">04 · Outcome</small>A working, multilingual prototype</h2>
+    <ul>
+      <li>Fully interactive homepage with language switch, search, forms and a parent portal demo</li>
+      <li>Downloadable school guide in three languages</li>
+      <li>Responsive layout for phone and desktop</li>
+    </ul>
+    <p style="margin-top:16px">This is a personal concept project with sample content. It is not the school’s official website.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn" style="background:var(--k);color:var(--y);box-shadow:none" href="../parents-hub/index.html">View the site</a></div>
+  </section>
+</article>
+
+<footer><span>© 2026 Mai Omarine. All rights reserved.</span><a href="../index.html">maiomarine.github.io</a></footer>
+</body>
+</html>

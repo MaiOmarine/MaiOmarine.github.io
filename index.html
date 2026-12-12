@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai · UI/UX Designer</title>
+<meta name="claude:search" content="A personal UI/UX designer portfolio website with an intro, project cards, an about section and contact. Visitors browse design projects and open them, starting with a treasure-island multiplication game. Bold black, white and amber-yellow resume style with a yellow side navigation strip on a light grey textured ground.">
+<meta name="description" content="Portfolio of Mai, UI/UX designer: simple, useful apps for everyday problems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#f7b32b;--y2:#e09a12;--k:#111;--w:#fff;--g:#d9d9d9;--soft:#555}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--k);font:16px/1.65 Montserrat,system-ui,sans-serif;overflow-x:clip;
+background:#cfcfcf radial-gradient(circle at 20% 10%,#e6e6e6 0,transparent 45%),radial-gradient(circle at 80% 70%,#bdbdbd 0,transparent 50%),#cfcfcf}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:900}
+/* side nav */
+.side{position:fixed;inset:0 auto 0 0;width:170px;background:var(--y);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;z-index:10}
+.side .logo{position:absolute;top:28px;width:56px;height:56px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none}
+.side a.l{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 0;position:relative}
+.side a.l:hover{color:var(--w)}
+.side i{width:2px;height:16px;background:var(--k);opacity:.5}
+main{margin-left:170px;padding:40px clamp(16px,4vw,56px) 40px}
+.sheet{background:var(--w);max-width:1080px;margin:0 auto 40px;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:520px}
+.hero .txt{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center}
+.hi{font-size:clamp(20px,2.4vw,26px);letter-spacing:.02em}
+.hero h1{font-size:clamp(44px,6.5vw,80px);margin:4px 0 10px}
+.hero h1 span{color:var(--y)}
+.role{display:inline-block;align-self:flex-start;background:var(--y);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px}
+.hero p{color:var(--soft);margin:22px 0 28px;max-width:30em}
+.btn{display:inline-block;align-self:flex-start;background:var(--y);color:var(--k);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 26px;border-radius:99px;box-shadow:0 4px 0 var(--y2)}
+.btn:hover{background:var(--k);color:var(--y);box-shadow:0 4px 0 #000}
+.photo{background:var(--k);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo .m{font-size:clamp(120px,16vw,210px);font-weight:900;color:var(--y);line-height:1;letter-spacing:-.02em;transition:transform .25s ease-out;will-change:transform;position:relative;z-index:1}
+.photo .sub{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;min-height:1em;z-index:1}
+.ring{position:absolute;border-radius:50%;border:18px solid var(--y);opacity:.22;transition:transform .4s ease-out}
+.r1{width:190px;height:190px;right:-50px;bottom:-50px}.r2{width:110px;height:110px;left:-30px;top:-30px;border-width:12px}
+/* sections */
+.sec{padding:clamp(28px,5vw,64px)}
+.title{border:2px dashed #bbb;text-align:center;padding:18px 10px;margin-bottom:32px}
+.title h2{font-size:clamp(32px,5vw,56px);letter-spacing:.06em;text-transform:uppercase}
+.lead{color:var(--soft);margin:-14px 0 28px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+.card{background:var(--w);border:2px solid var(--k);display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--y)}
+.thumb{aspect-ratio:16/10;display:block;border-bottom:2px solid var(--k)}
+.thumb svg{width:100%;height:100%;display:block}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tag{background:var(--k);color:var(--y);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 10px}
+.go{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.soon{border:2px dashed #bbb;display:grid;place-items:center;min-height:260px;color:#888;font-weight:700;text-align:center;padding:24px}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start}
+.about .intro{font-size:20px;margin:0 0 14px}
+.about .intro b{font-weight:900}
+.about p{color:var(--soft)}
+.what{background:var(--k);color:var(--w);padding:26px 26px 18px}
+.what h3{color:var(--y);font-size:18px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.what div{border-top:1px dashed #444;padding:12px 0}
+.what b{display:block;color:var(--y);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.what span{font-size:14px;color:#ccc}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;border-top:4px solid var(--y);padding-top:8px}
+.steps li:before{content:"0" counter(s);font-weight:900;font-size:22px;display:block}
+.steps b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+.steps span{font-size:13px;color:var(--soft)}
+.work{display:grid;gap:32px}
+.feat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.feat:nth-child(even) .pic{order:2}
+.feat .pic{display:block;border:2px solid var(--k);box-shadow:10px 10px 0 var(--y);transition:transform .2s,box-shadow .2s}
+.feat .pic:hover{transform:translate(-3px,-3px);box-shadow:13px 13px 0 var(--y)}
+.feat img{display:block;width:100%;height:auto}
+.feat .kind{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--y2)}
+.feat h3{font-size:clamp(26px,3vw,34px);margin:4px 0 10px}
+.feat p{color:var(--soft);margin:0 0 12px}
+.feat .tags{margin:0 0 18px;padding:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn.line{background:transparent;border:2px solid var(--k);box-shadow:none;padding:11px 24px}
+.btn.line:hover{background:var(--k);color:var(--y)}
+.edu1{font-size:14px;color:var(--soft);margin:0 0 16px}
+
+@media(max-width:860px) and (min-width:561px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-child(even) .pic{order:0}}
+.cvpop{position:fixed;right:0;top:50%;z-index:30;display:flex;align-items:stretch;transform:translate(110%,-50%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);box-shadow:-8px 10px 24px -10px rgba(0,0,0,.45)}
+.cvpop.on{transform:translate(0,-50%)}
+.cvpop a{display:flex;align-items:center;gap:12px;background:var(--k);color:var(--y);text-decoration:none;padding:14px 18px 14px 16px;border-left:6px solid var(--y);font-weight:900;font-size:15px;letter-spacing:.04em;text-transform:uppercase;min-height:48px}
+.cvpop a span{display:flex;flex-direction:column;line-height:1.2}
+.cvpop small{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:#ddd;margin-bottom:3px}
+.cvpop a:hover{background:#000}
+.cvpop button{background:var(--y);color:var(--k);border:0;font:900 20px/1 Montserrat,sans-serif;width:36px;cursor:pointer}
+@media(max-width:860px){.cvpop{top:auto;bottom:16px;transform:translateX(110%)}.cvpop.on{transform:none}}
+@media(prefers-reduced-motion:reduce){.cvpop{transition:none}}
+.edu{list-style:none;padding:0;margin:0}
+.edu li{border-left:4px solid var(--k);padding:4px 0 4px 14px;margin-bottom:10px}
+.edu li.now{border-color:var(--y)}
+.edu b{display:block;font-size:15px;line-height:1.35}
+.edu span{font-size:13px;color:var(--soft)}
+.edu .now span:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--y);margin-left:8px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.chips span{border:1px solid var(--y);color:var(--y);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.what .lang{display:flex;justify-content:space-between;gap:10px;padding:8px 0}
+.what .lang b{display:inline}
+.open{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:10px;font-size:13px;font-weight:700;color:#1a7a3a}
+.open i{width:9px;height:9px;border-radius:50%;background:#22a356;box-shadow:0 0 0 4px rgba(34,163,86,.18)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:20px}
+.links a{border:2px solid var(--k);padding:10px 20px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+.links a:hover{background:var(--y)}
+.loc{display:inline-flex;align-items:center;gap:10px;background:var(--k);color:var(--w);font-weight:800;font-size:18px;padding:12px 24px;border-radius:99px;margin:0}
+.ph{border:2px dashed var(--y);background:#fff8e6;padding:14px 16px;color:var(--soft)}
+.cv{margin:24px 0 0}
+.cv h3{font-size:16px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.cv h3 span{background:var(--y);padding:2px 8px}
+.cv ul{margin:0;padding-left:20px}
+.contact{text-align:center}
+footer{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:500;color:#8c8c8c}
+@media(max-width:860px){
+ .side{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 14px;padding:8px 12px}
+ .side .logo{position:static;width:38px;height:38px;font-size:14px}.side i{display:none}.side a.l{padding:8px 2px;font-size:12px}
+ main{margin-left:0;padding:20px 12px}
+ .hero,.about{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.photo{order:-1;min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="side" aria-label="Main">
+  <a class="logo" href="#top" aria-label="Home">MO</a>
+  <a class="l" href="#top">Home</a><i></i>
+  <a class="l" href="#projects">Portfolio</a><i></i>
+  <a class="l" href="#about">About me</a><i></i>
+  <a class="l" href="#contact">Contact</a>
+</nav>
+<main id="top">
+
+<div class="sheet hero">
+  <div class="txt">
+    <div class="hi">HI THERE!</div>
+    <h1>I’M <span>MAI</span></h1>
+    <span class="role">UI/UX Designer</span>
+    <span class="open"><i></i>Open to UI/UX opportunities</span>
+    <p>I design human-centered digital experiences, translating complex everyday challenges into clear, intuitive and accessible interfaces.</p>
+    <a class="btn" href="#projects">View my projects</a>
+  </div>
+  <!-- PLACEHOLDER: to use a photo instead, replace this block with <img src="photo.jpg" alt="Mai" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
+  <div class="photo" id="photo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="m" id="mono"><span id="mtxt"></span></span><span class="sub" id="msub"></span></div>
+</div>
+
+<div class="sheet sec" id="projects">
+  <div class="title"><h2>Portfolio</h2></div>
+  <p class="lead">Selected projects. Each one has a short case study and a live version you can try.</p>
+  <div class="work">
+    <article class="feat">
+      <a class="pic" href="case-study/schatzinsel.html"><img src="case-study/img/thumb-schatzinsel.jpg" alt="Die Schatzinsel treasure map screen" width="800" height="547"></a>
+      <div class="info">
+        <span class="kind">Learning game · Kids UX</span>
+        <h3>Die Schatzinsel</h3>
+        <p>A treasure-island adventure that turns times-table practice into a game for 8–9 year-olds: mistakes become small lessons, and coins fill a sticker album.</p>
+        <span class="tags"><span class="tag">Game UI</span><span class="tag">Kids UX</span><span class="tag">Web app</span></span>
+        <div class="acts"><a class="btn" href="case-study/schatzinsel.html">Read case study</a><a class="btn line" href="schatzinsel/index.html">Play the game</a></div>
+      </div>
+    </article>
+    <article class="feat">
+      <a class="pic" href="case-study/parents-hub.html"><img src="case-study/img/thumb-hub.jpg" alt="Parents’ hub homepage" width="800" height="547" loading="lazy"></a>
+      <div class="info">
+        <span class="kind">Concept website · Multilingual</span>
+        <h3>Parents’ hub</h3>
+        <p>A concept redesign of a Luxembourg primary school website, in English, French and German, built around the tasks parents do most.</p>
+        <span class="tags"><span class="tag">Web design</span><span class="tag">Information architecture</span><span class="tag">i18n</span></span>
+        <div class="acts"><a class="btn" href="case-study/parents-hub.html">Read case study</a><a class="btn line" href="parents-hub/index.html">View the site</a></div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div class="sheet sec" id="about">
+  <div class="title"><h2>About me</h2></div>
+  <div class="about">
+    <div>
+      <p class="intro">I’m <b>Mai</b>, UI/UX Designer</p>
+      <p>Based in Luxembourg, with a background in full stack web development. I’m passionate about solving the small problems we face every day and building practical apps that make daily life easier.</p>
+      <ol class="steps">
+        <li><b>Understand</b><span>Find the real problem</span></li>
+        <li><b>Sketch</b><span>Map the flow</span></li>
+        <li><b>Design</b><span>Craft a clear interface</span></li>
+        <li><b>Build</b><span>Ship a working app</span></li>
+      </ol>
+
+    </div>
+    <div class="what">
+      <h3>What I do</h3>
+      <div><b>UX research</b><span>Finding the real problem behind everyday tasks.</span></div>
+      <div><b>UI design</b><span>Clear, friendly interfaces that are easy to use.</span></div>
+      <div><b>Interactive apps</b><span>Turning designs into working web apps.</span></div>
+
+    </div>
+  </div>
+</div>
+
+<div class="sheet sec contact" id="contact">
+  <div class="title"><h2>Contact</h2></div>
+  <p class="lead">Open to UI/UX opportunities. Have a problem worth solving, or want to work together?</p>
+  <p class="loc"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#f7b32b"/><circle cx="12" cy="9" r="2.6" fill="#111"/></svg>Based in Luxembourg</p>
+  <div class="links">
+    <a href="mailto:mai.omarine.lux@gmail.com">mai.omarine.lux@gmail.com</a>
+  </div>
+  <div class="acts" style="justify-content:center;margin-top:22px"><a class="btn" href="cv.html">View my CV</a><a class="btn line" href="files/Mai-Omarine-CV.pdf" download="Mai-Omarine-CV.pdf">Download CV</a></div>
+</div>
+
+<footer><span>© 2026 Mai Omarine. All rights reserved.</span><span>Hosted on GitHub Pages</span></footer>
+</main>
+<div class="cvpop" id="cvpop" aria-hidden="true">
+  <a href="cv.html" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span><small>Curious about my experience?</small>View my CV</span></a>
+  <button type="button" id="cvx" aria-label="Hide" tabindex="-1">×</button>
+</div>
+
+<script>
+{
+const mono=document.getElementById('mono'),txt=document.getElementById('mtxt'),sub=document.getElementById('msub'),photo=document.getElementById('photo');
+const rings=photo.querySelectorAll('.ring');
+const words=['UI/UX Designer','Problem solver','App builder'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function type(el,str,d){for(const ch of str){el.textContent+=ch;await wait(d)}}
+async function erase(el,d){while(el.textContent){el.textContent=el.textContent.slice(0,-1);await wait(d)}}
+async function run(){
+ if(still){txt.textContent='MO';sub.textContent=words[0];return}
+ await wait(400);await type(txt,'MO',260);
+ for(let i=0;;i=(i+1)%words.length){await type(sub,words[i],70);await wait(2200);await erase(sub,35);await wait(300)}
+}
+run();
+if(!still){
+ photo.addEventListener('pointermove',e=>{const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  mono.style.transform=`perspective(600px) rotateY(${x*24}deg) rotateX(${-y*24}deg) translate(${x*18}px,${y*18}px)`;
+  rings[0].style.transform=`translate(${-x*40}px,${-y*40}px)`;rings[1].style.transform=`translate(${x*30}px,${y*30}px)`});
+ photo.addEventListener('pointerleave',()=>{mono.style.transform='';rings.forEach(r=>r.style.transform='')});
+}
+}
+{
+const pop=document.getElementById('cvpop'),x=document.getElementById('cvx'),contact=document.getElementById('contact');
+let off=false,shown=false,hover=false,t1=null,t2=null,started=false;
+const SHOW=10000,GAP=15000;
+try{off=sessionStorage.getItem('cvpop-off')==='1'}catch(e){}
+let nearContact=false;
+new IntersectionObserver(es=>{nearContact=es[0].isIntersecting;if(nearContact)hide()},{threshold:.15}).observe(contact);
+function setA(on){pop.setAttribute('aria-hidden',on?'false':'true');pop.querySelectorAll('a,button').forEach(el=>el.tabIndex=on?0:-1)}
+function show(){clearTimeout(t2);if(off)return;if(nearContact||scrollY<350){t2=setTimeout(show,2000);return}shown=true;pop.classList.add('on');setA(true);clearTimeout(t1);t1=setTimeout(()=>{if(!hover)hide()},SHOW)}
+function hide(){if(shown){shown=false;pop.classList.remove('on');setA(false)}clearTimeout(t1);clearTimeout(t2);if(!off)t2=setTimeout(show,GAP)}
+addEventListener('scroll',()=>{if(!started&&scrollY>=350){started=true;show()}},{passive:true});
+pop.addEventListener('mouseenter',()=>{hover=true});
+pop.addEventListener('mouseleave',()=>{hover=false;clearTimeout(t1);t1=setTimeout(hide,2500)});
+x.addEventListener('click',()=>{off=true;clearTimeout(t2);hide();try{sessionStorage.setItem('cvpop-off','1')}catch(e){}});
+}
+
+</script>
+<script>
+{
+let dl=null;
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
+document.addEventListener("click",e=>{const a=e.target.closest("a[download]");if(!a||!dl)return;e.preventDefault();
+ fetch(a.getAttribute("href")).then(r=>r.blob()).then(b=>dl.save({filename:a.getAttribute("download"),data:b})).catch(err=>{if(!err||err.code!=="declined")location.href=a.getAttribute("href")})});
+}
+</script>
+</body>
+</html>

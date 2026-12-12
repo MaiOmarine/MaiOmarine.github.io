@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Schatzinsel · Case study · Mai Omarine</title>
+<meta name="claude:search" content="A UX case study for a children's times-table learning game shaped like a treasure-island adventure. It walks through the problem, the young users, key design decisions, iterations and the outcome, with screenshots of the game. Black, white and amber-yellow portfolio style.">
+<meta name="description" content="UX case study: designing a times-table learning game for 8–9 year-olds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#f7b32b;--y2:#e09a12;--k:#111;--w:#fff;--soft:#555}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--k);font:16px/1.7 Montserrat,system-ui,sans-serif;background:#cfcfcf radial-gradient(circle at 20% 10%,#e6e6e6 0,transparent 45%);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+.top{background:var(--y);padding:12px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top .logo{width:42px;height:42px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.sheet{background:var(--w);max-width:1000px;margin:32px auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.hero{background:var(--k);color:var(--w);padding:clamp(28px,6vw,64px)}
+.kick{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 10px}
+.hero h1 span{color:var(--y)}
+.hero p{color:#ccc;max-width:40em;margin:0 0 24px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#333;margin-top:28px}
+.facts div{background:var(--k);padding:14px 16px}
+.facts b{display:block;color:var(--y);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.facts span{font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 26px;border-radius:99px;box-shadow:0 4px 0 var(--y2)}
+.btn.ghost{background:transparent;color:var(--w);border:2px solid var(--w);box-shadow:none}
+.shot{display:block;width:100%;height:auto;border-bottom:2px solid var(--k)}
+.sec{padding:clamp(24px,5vw,56px)}
+.sec+.sec{border-top:1px dashed #ccc}
+.sec h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:14px}
+.sec h2 small{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--y2);margin-bottom:6px}
+.sec p{color:#333;max-width:44em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.two img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.cards div{border-left:4px solid var(--y);padding:4px 0 4px 14px}
+.cards b{display:block;font-size:15px}
+.cards span{font-size:14px;color:var(--soft)}
+.dec{display:grid;gap:36px;margin-top:10px}
+.dec article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.dec article:nth-child(even) .pic{order:2}
+.dec .n{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.dec h3{font-size:22px;margin:4px 0 8px}
+.dec .pic img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.it{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.it li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid #eee;padding-top:14px}
+.it .tagk{background:var(--k);color:var(--y);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;text-align:center}
+.it b{display:block}
+.it span{color:var(--soft);font-size:15px}
+.out{background:var(--y)}
+.out p{color:var(--k)}
+.out ul{margin:10px 0 0;padding-left:20px}
+footer{max-width:1000px;margin:0 auto 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8c8c8c;padding:0 16px}
+@media(max-width:760px){.two,.dec article{grid-template-columns:minmax(0,1fr)}.dec article:nth-child(even) .pic{order:0}.it li{grid-template-columns:minmax(0,1fr);gap:6px}.it .tagk{justify-self:start}.sheet{margin:16px 8px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Home">MO</a>
+  <nav><a href="../index.html#projects">← All projects</a><a href="../schatzinsel/index.html">Play the game</a></nav>
+</header>
+
+<article class="sheet">
+  <div class="hero">
+    <span class="kick">Case study · Learning game</span>
+    <h1>Die <span>Schatzinsel</span></h1>
+    <p>How do you make 8-year-olds want to practise their times tables? I designed a treasure-island adventure where every correct answer moves the story forward, and every mistake becomes a small lesson instead of a penalty.</p>
+    <div class="btns"><a class="btn" href="../schatzinsel/index.html">Play the game</a></div>
+    <div class="facts">
+      <div><b>Role</b><span>UI &amp; UX design</span></div>
+      <div><b>Users</b><span>Children aged 8–9, Cycle 3, Luxembourg</span></div>
+      <div><b>Platform</b><span>Web app for tablet, desktop and phone</span></div>
+      <div><b>Language</b><span>German, simple child-friendly wording</span></div>
+    </div>
+  </div>
+  <img class="shot" src="img/map.jpg" alt="The treasure map: three island areas, the locked one covered by fog" width="1200" height="820">
+
+  <section class="sec">
+    <h2><small>01 · The problem</small>Times tables feel like a chore</h2>
+    <div class="two">
+      <div>
+        <p>Learning the multiplication tables depends on lots of repetition. For children, that repetition quickly becomes boring, and traditional drills punish mistakes, which makes weaker pupils give up even faster.</p>
+        <p><b>Goal:</b> turn practice into something children choose to do, while still making sure they really learn the facts.</p>
+      </div>
+      <img src="img/start.jpg" alt="Start screen with the parrot guide, the treasure chest and short game instructions" width="1200" height="820">
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>02 · The users</small>Who I designed for</h2>
+    <div class="cards">
+      <div><b>Young readers</b><span>Short sentences, big numbers, icons next to every instruction.</span></div>
+      <div><b>Short attention spans</b><span>Rounds of 10–20 questions, with a clear goal and visible progress.</span></div>
+      <div><b>Touch first</b><span>Mostly tablets, so every target has to be large and easy to tap.</span></div>
+      <div><b>Different levels</b><span>Some children need the easy tables, others need a challenge.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>03 · Design decisions</small>What makes it work</h2>
+    <div class="dec">
+      <article>
+        <div class="pic"><img src="img/map.jpg" alt="Island map with levels and stars" width="1200" height="820"></div>
+        <div><div class="n">1</div><h3>A map to explore, not a list of exercises</h3><p>Three island areas go from easy to hard. Fog covers the next area until the child gets 70% right, so progress is something you can see. Each table also has its own training level with up to three stars.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/feedback.jpg" alt="Wrong answer with a friendly explanation and no lost coins" width="1200" height="820"></div>
+        <div><div class="n">2</div><h3>Mistakes teach instead of punish</h3><p>A wrong answer never takes coins away. Koko the parrot shows how to get the answer with dot arrays, the table sequence or tricks like “times 9 is times 10 minus one”. The task then goes on a short “let’s practise these” list at the end.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/play.jpg" alt="Question screen with four large answer buttons" width="1200" height="820"></div>
+        <div><div class="n">3</div><h3>Built for small hands</h3><p>The answer buttons are big and have high contrast, there are input modes for choosing or typing, and each question has one clear focus. The child decides when to move on by pressing “Weiter”, so there’s no rush.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/album.jpg" alt="Sticker album: buying stickers to complete a pirate-ship picture" width="1200" height="820"></div>
+        <div><div class="n">4</div><h3>Rewards that mean something</h3><p>Coins buy stickers to complete picture scenes in an album. The child picks what to buy, so effort turns into a creative choice, and there’s always a next goal to work towards.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>04 · Iterations</small>What changed after testing</h2>
+    <p>I reviewed each version, and every round of feedback led to a concrete change:</p>
+    <ul class="it">
+      <li><span class="tagk">Round 1</span><div><b>Practise one table at a time</b><span>The island levels mixed all the tables together. I added separate training for 1·2·5·10, 3, 4, 6, 7, 8 and 9, with mixed task types: a × b, b × a, missing factors and “which task makes 24?”.</span></div></li>
+      <li><span class="tagk">Round 2</span><div><b>Hear it and see it</b><span>After a correct answer, the whole equation appears in large text and is read aloud in German. This reinforces the fact through both sight and sound.</span></div></li>
+      <li><span class="tagk">Round 3</span><div><b>Let the child set the pace</b><span>The game moved on automatically, which was too fast for reading the explanation. Now the next question only appears when the child presses “Weiter”.</span></div></li>
+      <li><span class="tagk">Round 4</span><div><b>Give coins a purpose</b><span>Collected coins had no real use. I replaced a simple shop idea with a sticker album, where children complete picture scenes one sticker at a time.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec out">
+    <h2><small style="color:var(--k)">05 · Outcome</small>A complete, playable learning game</h2>
+    <ul>
+      <li>3 adventure levels and 7 table trainings, with random questions and no repeats in a round</li>
+      <li>Supportive feedback with visual explanations, and no penalties</li>
+      <li>Sticker album with picture scenes as a long-term reward</li>
+      <li>Progress is saved in the browser, and the game works on tablet, desktop and phone</li>
+    </ul>
+    <p style="margin-top:16px"><b>Next steps:</b> test it with a class, add a simple progress view for teachers, and offer French and Luxembourgish versions.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn" style="background:var(--k);color:var(--y);box-shadow:none" href="../schatzinsel/index.html">Play the game</a></div>
+  </section>
+</article>
+
+<footer><span>© 2026 Mai Omarine. All rights reserved.</span><a href="../index.html">maiomarine.github.io</a></footer>
+</body>
+</html>
