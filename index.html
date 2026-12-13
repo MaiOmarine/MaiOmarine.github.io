@@ -127,6 +127,15 @@ footer{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between
  .hero,.about{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.photo{order:-1;min-height:220px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.l{transform:translateX(-40px)}.js .rv.r{transform:translateX(40px)}.js .rv.l.in,.js .rv.r.in{transform:none}
+.js .title.rv h2{background-size:0% 100%;background-repeat:no-repeat;transition:background-size .9s .25s ease}
+.js .title.rv.in h2{background-size:100% 100%}
+.js .feat .pic img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.08)}.js .feat.in .pic img{transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .rv.l,.js .rv.r,.js .feat .pic img{opacity:1;transform:none;transition:none}.js .title.rv h2{background-size:100% 100%;transition:none}}
 </style>
 </head>
 <body>
@@ -267,5 +276,14 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[download]");if
  fetch(a.getAttribute("href")).then(r=>r.blob()).then(b=>dl.save({filename:a.getAttribute("download"),data:b})).catch(err=>{if(!err||err.code!=="declined")location.href=a.getAttribute("href")})});
 }
 </script>
+<script>{
+const R=document.documentElement;R.classList.add('js');
+const add=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('rv');cls&&e.classList.add(cls);if(step)e.style.setProperty('--d',(i*step)+'s')});
+add('.title');add('.feat:nth-child(odd)','l');add('.feat:nth-child(even)','r');
+add('.about>div:first-child>p','',.1);add('.steps>li','',.12);add('.what','r');
+add('.contact .lead, .contact .loc, .contact .links, .contact .acts','',.1);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}</script>
 </body>
 </html>
