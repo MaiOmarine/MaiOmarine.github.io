@@ -48,6 +48,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #b8322a}
 .big.gold{background:var(--gold);color:#4a2c00;box-shadow:0 6px 0 var(--gold2)}
 .big.sea{background:var(--sea);box-shadow:0 6px 0 #05617d}
+.big.green{background:var(--green);box-shadow:0 6px 0 #157a3d}
 .big.ghost{background:var(--panel);color:var(--ink);box-shadow:0 6px 0 light-dark(#c9d6e0,#0a2238)}
 .card{background:var(--panel);border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
 
@@ -271,7 +272,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
         <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg>Mit deinen Münzen kaufst du Sticker für dein Stickeralbum. Mach alle Bilder fertig!</li>
         <li><svg viewBox="0 0 40 40"><use href="#i-chest"/></svg>Finde den Schatz in der Schatzhöhle!</li>
       </ul>
-      <button class="big" id="go">Abenteuer starten!</button>
+      <button class="big green" id="go">Abenteuer starten!</button>
       <div><button class="link" id="reset" hidden>Fortschritt löschen und neu beginnen</button></div>
     </div>
     <div class="heroart" id="heroart"></div>
@@ -735,7 +736,7 @@ function openLevel(lv){
  if(lv===2)extra=`<label class="tog"><input type="checkbox" id="t2" ${S.timer2?'checked':''}> Mit Timer spielen (20 Sekunden pro Frage)</label>`;
  if(lv===3)extra='<p><b>Zeitlimit:</b> 30 Sekunden pro Aufgabe, bei Sachaufgaben 45 Sekunden. Lies genau und bleib ruhig!</p>';
  const warn=S.round&&S.round.level!==lv?'<p><b>Achtung:</b> Dein angefangenes Spiel wird dann beendet.</p>':'';
- dialog(`<span class="tag" style="display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:2px 12px;background:${L.color}">${L.train?'Einmaleins-Training':`Level ${lv} · ${L.lvl}`}</span><h2 id="dtitle" style="margin-top:8px">${L.name}</h2><p>${L.desc}</p><ul><li>${L.n} Fragen</li><li>10 Goldmünzen für jede richtige Antwort</li><li>Ab ${Math.ceil(L.n*.7)} richtigen Antworten (70 %) ${L.train?'bekommst du einen Stern':lv<3?'öffnet sich der nächste Inselteil':'findest du den Schatz'}</li></ul>${extra}${warn}<div class="btns"><button class="big" data-act="start" data-lv="${lv}">Los geht's!</button><button class="big ghost" data-act="close">Zurück</button></div>`);
+ dialog(`<span class="tag" style="display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:2px 12px;background:${L.color}">${L.train?'Einmaleins-Training':`Level ${lv} · ${L.lvl}`}</span><h2 id="dtitle" style="margin-top:8px">${L.name}</h2><p>${L.desc}</p><ul><li>${L.n} Fragen</li><li>10 Goldmünzen für jede richtige Antwort</li><li>Ab ${Math.ceil(L.n*.7)} richtigen Antworten (70 %) ${L.train?'bekommst du einen Stern':lv<3?'öffnet sich der nächste Inselteil':'findest du den Schatz'}</li></ul>${extra}${warn}<div class="btns"><button class="big green" data-act="start" data-lv="${lv}">Los geht's!</button><button class="big ghost" data-act="close">Zurück</button></div>`);
 }
 
 function startRound(lv){
