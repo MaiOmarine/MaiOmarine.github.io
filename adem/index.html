@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="lb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADEM jobs hub concept</title>
+<meta name="claude:search" content="A concept website for a public employment service in Luxembourg, laid out like a big job board: one search box for what and where, trending chips, a rotating news carousel with read-more links, browse by sector, region or language, training courses, events and plain-language advice. Suggestions appear after two letters. Includes job results with filters, job pages, saved jobs, a registration checklist and a personal space. Unofficial UX redesign with sample data, in red, mint and teal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111716);--ink:light-dark(#1f2428,#eef3f2);--mut:light-dark(#5f646a,#a9b3b1);
+--line:light-dark(#e1e6e9,#2a3533);--soft:light-dark(#f4f7f7,#18201f);--card:light-dark(#fff,#18201f);
+--red:#d32d21;--redh:#b8261c;--mint:light-dark(#eaf5f3,#1d3a36);--mintt:light-dark(#e6f3f1,#1a2b29);
+--teal:light-dark(#2f6f68,#7fc7bc);--tealbg:light-dark(#2f6f68,#173734);--onm:light-dark(#10201e,#eef3f2);
+--ok:light-dark(#0f7a52,#6fd3a5);--okb:light-dark(#e2f5ec,#173328);--wa:light-dark(#8a5200,#f2c06b);--wab:light-dark(#fff3dc,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+h3{font-size:18px}
+p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+main .band h2{font-size:clamp(32px,5vw,52px);line-height:1.08}
+.mut{color:var(--mut)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rib{background:var(--soft);color:var(--mut);font-size:13px;border-bottom:1px solid var(--line)}.rib .w{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:22px;flex:none}
+.logo .mk{width:52px;height:36px;flex:none}.logo .wm{font-size:28px;font-weight:700;color:light-dark(#5f646a,#cfd6d4);letter-spacing:-.02em;line-height:1}.logo .wm small{display:none}.logo .cpt{font-size:12px;font-weight:700;color:var(--teal);border:1.5px solid #8ac3ba;border-radius:99px;padding:1px 8px;align-self:center}
+@media(max-width:560px){.logo .cpt{display:none}}
+.logo i{font-style:normal;width:38px;height:38px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:.02em}
+.logo small{display:block;font-size:12px;font-weight:600;color:var(--mut);line-height:1}
+nav.main{display:flex;gap:4px;flex:1}
+nav.main a,.acc a,.acc button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:700;background:none;border:0;white-space:nowrap}
+nav.main a:hover,.acc a:hover{background:var(--soft)}
+nav.main a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px 0 var(--red);border-radius:0}
+.acc{display:flex;align-items:center;gap:8px;margin-left:auto}
+.acc .reg{background:var(--red);color:#fff}
+.acc .reg:hover{background:var(--redh)}
+.rib .short{display:none}
+.lsel{position:relative;display:inline-flex;align-items:center;gap:6px;flex:none;height:34px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700}
+.lsel:focus-within{border-color:var(--teal)}
+.lsel svg{width:16px;height:16px;color:var(--teal)}
+.lsel select{appearance:none;-webkit-appearance:none;border:0;background:none;font-weight:700;font-size:16px;padding:0 18px 0 0;color:var(--ink);cursor:pointer;outline:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 6px top 55%,right 1px top 55%;background-size:5px 5px;background-repeat:no-repeat}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.acc .hb{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.acc .hb:hover,.acc .hb[aria-current],.acc .hb[aria-expanded=true]{border-color:#8ac3ba;background:var(--mintt)}
+.acc .hb svg{color:var(--teal)}
+.hb .av{width:26px;height:26px;font-size:11px}
+.cnt{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+.cnt[hidden]{display:none}
+.acc .reg{height:44px;min-height:44px;border-radius:12px;padding:0 16px}
+.acc .burger{display:none}
+@media(max-width:1320px){nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(4vw,16px)}
+ nav.main.open{display:flex}.acc .burger{display:inline-flex}.acc .hide{display:none}}
+@media(max-width:720px){.rib .full{display:none}.rib .short{display:inline}.acc .hb .t,.acc .hb .bt{display:none}.acc .hb{width:44px;padding:0}.logo small{display:none}.hd{gap:8px}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--mint),var(--bg));color:var(--onm)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hero .sub{font-size:19px;margin:12px 0 24px;max-width:36ch}
+.sbox{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;box-shadow:0 12px 30px #0f2b2722}
+.sbox label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.sbox input,.sbox select,.fl select{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1.5px solid light-dark(#c9d1d8,#3a4745);border-radius:12px;background:var(--bg)}
+.sbox .go{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.btn:hover{background:var(--redh)}
+.btn.full{width:100%}
+.btn.ghost{background:none;color:var(--teal);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--mintt)}
+.hlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-weight:700}
+.hlinks a{color:var(--onm)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.hero .chip{background:var(--card);border-color:light-dark(#8ac3ba,#3a4745);color:var(--ink)}
+.chips b{font-size:14px;margin-right:4px}
+.chip{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;border:1.5px solid currentColor;background:none;font-weight:700;font-size:14px;text-decoration:none;color:inherit}
+.chip:hover,.chip[aria-pressed=true]{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
+
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.sbox{grid-template-columns:1fr}}
+
+/* tasks */
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.task{display:grid;gap:8px;align-content:start;padding:20px;border-radius:18px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.task{transition:background .15s,border-color .15s,color .15s}
+.task .ic{width:48px;height:48px;border-radius:14px;background:var(--mintt);color:var(--teal);display:grid;place-items:center}
+.task .ic svg{width:26px;height:26px}
+.task b{font-size:19px}
+.task span{color:var(--mut);font-size:15px}
+.task:hover,.task:focus-visible,.task:active{background:var(--red);border-color:var(--red);color:#fff}
+.task:hover span,.task:focus-visible span,.task:active span{color:#ffe3e0}.task:hover .ic,.task:focus-visible .ic,.task:active .ic{background:#ffffff26;color:#fff}
+@media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tasks{grid-template-columns:1fr}}
+
+/* browse */
+.soft{background:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:18px 0 20px;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;min-height:48px;padding:0 16px;font-weight:800;font-size:16px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 24px}
+.links a{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
+.links a:hover{color:var(--teal)}
+.links a span{color:var(--mut);font-weight:500}
+.grp h3{margin:4px 0 4px;font-size:15px;color:var(--mut)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.groups .links{grid-template-columns:1fr}
+
+/* carousel */
+.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 2px 8px;scrollbar-width:thin}
+.car>*{scroll-snap-align:start;flex:0 0 min(290px,82%)}
+.course{display:grid;gap:8px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.course .pv{font-size:14px;color:var(--mut);font-weight:600}
+.course .meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--mintt);color:var(--teal)}
+.tag.free{background:var(--okb);color:var(--ok)}
+.tag.early{background:var(--wab);color:var(--wa)}
+.tag.red{background:#d32d2118;color:var(--red)}
+.course .why{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 10px}
+.course button{margin-top:auto}
+.sm{min-height:44px;font-size:15px;padding:8px 16px}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px)}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.list{display:grid;gap:10px;margin-top:16px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.item:hover{border-color:var(--teal)}
+.item .ic{width:44px;height:44px;border-radius:12px;background:var(--mintt);color:var(--teal);display:grid;place-items:center}
+.item b{display:block}
+.item small{color:var(--mut);font-size:14px}
+.cta{background:var(--mintt);color:var(--ink);border-top:4px solid #8ac3ba}
+.cta .w{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta p{color:var(--mut);max-width:60ch;margin-top:6px}
+
+
+/* results */
+.sbar{background:var(--mint);border-bottom:1px solid var(--line);color:var(--onm);padding-block:16px}
+.sbar form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px}
+.sbar input,.sbar select{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1.5px solid light-dark(#c9d1d8,#3a4745);border-radius:12px;background:var(--card);color:var(--ink)}
+@media(max-width:640px){.sbar form{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding-block:24px 56px}
+@media(max-width:900px){.res{grid-template-columns:1fr}.fl{display:none}.fl.open{display:block}.ftog{display:inline-flex!important}}
+.ftog{display:none}
+.fl fieldset{border:0;padding:0;margin:0 0 20px}
+.fl legend{font-weight:800;margin-bottom:6px}
+.fl label{display:flex;gap:10px;align-items:center;min-height:38px;font-size:15px}
+.fl input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.fl label span{margin-left:auto;color:var(--mut);font-size:14px}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rhead select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px}
+.job{position:relative;display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card)}
+.job:hover{border-color:var(--teal)}
+.job h3 a{color:var(--ink);text-decoration:none}
+.job h3 a::after{content:"";position:absolute;inset:0;border-radius:16px}
+.job h3 a:hover{color:var(--teal)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mut)}
+.facts span{display:inline-flex;gap:5px;align-items:center}
+.facts svg{width:16px;height:16px}
+.heart{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;color:var(--mut)}
+.heart:hover{background:var(--soft)}
+.heart[aria-pressed=true]{color:var(--red)}
+.heart[aria-pressed=true] svg{fill:var(--red)}
+.empty{padding:32px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+.crumb{font-size:14px;margin-bottom:10px}
+.backbar{padding-top:14px}.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--teal);font-weight:800;font-size:15px}.back:hover{background:var(--mintt);border-color:#8ac3ba}
+.backbar+.page{padding-top:16px}
+.crumb a{font-weight:700}
+
+/* pages */
+.page{padding-block:28px 64px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+@media(max-width:900px){.lay{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card)}
+.box+.box{margin-top:14px}
+.box h3{margin-bottom:8px}
+.prose p,.prose ul{margin:0 0 14px;max-width:70ch}
+.prose h3{margin:22px 0 8px}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.steps .n{width:40px;height:40px;border-radius:50%;background:var(--tealbg);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps li.d .n{background:var(--ok)}
+.steps b{display:block;font-size:17px}
+.steps p{color:var(--mut)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--teal);margin-top:2px;flex:none}
+.gl dt{font-weight:800;margin-top:12px}
+.gl dd{margin:2px 0 0;color:var(--mut)}
+.prog{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.mytiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:820px){.mytiles{grid-template-columns:1fr}}
+.st{display:inline-flex;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;justify-self:start}
+.st.ok{background:var(--okb);color:var(--ok)}.st.wa{background:var(--wab);color:var(--wa)}.st.n{background:var(--mintt);color:var(--teal)}
+.scrim{position:fixed;inset:0;z-index:15;background:#0f1a1833;display:none}.scrim.on{display:block}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:12;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px #0f2b2726;padding:6px;display:none;max-height:340px;overflow-y:auto}
+.sug.on{display:block}
+.sug button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:8px 10px;min-height:44px;font-weight:600;font-size:15px}
+.sug button small{grid-column:1;color:var(--mut);font-weight:500;font-size:13px}
+.sug button i{font-style:normal;grid-row:1/3;grid-column:2;align-self:center;color:var(--mut);font-size:13px}
+.sug button:hover,.sug button[aria-selected=true]{background:var(--mintt)}
+.sug mark{background:none;color:var(--red);font-weight:800}
+.sug p{padding:10px;color:var(--mut);font-size:14px;margin:0}
+.qw{position:relative}
+.news{min-width:0;align-self:start}
+.nhead{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.08;margin:0 0 16px}
+.nv{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;box-shadow:0 12px 30px #0f2b2722;background:var(--card)}
+.nv::-webkit-scrollbar{display:none}
+.ns{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;background:var(--card);color:var(--ink)}
+.nimg{position:relative;height:clamp(150px,18vw,200px);overflow:hidden;display:flex;align-items:flex-end;padding:18px 20px}
+.nimg svg{position:absolute;right:0;top:0;height:100%;width:auto}
+.nimg .fig{position:relative;font-size:clamp(40px,5vw,58px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.nimg .fig small{display:block;font-size:14px;font-weight:700;letter-spacing:0;margin-top:6px;max-width:16ch}
+.nimg.k0{background:#d32d21;color:#fff}.nimg.k1{background:#8ac3ba;color:#10201e}.nimg.k2{background:#2f6f68;color:#fff}.nimg.k3{background:#e6f3f1;color:#10201e}
+.nbody{display:flex;flex-direction:column;gap:6px;padding:16px 20px 16px}
+.nbody .meta{font-size:13px;color:var(--mut);font-weight:600}
+.nbody h3{font-size:18px;line-height:1.25}
+.nbody p{font-size:15px;color:var(--mut)}
+.nbody .more{margin-top:auto;align-self:flex-end;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:4px;min-height:36px}
+.nbody .more svg{width:16px;height:16px}
+.nctl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.nctl>button{width:44px;height:44px;border-radius:50%;border:1.5px solid light-dark(#8ac3ba,#3a4745);background:var(--card);display:grid;place-items:center;color:var(--teal)}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:8px;height:8px;border-radius:99px;background:light-dark(#c9d6d4,#3a4745);transition:width .2s}
+.dots button[aria-current=true]::after{width:22px;background:var(--red)}
+.trk{list-style:none;margin:14px 0 0;padding:0}
+.trk li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.trk li:last-child{padding-bottom:0}
+.trk li:not(:last-child)::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.trk li.d:not(:last-child)::before{background:var(--teal)}
+.trk .dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--mut)}
+.trk .dot svg{width:16px;height:16px}
+.trk li.d .dot{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
+.trk li.n .dot{border-color:var(--teal);color:var(--teal)}.trk li.n b{color:var(--teal)}
+.trk span{display:block;color:var(--mut);font-size:15px}
+.drop{border:2px dashed light-dark(#b6c1cb,#3a4745);border-radius:16px;padding:26px 16px;text-align:center;display:grid;gap:6px;justify-items:center;background:var(--card);cursor:pointer;color:var(--teal);margin-top:14px}
+.drop.on{border-color:var(--teal);background:var(--mintt)}
+.drop svg{width:32px;height:32px}
+.sk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.sk span{display:inline-flex;align-items:center;gap:4px;background:var(--mintt);color:var(--teal);font-weight:700;border-radius:99px;padding:4px 4px 4px 12px}
+.sk button{width:32px;height:32px;border-radius:50%;border:0;background:none;color:inherit;display:grid;place-items:center}
+.sk button svg{width:16px;height:16px}
+.addrow{display:flex;gap:8px}
+.fin{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1.5px solid light-dark(#c9d1d8,#3a4745);border-radius:12px;background:var(--bg)}
+textarea.fin{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fl2{display:grid;gap:6px;font-weight:700;font-size:15px;margin-bottom:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.seg button{min-height:50px;border-radius:12px;border:1.5px solid light-dark(#c9d1d8,#3a4745);background:var(--card);font-weight:700}
+.seg button[aria-pressed=true]{border-color:var(--teal);background:var(--mintt);color:var(--teal)}
+.demo{border:2px dashed light-dark(#b6c1cb,#3a4745);border-radius:16px;padding:14px 16px;margin-top:14px}
+.demo p{font-size:14px;color:var(--mut);margin-bottom:8px}
+.banner{display:flex;gap:10px;align-items:center;background:var(--okb);color:var(--ok);border-radius:14px;padding:12px 16px;margin:14px 0;font-weight:700}
+.narrow{max-width:680px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--tealbg);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+@media(max-width:400px){.logo .mk{width:40px}.logo .wm{font-size:24px}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.pgrid .wide{grid-column:span 2}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}.pgrid .wide{grid-column:auto}}
+.pgrid .box{margin:0;display:flex;flex-direction:column;gap:8px}
+.pgrid .box h3{margin:0;display:flex;align-items:center;gap:8px}
+.pgrid .box h3 svg{color:var(--teal)}
+.big{font-size:clamp(30px,4vw,40px);font-weight:800;line-height:1}
+.ph{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.ph .av{width:64px;height:64px;font-size:22px}
+.ph dl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:6px 0 0}
+.ph dt{font-size:13px;color:var(--mut)}.ph dd{margin:0;font-weight:700}
+.ph dl>div{display:grid}
+.todo label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.todo label:last-child{border:0}
+.todo input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin-top:1px}
+.todo small{display:block;color:var(--mut);font-size:13px}
+.todo input:checked+span{text-decoration:line-through;color:var(--mut)}
+.rowi{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rowi:last-child{border:0}
+.rowi b{font-weight:700}
+.boxlink{margin-top:auto;font-weight:800;font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1f2428;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+.sample{font-size:13px;color:var(--mut);margin-top:10px}
+
+/* footer */
+footer{background:var(--soft);color:var(--mut);border-top:1px solid var(--line);padding-block:44px 28px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
+footer h3{color:var(--ink);font-size:16px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--teal);text-decoration:underline}
+.fbot{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="w"><span class="full">Unofficial UX concept by Mai Omarine. Not affiliated with ADEM. All jobs and courses are sample data.</span><span class="short">Unofficial concept · sample data</span><label class="lsel"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sr">Language</span><select id="langsel"><option value="fr">FR</option><option value="de">DE</option><option value="en">EN</option><option value="lb">LU</option></select></label></div></div>
+<header>
+ <div class="w hd">
+  <a class="logo" href="#home" aria-label="adem concept, home"><svg class="mk" viewBox="0 0 64 44" aria-hidden="true"><path d="M6 38 Q30 4 60 8" fill="none" stroke="#8ac3ba" stroke-width="9" stroke-linecap="round"/><path d="M6 38 Q14 26 24 19" fill="none" stroke="#6b8d8a" stroke-width="9" stroke-linecap="round"/><circle cx="8" cy="14" r="6" fill="#d32d21"/></svg><div class="wm">adem<small data-k="tagl">Jobs and help in Luxembourg</small></div><span class="cpt">concept</span></a>
+  <nav class="main" id="nav" aria-label="Main">
+   <a href="#jobs" data-k="nJobs">Jobs</a>
+   <a href="#training" data-k="nTrain">Training</a>
+   <a href="#lost-job" data-k="nLost">I lost my job</a>
+   <a href="#advice" data-k="nAdvice">Advice</a>
+   <a href="#employers" data-k="nEmp">For employers</a>
+  </nav>
+  <div class="acc">
+   <a class="reg hide" href="#register" data-k="register">Register</a>
+   <a class="hb sv" href="#saved" aria-label="Saved"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/></svg><span class="t" data-k="saved">Saved</span><span class="cnt" id="svc" hidden>0</span></a>
+   <a class="hb prof" href="#who" aria-label="My profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t" data-k="prof">My profile</span></a>
+   <button class="hb burger" id="burger" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="bt">Menu</span></button>
+  </div>
+ </div>
+</header>
+<main id="v"></main>
+<footer>
+ <div class="w">
+  <div class="fcols">
+   <div><h3>Jobseekers</h3><ul><li><a href="#jobs">Search jobs</a></li><li><a href="#register">Register with ADEM</a></li><li><a href="#lost-job">I lost my job</a></li><li><a href="#who">My profile</a></li><li><a href="#my-adem">My ADEM</a></li><li><a href="#saved">Saved jobs</a></li></ul></div>
+   <div><h3>Training</h3><ul><li><a href="#training">All courses</a></li><li><a href="#training">Language courses</a></li><li><a href="#training">Free courses</a></li></ul></div>
+   <div><h3>Employers</h3><ul><li><a href="#post-job">Post a job</a></li><li><a href="#employers">Hiring support</a></li><li><a href="#advice">Job days</a></li></ul></div>
+   <div><h3>Advice</h3><ul><li><a href="#glossary">Plain-language glossary</a></li><li><a href="#advice">What happens after I register</a></li><li><a href="#advice">Leave while registered</a></li></ul></div>
+   <div><h3>Official websites</h3><ul><li><a href="https://adem.public.lu/en.html">adem.public.lu</a></li><li><a href="https://guichet.public.lu/en.html">guichet.public.lu</a></li><li><a href="https://www.reed.co.uk/">Layout inspiration: reed.co.uk</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Mai Omarine. Unofficial concept, not affiliated with ADEM.</span><span>FR · DE · EN · LU</span></div>
+ </div>
+</footer>
+<div class="scrim" id="scrim"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+ check:'<path d="m5 12 5 5 9-10"/>',up:'<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ talk:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+ heart:'<path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.3 12C19 16.5 12 21 12 21z"/>',
+ life:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+ plane:'<path d="M10 14l-6-2 1-2 7 0 4-6h2l-2 6 4 1 1-2h2l-1 4 1 4h-2l-1-2-4 1 2 6h-2l-4-6z"/>',
+ arrow:'<path d="M9 6l6 6-6 6"/>',left:'<path d="M15 6l-6 6 6 6"/>',
+ filter:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',lang:'<path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8M13 21l4-9 4 9M14.5 18h5"/>'};
+const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${I[n]}</svg>`;
+
+/* ---------- language (navigation chrome in 4 languages; draft LB/DE, needs native check) ---------- */
+const T={
+ en:{prof:'My profile',lostH:"Lost your job? Here's what to do next",lostP:'Follow these 4 steps in order. Try to do steps 1 and 2 in your first week.',news:'Latest news',readMore:'Read more',gloss:'Words you will hear at ADEM',backTo:'Back to',home:'Home',tagl:'Jobs and help in Luxembourg',tLostS:'What to do this week, step by step.',tReg:'Register with ADEM',tRegS:'A checklist of what to bring and what happens next.',tMy:'I am registered',tMyS:'Your CV, leave requests and training in My ADEM.',tHire:'I am hiring',tHireS:'Post a job and meet candidates.',bSec:'By sector',bReg:'By region',bLg:'By language',bHrs:'By hours',cSub:'From ADEM and partners, picked for the jobs people search for most.',allC:'See all courses',ctaH:'Book your appointment online',ctaP:'Pick a time with a counsellor in the agency closest to you, instead of calling the contact centre.',ctaB:'Register and book',int:'I am interested',added:'Added to my plan',distTown:'This town only',distNear:'+ nearby towns',allLux:'All of Luxembourg',anyIn:'Whole region',nJobs:'Jobs',nTrain:'Training',nLost:'I lost my job',lostLong:'I lost my job',nAdvice:'Advice',nEmp:'For employers',saved:'Saved',signin:'Sign in',register:'Register',
+  h1:'Find work in Luxembourg',sub:'Jobs, training and help from ADEM, in one place and in plain language.',what:'What',where:'Where',dist:'Distance',
+  whatPh:'Job title, skill or company',search:'Search {n} jobs',trend:'Trending',tasks:'Where do you want to start?',browse:'Browse jobs',
+  courses:'Training that gets you hired',events:'Job days and events',advice:'Plain-language advice'},
+ fr:{prof:'Mon profil',lostH:'Vous avez perdu votre emploi ? Voici la marche à suivre',lostP:"Suivez ces 4 étapes dans l'ordre. Essayez de faire les étapes 1 et 2 dès la première semaine.",news:'Actualités',readMore:'Lire la suite',gloss:"Les mots de l'ADEM",backTo:'Retour à',home:'Accueil',tagl:"Emploi et aide au Luxembourg",tLostS:"Ce qu'il faut faire cette semaine, étape par étape.",tReg:"S'inscrire à l'ADEM",tRegS:'Les documents à apporter et la suite.',tMy:'Je suis inscrit(e)',tMyS:'Votre CV, vos congés et vos formations dans My ADEM.',tHire:'Je recrute',tHireS:'Publiez une offre et rencontrez des candidats.',bSec:'Par secteur',bReg:'Par région',bLg:'Par langue',bHrs:'Par horaire',cSub:"De l'ADEM et de ses partenaires, choisies pour les métiers les plus recherchés.",allC:'Toutes les formations',ctaH:'Prenez rendez-vous en ligne',ctaP:"Choisissez un créneau avec un conseiller dans l'agence la plus proche, sans appeler le contact center.",ctaB:"S'inscrire et réserver",int:"Ça m'intéresse",added:'Ajouté à mon plan',distTown:'Cette commune',distNear:'+ communes voisines',allLux:'Tout le Luxembourg',anyIn:'Toute la région',nJobs:'Emplois',nTrain:'Formations',nLost:'Emploi perdu',lostLong:"J'ai perdu mon emploi",nAdvice:'Conseils',nEmp:'Employeurs',saved:'Favoris',signin:'Se connecter',register:"S'inscrire",
+  h1:'Trouvez un emploi au Luxembourg',sub:"Emplois, formations et aide de l'ADEM, au même endroit et en langage simple.",what:'Quoi',where:'Où',dist:'Distance',
+  whatPh:'Métier, compétence ou entreprise',search:'Rechercher {n} offres',trend:'Tendances',tasks:'Par où voulez-vous commencer ?',browse:'Parcourir les offres',
+  courses:'Des formations qui mènent à un emploi',events:'Job days et événements',advice:'Conseils en langage simple'},
+ de:{prof:'Mein Profil',lostH:'Arbeit verloren? So geht es jetzt weiter',lostP:'Gehen Sie diese 4 Schritte der Reihe nach. Versuchen Sie, Schritt 1 und 2 in der ersten Woche zu erledigen.',news:'Aktuelles',readMore:'Weiterlesen',gloss:'Begriffe bei der ADEM',backTo:'Zurück zu',home:'Startseite',tagl:'Arbeit und Hilfe in Luxemburg',tLostS:'Was diese Woche zu tun ist, Schritt für Schritt.',tReg:'Bei der ADEM anmelden',tRegS:'Was Sie mitbringen und was danach passiert.',tMy:'Ich bin schon angemeldet',tMyS:'Lebenslauf, Urlaub und Weiterbildung in My ADEM.',tHire:'Ich stelle ein',tHireS:'Stelle veröffentlichen und Kandidaten treffen.',bSec:'Nach Branche',bReg:'Nach Region',bLg:'Nach Sprache',bHrs:'Nach Arbeitszeit',cSub:'Von der ADEM und Partnern, passend zu den meistgesuchten Jobs.',allC:'Alle Kurse',ctaH:'Termin online buchen',ctaP:'Wählen Sie einen Termin bei einem Berater in der nächsten Agentur, statt das Contact Center anzurufen.',ctaB:'Anmelden und buchen',int:'Interessiert mich',added:'In meinem Plan',distTown:'Nur dieser Ort',distNear:'+ Nachbarorte',allLux:'Ganz Luxemburg',anyIn:'Ganze Region',nJobs:'Jobs',nTrain:'Weiterbildung',nLost:'Arbeit verloren',lostLong:'Ich habe meine Arbeit verloren',nAdvice:'Ratgeber',nEmp:'Für Arbeitgeber',saved:'Gemerkt',signin:'Anmelden',register:'Registrieren',
+  h1:'Arbeit in Luxemburg finden',sub:'Jobs, Weiterbildung und Hilfe der ADEM, an einem Ort und in einfacher Sprache.',what:'Was',where:'Wo',dist:'Umkreis',
+  whatPh:'Beruf, Fähigkeit oder Firma',search:'{n} Jobs suchen',trend:'Gefragt',tasks:'Womit möchten Sie anfangen?',browse:'Jobs durchsuchen',
+  courses:'Weiterbildung, die zum Job führt',events:'Jobdays und Veranstaltungen',advice:'Rat in einfacher Sprache'},
+ lb:{prof:'Mäi Profil',lostH:'Är Aarbecht verluer? Esou geet et elo weider',lostP:'Maacht dës 4 Schrëtt der Rei no. Probéiert, Schrëtt 1 an 2 an der éischter Woch ze maachen.',news:'Neiegkeeten',readMore:'Méi liesen',gloss:'Wierder, déi Dir bei der ADEM héiert',backTo:'Zréck op',home:'Startsäit',tLostS:'Wat Dir dës Woch maache musst, Schrëtt fir Schrëtt.',tReg:'Bei der ADEM aschreiwen',tRegS:'Wat Dir matbrénge musst, a wat duerno geschitt.',tMy:'Ech si schonn ageschriwwen',tMyS:'Äre CV, Äre Congé an Är Formatiounen am My ADEM.',tHire:'Ech sichen Personal',tHireS:'Eng Aarbechtsplaz publizéieren a Kandidate kennenléieren.',bSec:'No Secteur',bReg:'No Regioun',bLg:'No Sprooch',bHrs:'No Stonnen',cSub:'Vun der ADEM an hire Partner, fir déi Aarbechtsplazen, déi am meeschte gesicht ginn.',allC:'All Formatiounen',ctaH:'Rendez-vous online huelen',ctaP:'Sicht Iech en Termin mat engem Beroder an der Agence, déi am noosten ass, amplaz den Contact Center unzeruffen.',ctaB:'Aschreiwen an Termin huelen',int:'Ech sinn interesséiert',added:'A mengem Plang',distTown:'Nëmmen dës Gemeng',distNear:'+ Nopeschgemengen',allLux:'Ganz Lëtzebuerg',anyIn:'Ganz Regioun',tagl:'Aarbecht an Hëllef zu Lëtzebuerg',nJobs:'Jobs',nTrain:'Formatiounen',nLost:'Aarbecht verluer',nAdvice:'Rotschléi',nEmp:'Fir Patronen',lostLong:"Ech hu meng Aarbecht verluer",saved:'Gespäichert',signin:'Aloggen',register:'Aschreiwen',
+  h1:'Fann eng Aarbecht zu Lëtzebuerg',sub:"Aarbecht, Formatiounen an Hëllef vun der ADEM, alles op enger Plaz an an einfacher Sprooch.",what:'Wat',where:'Wou',dist:'Distanz',
+  whatPh:'Beruff, Kompetenz oder Firma',search:'{n} Aarbechtsplaze sichen',trend:'Gefrot',tasks:'Wou wëllt Dir ufänken?',browse:'Aarbechtsplaze kucken',
+  courses:'Formatiounen, déi zu enger Aarbecht féieren',events:'Jobdays an Evenementer',advice:'Rotschléi an einfacher Sprooch'}};
+let lang='lb';
+const t=k=>(T[lang]&&T[lang][k])||T.en[k];
+
+/* ---------- sample data ---------- */
+const SECT=['IT and digital','Finance and banking','Health and care','Hospitality','Logistics and transport','Construction','Retail and sales','Admin and office','Education','Cleaning and facilities'];
+const REG={Centre:['Luxembourg City','Strassen','Bertrange','Mamer'],South:['Esch-sur-Alzette','Differdange','Dudelange','Bettembourg'],North:['Ettelbruck','Diekirch','Wiltz','Clervaux'],East:['Grevenmacher','Echternach','Remich','Contern']};
+const townReg=Object.fromEntries(Object.entries(REG).flatMap(([r,ts])=>ts.map(x=>[x,r])));
+const J=[
+ ['UI designer','Pixel Moselle S.à r.l.','Luxembourg City','IT and digital','Full-time','Permanent',['English','French'],1,'€52,000 – €60,000',true],
+ ['Warehouse operative','Contern Logistics Park','Contern','Logistics and transport','Full-time','Fixed-term',['French','Portuguese'],2,'€2,870 a month',true],
+ ['Care assistant (aide-soignant)','Résidence Les Tilleuls','Ettelbruck','Health and care','Part-time','Permanent',['Luxembourgish','French'],3,'€3,100 a month',false],
+ ['Junior accountant','Kirchberg Fiduciaire','Luxembourg City','Finance and banking','Full-time','Permanent',['English','French'],1,'€48,000',true],
+ ['Kitchen helper','Brasserie du Marché','Esch-sur-Alzette','Hospitality','Full-time','Permanent',['French','Portuguese'],5,'€2,710 a month',false],
+ ['Delivery driver (C licence)','Nord Transports','Diekirch','Logistics and transport','Full-time','Permanent',['French','German'],4,'€2,950 a month',false],
+ ['Front-end developer','Bettembourg Data Labs','Bettembourg','IT and digital','Full-time','Permanent',['English'],2,'€58,000 – €68,000',true],
+ ['Sales assistant','Maison Grevenmacher','Grevenmacher','Retail and sales','Part-time','Permanent',['Luxembourgish','German','French'],6,'€2,720 a month',false],
+ ['Office administrator','Strassen Business Centre','Strassen','Admin and office','Full-time','Fixed-term',['French','English'],3,'€3,300 a month',false],
+ ['Carpenter','Atelier Dudelange','Dudelange','Construction','Full-time','Permanent',['French','Portuguese'],8,'€3,200 a month',false],
+ ['Nursery teacher (éducateur)','Crèche Petits Pas','Mamer','Education','Full-time','Permanent',['Luxembourgish','French'],2,'€3,900 a month',true],
+ ['Cleaner, evening shift','Clean Sud S.A.','Differdange','Cleaning and facilities','Part-time','Permanent',['French'],1,'€2,710 a month',false],
+ ['Customer service agent, English','Remich Payments','Remich','Finance and banking','Full-time','Permanent',['English'],4,'€40,000',false],
+ ['Hotel receptionist','Hôtel des Ardennes','Clervaux','Hospitality','Full-time','Seasonal',['German','French','English'],10,'€2,800 a month',false],
+ ['IT support technician','Bertrange IT Services','Bertrange','IT and digital','Full-time','Permanent',['French','English'],7,'€3,600 a month',false],
+ ['Nurse','Centre de Soins Wiltz','Wiltz','Health and care','Full-time','Permanent',['Luxembourgish','French','German'],2,'€5,100 a month',true],
+ ['Graphic designer, part-time','Studio Echternach','Echternach','Retail and sales','Part-time','Fixed-term',['English','German'],9,'€1,900 a month',false],
+ ['Construction labourer','Bâtiments Esch','Esch-sur-Alzette','Construction','Full-time','Fixed-term',['Portuguese','French'],3,'€2,870 a month',false],
+ ['Bookkeeping assistant','Fiduciaire du Centre','Luxembourg City','Finance and banking','Part-time','Permanent',['French'],12,'€2,400 a month',false],
+ ['Waiter or waitress','Café de la Place','Luxembourg City','Hospitality','Part-time','Permanent',['French','English'],1,'€2,710 a month',false]
+ ,['Shop assistant, design store','Atelier Nord S.à r.l.','Luxembourg City','Retail and sales','Part-time','Permanent',['French','English'],3,'€2,750 a month',true]
+ ,['Visual merchandiser','Atelier Nord S.à r.l.','Luxembourg City','Retail and sales','Full-time','Fixed-term',['French','Luxembourgish'],12,'€3,300 a month',false]
+ ,['Store manager','Atelier Nord S.à r.l.','Luxembourg City','Retail and sales','Full-time','Permanent',['French','German','English'],40,'€4,600 a month',false]
+].map((r,i)=>({id:i+1,title:r[0],co:r[1],town:r[2],reg:townReg[r[2]],sec:r[3],hrs:r[4],ct:r[5],lg:r[6],days:r[7],pay:r[8],early:r[9]&&r[7]<=7}));
+
+const C=[
+ ['Figma for UI design','House of Training','Online','5 weeks','€390','Matches your target job: UI designer'],
+ ['French A2 to B1, evening class','Institut national des langues','In class, Luxembourg City','12 weeks','€90 a term','Most jobs here ask for French'],
+ ['Luxembourgish for beginners (A1)','Institut national des langues','In class, Esch-sur-Alzette','10 weeks','€90 a term','Needed for care, retail and public jobs'],
+ ['Write a CV for Luxembourg employers','ADEM','Workshop, 1 morning','3 hours','Free','Most asked-for help by new jobseekers'],
+ ['Forklift licence (CACES)','Chambre des salariés','In class, Contern','2 days','Free with ADEM','Opens warehouse and logistics jobs'],
+ ['Digital skills basics','Lifelong-learning.lu','Online','4 weeks','Free','Email, online forms and video calls'],
+ ['Accounting with Luxembourg GAAP','House of Training','Hybrid','6 weeks','€650','Matches finance and bookkeeping jobs'],
+ ['Job interview practice','ADEM','Workshop, 2 sessions','4 hours','Free','Practice with a counsellor before your next interview']
+].map((r,i)=>({id:i+1,title:r[0],pv:r[1],fmt:r[2],dur:r[3],price:r[4],why:r[5]}));
+
+const EV=[['Jobday IT','Meet IT employers looking for developers, support staff and analysts.'],['Moovijob Week','A week of hiring events across sectors.'],['JOBDAY Young Graduates','For recent graduates looking for a first job.']];
+const ADV=[
+ ['list','Your rights and duties','Benefits, how much, how long, and what you must do.','rights'],
+ ['doc','What happens after I register','The 4 steps, from your first appointment to your personal plan.','after'],
+ ['book','Words you will hear at ADEM','REVIS, FNS, matricule and jobseeker file, explained in one line each.','glossary'],
+ ['plane','Going on leave while registered','How to ask for leave and check out and back in.','leave'],
+ ['lang','Jobs where English is enough','How to search by the languages you speak.','langs']];
+
+/* ---------- state ---------- */
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ademhub-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ademhub-'+k,JSON.stringify(v))}catch(e){}}};
+let saved=new Set(store.get('saved',[]));
+let interest=new Set(store.get('int',[]));
+let checks=store.get('checks',{});
+lang=store.get('lang2','lb');
+const F={q:'',where:'',dist:'10',sec:new Set(),reg:new Set(),hrs:new Set(),ct:new Set(),lg:new Set(),early:false,sort:'new'};
+
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+const svc=()=>{const c=$('#svc');c.textContent=saved.size;c.hidden=!saved.size};
+
+function match(j){
+ if(j.closed)return false;
+ const q=F.q.trim().toLowerCase();
+ if(q&&!(j.title+' '+j.co+' '+j.sec+' '+j.lg.join(' ')).toLowerCase().includes(q))return false;
+ if(F.where){ if(REG[F.where]){if(j.reg!==F.where)return false} else if(F.dist==='0'&&j.town!==F.where)return false; else if(F.dist!=='0'&&j.reg!==townReg[F.where]&&j.town!==F.where)return false;}
+ if(F.sec.size&&!F.sec.has(j.sec))return false;
+ if(F.reg.size&&!F.reg.has(j.reg))return false;
+ if(F.hrs.size&&!F.hrs.has(j.hrs))return false;
+ if(F.ct.size&&!F.ct.has(j.ct))return false;
+ if(F.lg.size&&!j.lg.every(l=>F.lg.has(l)))return false;
+ if(F.early&&!j.early)return false;
+ return true}
+const results=()=>J.filter(match).sort((a,b)=>F.sort==='new'?a.days-b.days:a.title.localeCompare(b.title));
+const resetF=()=>{F.q='';F.where='';F.dist='10';['sec','reg','hrs','ct','lg'].forEach(k=>F[k].clear());F.early=false};
+const ago=d=>d===1?'Posted today':`Posted ${d} days ago`;
+
+const whereOpts=sel=>`<option value="">${t('allLux')}</option>`+Object.entries(REG).map(([r,ts])=>`<optgroup label="${r}"><option value="${r}"${sel===r?' selected':''}>${t('anyIn')}: ${r}</option>${ts.map(x=>`<option${sel===x?' selected':''}>${x}</option>`).join('')}</optgroup>`).join('');
+
+function jobCard(j){
+ return `<article class="job"><button class="heart" data-save="${j.id}" aria-pressed="${saved.has(j.id)}" aria-label="Save ${esc(j.title)}">${ic('heart')}</button>
+ <h3><a href="#job-${j.id}">${esc(j.title)}</a></h3><div class="mut">${esc(j.co)}</div>
+ <div class="facts"><span>${ic('pin')}${esc(j.town)}</span><span>${ic('euro')}${esc(j.pay)}</span><span>${ic('clock')}${j.hrs}, ${j.ct.toLowerCase()}</span><span>${ic('lang')}${j.lg.join(', ')}</span></div>
+ <div class="facts"><span>${ago(j.days)}</span>${j.early?`<span class="tag early">Registered jobseekers only, ${8-j.days} days left</span>`:''}</div></article>`}
+
+/* ---------- views ---------- */
+const V={};
+V.home=()=>{
+ const tr=[['English is enough','lg','English'],['Part-time','hrs','Part-time'],['IT and digital','sec','IT and digital'],['Logistics','sec','Logistics and transport'],['Health and care','sec','Health and care'],['Hospitality','sec','Hospitality'],['Posted early for registered','early',1],['Luxembourg City','where','Luxembourg City']];
+ return `
+<section class="hero band"><div class="w hgrid">
+ <div>
+  <h1>${t('h1')}</h1><p class="sub">${t('sub')}</p>
+  <form class="sbox" id="hs" role="search">
+   <label class="qw">${t('what')}<input id="hq" type="search" placeholder="${t('whatPh')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-s"><div class="sug" id="hq-s" role="listbox"></div></label>
+   <label>${t('where')}<select id="hw">${whereOpts('')}</select></label>
+   <button class="btn go" id="hgo">${t('search').replace('{n}',J.length)}</button>
+  </form>
+  <h2 class="nhead" style="margin:36px 0 0">${t('trend')}</h2><div class="chips" style="margin-top:14px">${tr.map((c,i)=>`<button class="chip" data-tr="${i}">${c[0]}</button>`).join('')}</div>
+ </div>
+ <section class="news" aria-roledescription="carousel" aria-label="${t('news')}">
+  <h2 class="nhead">${t('news')}</h2>
+  <div class="nv" id="nv" tabindex="0">${NEWS.map(newsSlide).join('')}</div>
+  <div class="nctl"><button id="np" aria-label="Previous news">${ic('left')}</button><div class="dots">${NEWS.map((_,i)=>`<button data-nd="${i}" aria-label="News ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button id="nn" aria-label="Next news">${ic('arrow')}</button></div>
+ </section>
+</div></section>
+
+<section class="band"><div class="w">
+ <h2>${t('tasks')}</h2>
+ <div class="tasks">
+  <a class="task" href="#register"><div class="ic">${ic('list')}</div><b>${t('tReg')}</b><span>${t('tRegS')}</span></a>
+  <a class="task" href="#my-adem"><div class="ic">${ic('user')}</div><b>${t('tMy')}</b><span>${t('tMyS')}</span></a>
+  <a class="task" href="#employers"><div class="ic">${ic('brief')}</div><b>${t('tHire')}</b><span>${t('tHireS')}</span></a>
+  <a class="task" href="#lost-job"><div class="ic">${ic('life')}</div><b>${t('lostLong')}</b><span>${t('tLostS')}</span></a>
+ </div>
+</div></section>
+
+<section class="band soft"><div class="w">
+ <h2>${t('browse')}</h2>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-bt="sec">${t('bSec')}</button><button role="tab" aria-selected="false" data-bt="reg">${t('bReg')}</button><button role="tab" aria-selected="false" data-bt="lg">${t('bLg')}</button><button role="tab" aria-selected="false" data-bt="hrs">${t('bHrs')}</button></div>
+ <div id="bp">${browse('sec')}</div>
+ <p class="sample">Sample data: ${J.length} made-up jobs.</p>
+</div></section>
+
+<section class="band"><div class="w">
+ <div class="row"><div><h2>${t('courses')}</h2><p class="mut" style="margin-top:6px">${t('cSub')}</p></div>
+ <div class="arrows"><button id="cp" aria-label="Previous courses">${ic('left')}</button><button id="cn" aria-label="Next courses">${ic('arrow')}</button></div></div>
+ <div class="car" id="car">${C.map(courseCard).join('')}</div>
+ <a href="#training" style="font-weight:800">${t('allC')}</a>
+</div></section>
+
+<section class="band soft"><div class="w split">
+ <div><h2>${t('events')}</h2>
+  <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div>
+  <p class="sample">Event names from adem.public.lu. Dates and places are on the official site.</p></div>
+ <div><h2>${t('advice')}</h2>
+  <div class="list">${ADV.map(a=>`<a class="item" href="#${a[3]==='glossary'||a[3]==='rights'?a[3]:'advice'}"><div class="ic">${ic(a[0])}</div><div><b>${a[1]}</b><small>${a[2]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>
+</div></section>
+
+<section class="cta band"><div class="w"><div><h2>${t('ctaH')}</h2><p>${t('ctaP')}</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#register">${t('ctaB')}</a><a class="btn ghost" href="#my-adem">${t('tMy')}</a></div></div></section>`};
+
+function browse(k){
+ const cnt=(f,v)=>J.filter(j=>f(j,v)).length;
+ if(k==='reg')return `<div class="groups">${Object.entries(REG).map(([r,ts])=>`<div class="grp"><h3>${r}</h3><div class="links"><a href="#jobs" data-go="reg" data-v="${r}"><b>All of the ${r.toLowerCase()}</b><span>${cnt(j=>j.reg===r)}</span></a>${ts.map(x=>`<a href="#jobs" data-go="where" data-v="${x}">${x}<span>${cnt(j=>j.town===x)}</span></a>`).join('')}</div></div>`).join('')}</div>`;
+ const vals=k==='sec'?SECT:k==='lg'?['English','French','German','Luxembourgish','Portuguese']:['Full-time','Part-time'];
+ const f=k==='lg'?(j,v)=>j.lg.includes(v):(j,v)=>j[k]===v;
+ return `<div class="links">${vals.map(v=>`<a href="#jobs" data-go="${k}" data-v="${v}">${k==='lg'?'Speaks '+v:v}<span>${cnt(f,v)}</span></a>`).join('')}</div>`}
+
+function courseCard(c){
+ const on=interest.has(c.id);
+ return `<article class="course"><span class="pv">${esc(c.pv)}</span><h3>${esc(c.title)}</h3>
+ <div class="meta"><span class="tag ${/Free/.test(c.price)?'free':''}">${esc(c.price)}</span><span class="tag">${esc(c.dur)}</span></div>
+ <div class="mut" style="font-size:15px">${esc(c.fmt)}</div><div class="why">${esc(c.why)}</div>
+ <button class="btn ${on?'ghost':''} sm" data-int="${c.id}" aria-pressed="${on}">${on?t('added'):t('int')}</button></article>`}
+
+V.jobs=()=>{
+ const r=results();
+ const opt=(k,vals,lab)=>`<fieldset><legend>${lab}</legend>${vals.map(v=>`<label><input type="checkbox" data-f="${k}" value="${v}"${F[k].has(v)?' checked':''}>${v}<span>${J.filter(j=>k==='lg'?j.lg.includes(v):j[k]===v).length}</span></label>`).join('')}</fieldset>`;
+ return `
+<section class="sbar"><div class="w"><form id="rs" role="search">
+ <div class="qw"><input id="rq" type="search" aria-label="${t('what')}" placeholder="${t('whatPh')}" value="${esc(F.q)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rq-s"><div class="sug" id="rq-s" role="listbox"></div></div>
+ <select id="rw" aria-label="${t('where')}">${whereOpts(F.where)}</select>
+ <button class="btn">Search</button></form></div></section>
+<div class="w res">
+ <aside class="fl" id="fl" aria-label="Filters">
+  <fieldset><legend>Early access</legend><label><input type="checkbox" id="fe"${F.early?' checked':''}>Only for registered jobseekers, first 7 days<span>${J.filter(j=>j.early).length}</span></label></fieldset>
+  ${opt('lg',['English','French','German','Luxembourgish','Portuguese'],'I speak')}
+  ${opt('hrs',['Full-time','Part-time'],'Hours')}
+  ${opt('ct',['Permanent','Fixed-term','Seasonal'],'Contract')}
+  ${opt('reg',Object.keys(REG),'Region')}
+  ${opt('sec',SECT,'Sector')}
+  <button class="btn ghost sm" id="clr">Clear all filters</button>
+ </aside>
+ <div>
+  <div class="crumb"><a href="#home">Home</a> / Jobs</div>
+  <div class="rhead"><h2 style="font-size:26px">${r.length} ${r.length===1?'job':'jobs'}${F.where?' in '+esc(F.where):' in Luxembourg'}</h2>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm ftog" id="ft">${ic('filter')}Filters</button>
+   <select id="so" aria-label="Sort"><option value="new"${F.sort==='new'?' selected':''}>Newest first</option><option value="az"${F.sort==='az'?' selected':''}>A to Z</option></select></div></div>
+  <p class="mut" style="margin-bottom:14px;font-size:15px">"I speak" shows jobs where you speak every language asked for.</p>
+  ${r.length?r.map(jobCard).join(''):`<div class="empty"><h3>No jobs match all your filters</h3><p class="mut" style="margin:6px 0 14px">Try fewer filters or a bigger area.</p><button class="btn sm" id="clr2">Clear all filters</button></div>`}
+  <div class="box" style="margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><h3 style="margin:0">Get new jobs like these by email</h3><p class="mut">One email a day, stop any time.</p></div><button class="btn sm" id="alert">Create job alert</button></div>
+  <p class="sample">Sample data. Jobs and employers are made up.</p>
+ </div></div>`};
+
+V.job=id=>{
+ const j=J.find(x=>x.id===id);if(!j)return V.jobs();
+ const CS={1:['IT and digital'],5:['Logistics and transport'],7:['Finance and banking'],3:['Health and care','Retail and sales','Education']};
+ const rel=C.filter(c=>(CS[c.id]||[]).includes(j.sec)||(c.id===2&&j.lg.includes('French'))||c.id===8).slice(0,2);
+ const sim=J.filter(x=>x.sec===j.sec&&x.id!==j.id).slice(0,3);
+ return `<div class="w page">
+ <div class="crumb"><a href="#home">Home</a> / <a href="#jobs">Jobs</a> / ${esc(j.sec)}</div>
+ <div class="lay"><div>
+  <h1 style="font-size:clamp(28px,4vw,40px)">${esc(j.title)}</h1><p class="mut" style="font-size:18px;margin-top:6px">${esc(j.co)}</p>
+  <div class="facts" style="margin:14px 0"><span>${ic('pin')}${esc(j.town)}, ${j.reg}</span><span>${ic('euro')}${esc(j.pay)}</span><span>${ic('clock')}${j.hrs}, ${j.ct.toLowerCase()}</span><span>${ago(j.days)}</span></div>
+  ${j.early?`<p class="tag early" style="margin-bottom:14px">Registered jobseekers only for ${8-j.days} more days. Then it goes public.</p>`:''}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px"><button class="btn" id="apply">Apply with my ADEM CV</button><button class="btn ghost" data-save="${j.id}" aria-pressed="${saved.has(j.id)}">${saved.has(j.id)?'Saved':'Save job'}</button></div>
+  <div class="prose">
+   <h3>About the job</h3><p>${esc(j.co)} is looking for a new colleague (${esc(j.title)}) to join the team in ${esc(j.town)}. You will work ${j.hrs.toLowerCase()} on a ${j.ct.toLowerCase()} contract.</p>
+   <h3>Languages</h3><p>${j.lg.map(l=>`<span class="tag" style="margin-right:6px">${l}</span>`).join('')}</p>
+   <h3>What happens when you apply</h3><ol class="steps">${['Your ADEM CV goes to the employer','Your counsellor sees that you applied','The employer answers you here, in My ADEM'].map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${s}</b></div></li>`).join('')}</ol>
+  </div>
+  <p class="sample">Sample job. The employer is made up.</p>
+ </div>
+ <aside>
+  ${rel.length?`<div class="box"><h3>Training for this job</h3>${rel.map(c=>`<p style="margin-bottom:8px"><a href="#training"><b>${esc(c.title)}</b></a><br><span class="mut" style="font-size:14px">${esc(c.pv)}, ${esc(c.price)}</span></p>`).join('')}</div>`:''}
+  <div class="box"><h3>Similar jobs</h3>${sim.length?sim.map(x=>`<p style="margin-bottom:8px"><a href="#job-${x.id}"><b>${esc(x.title)}</b></a><br><span class="mut" style="font-size:14px">${esc(x.town)}</span></p>`).join(''):'<p class="mut">No similar jobs right now.</p>'}</div>
+  <div class="box"><h3>Not registered yet?</h3><p class="mut" style="margin-bottom:12px">Registered jobseekers see new jobs 7 days before everyone else.</p><a class="btn full sm" href="#register">Register with ADEM</a></div>
+ </aside></div></div>`};
+
+V.training=()=>`<div class="w page">
+ <div class="crumb"><a href="#home">Home</a> / Training</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Training for your next job</h1>
+ <p class="mut" style="margin:8px 0 6px;max-width:60ch;font-size:18px">Courses from ADEM and partners. Tap "I am interested" and your counsellor sees it. Finished courses go on your CV.</p>
+ <a class="item" id="mytl" href="#my-training" style="margin:14px 0 4px;max-width:520px"><div class="ic">${ic('book')}</div><div><b>My training</b><small id="mytc">${interest.size} ${interest.size===1?'course':'courses'} saved and sent to Marc</small></div>${ic('arrow')}</a>
+ <div class="chips" id="tf" style="color:var(--teal)">${['All','Free','Online','Languages','ADEM workshops'].map((x,i)=>`<button class="chip" data-tf="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px" id="tl">${C.map(courseCard).join('')}</div>
+ <p class="sample">Sample courses. Partner names are real organisations; course details are made up.</p></div>`;
+
+V['lost-job']=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / I lost my job</div>
+ <div class="lay"><div>
+  <h1 style="font-size:clamp(28px,4vw,42px)">${t('lostH')}</h1>
+  <p class="mut" style="margin:10px 0 8px;font-size:18px;max-width:60ch">${t('lostP')}</p>
+  <ol class="steps">
+   <li><span class="n">1</span><div><b>Register with ADEM</b><p>Do this soon after your last working day. It protects your right to benefits.</p><a href="#register" style="font-weight:700">Open the registration checklist</a></div></li>
+   <li><span class="n">2</span><div><b>Ask for unemployment benefits</b><p>You can ask once you are registered. Your counsellor helps with the form.</p></div></li>
+   <li><span class="n">3</span><div><b>Meet your counsellor</b><p>Together you agree on the jobs you look for and any training you need.</p></div></li>
+   <li><span class="n">4</span><div><b>Search and apply</b><p>Registered jobseekers see new jobs 7 days before everyone else.</p><a href="#jobs" style="font-weight:700">Search jobs</a></div></li>
+  </ol></div>
+  <aside><div class="box"><h3>Your rights and duties</h3><p class="mut">Who gets unemployment benefits, how much, for how long, and what you must do in return.</p><p style="margin-top:10px"><a href="#rights" style="font-weight:700">Open rights and duties</a></p></div>
+  <div class="box"><h3>Words you will hear</h3><p class="mut" style="margin-bottom:10px">REVIS, FNS, matricule and more, in one line each.</p><a href="#glossary" style="font-weight:700">Open the glossary</a></div></aside></div></div>`;
+
+const RC=['My ID card or passport','My residence permit, if I am not an EU citizen','My social security number (matricule)','My last work contract and the letter that ended it','My CV, in any language','My bank details (IBAN)'];
+V.register=()=>{
+ const done=RC.filter((_,i)=>checks[i]).length;
+ return `<div class="w page"><div class="crumb"><a href="#home">Home</a> / Register</div>
+ <div class="lay"><div>
+  <h1 style="font-size:clamp(28px,4vw,42px)">Register with ADEM</h1>
+  <p class="mut" style="margin:10px 0 18px;font-size:18px;max-width:60ch">Get these ready first. Tick each one as you find it.</p>
+  <div class="box"><div style="display:flex;justify-content:space-between"><b>What to bring</b><b id="rcn">${done} of ${RC.length} ready</b></div>
+  <div class="prog"><i id="rcb" style="width:${done/RC.length*100}%"></i></div>
+  ${RC.map((c,i)=>`<label class="check"><input type="checkbox" data-rc="${i}"${checks[i]?' checked':''}><span>${c}</span></label>`).join('')}</div>
+  <h2 style="margin-top:28px;font-size:26px">What happens next</h2>
+  <ol class="steps">${[['Register online','With LuxTrust or eID on MyGuichet, or in person at an agency.'],['Book your first appointment','Pick a time online with an agency near you.'],['Meet your counsellor','Bring the documents above. You get your jobseeker file.'],['Get your plan','Jobs to look for, training, and how often you meet.']].map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>
+  <a class="btn" href="https://guichet.public.lu/en.html">Start on MyGuichet</a>
+  <p class="sample">Concept checklist. Check the official list on guichet.public.lu before you go.</p></div>
+  <aside><div class="box"><h3>No LuxTrust or eID?</h3><p class="mut">You can also register in person at an ADEM agency.</p></div>
+  <div class="box"><h3>Words you will hear</h3><dl class="gl">${GL.slice(0,3).map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl><p style="margin-top:10px"><a href="#glossary" style="font-weight:700">Full glossary</a></p></div></aside></div></div>`};
+
+const GL=[['Matricule','Your 13-digit social security number in Luxembourg.'],['Jobseeker file','Your record at ADEM: your CV, your plan and your appointments.'],['REVIS','A monthly income for people with very little money. Paid by FNS.'],['FNS','Fonds national de solidarité, the office that pays REVIS.'],['Counsellor','The ADEM person who follows you, approves leave and helps you find work.'],['MyGuichet','The government website where you register and send forms.']];
+function glossary(){return `<dl class="gl">${GL.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join('')}</dl>`}
+
+V.advice=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / Advice</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Advice in plain language</h1>
+ <div class="split" style="margin-top:20px">
+  <div><div class="list">${ADV.map(a=>`<a class="item" href="#${a[3]==='leave'?'my-leave':a[3]==='langs'?'jobs':a[3]==='after'?'register':a[3]}"><div class="ic">${ic(a[0])}</div><div><b>${a[1]}</b><small>${a[2]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>
+  <div class="box"><h3>Words you will hear at ADEM</h3>${glossary()}<p style="margin-top:12px"><a href="#glossary" style="font-weight:700">See all words</a></p></div>
+ </div>
+ <h2 style="margin-top:36px">${t('events')}</h2>
+ <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>`;
+
+V.employers=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / For employers</div>
+ <div class="lay"><div><h1 style="font-size:clamp(28px,4vw,42px)">Hire through ADEM</h1>
+ <p class="mut" style="margin:10px 0 8px;font-size:18px;max-width:60ch">Post a job for free. Registered jobseekers see it first, for 7 days.</p>
+ <ol class="steps">${[['Post your job','Title, place, hours and the languages you really need.'],['Registered jobseekers see it first','For 7 days, then it goes public.'],['Get matched candidates','ADEM counsellors suggest people whose CV fits.'],['Meet them at a job day','Or interview them at your workplace.']].map((s,i)=>`<li><span class="n">${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></li>`).join('')}</ol>
+ <a class="btn" href="#post-job">Post a job</a></div>
+ <aside><div class="box"><h3>Ask only for the languages you need</h3><p class="mut">Jobseekers can filter by "I speak". Asking for fewer languages brings more candidates.</p></div></aside></div></div>`;
+
+V['my-adem']=()=>`<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / ${t('tMy')}</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">${t('tMy')}</h1><p class="mut" style="margin-top:6px;font-size:18px">Your next meeting with Marc is on Thursday at 10:00, Luxembourg City agency.</p>
+ <div class="mytiles">
+  <div class="box"><div class="ic" style="width:48px;height:48px;border-radius:14px;background:var(--mintt);color:var(--teal);display:grid;place-items:center;margin-bottom:10px">${ic('doc')}</div><h3>My CV</h3><span class="st ${cvSt()[0]}">${cvSt()[1]}</span><p class="mut" style="margin:8px 0 12px">Upload or edit your CV yourself. Marc checks it, then employers see it.</p><a class="btn ghost sm full" href="#my-cv">Open My CV</a></div>
+  <div class="box"><div class="ic" style="width:48px;height:48px;border-radius:14px;background:var(--mintt);color:var(--teal);display:grid;place-items:center;margin-bottom:10px">${ic('plane')}</div><h3>Leave</h3><span class="st ${lvSt()[0]}">${lvSt()[1]}</span><p class="mut" style="margin:8px 0 12px">Ask for leave here. Tap "I am leaving today" on the day, and "I am back" when you return.</p><a class="btn ghost sm full" href="#my-leave">Open leave</a></div>
+  <div class="box"><div class="ic" style="width:48px;height:48px;border-radius:14px;background:var(--mintt);color:var(--teal);display:grid;place-items:center;margin-bottom:10px">${ic('book')}</div><h3>Training for me</h3><span class="st n">${interest.size} in my plan</span><p class="mut" style="margin:8px 0 12px">Courses you marked "I am interested". Marc sees them too.</p><a class="btn ghost sm full" href="#my-training">Open my training</a></div>
+ </div>
+ <h2 style="margin-top:32px;font-size:26px">Saved jobs</h2><div style="margin-top:14px">${[...saved].map(id=>J.find(j=>j.id===id)).filter(Boolean).map(jobCard).join('')||'<p class="mut">No saved jobs yet. Tap the heart on any job.</p>'}</div>
+ <p class="sample">Sample person and data.</p></div>`;
+
+V.saved=()=>{const s=[...saved].map(id=>J.find(j=>j.id===id)).filter(Boolean);
+ return `<div class="w page"><div class="crumb"><a href="#home">Home</a> / Saved jobs</div><h1 style="font-size:clamp(28px,4vw,42px);margin-bottom:18px">Saved jobs</h1>
+ ${s.length?s.map(jobCard).join(''):`<div class="empty"><h3>No saved jobs yet</h3><p class="mut" style="margin:6px 0 14px">Tap the heart on any job to keep it here.</p><a class="btn sm" href="#jobs">Search jobs</a></div>`}
+ <h2 style="margin:32px 0 14px;font-size:26px">My training</h2>${myTrainingList()}</div>`};
+
+
+const GLX=[
+ ['Getting started',[
+  ['MyGuichet','guichet.public.lu','The government website where you register as a jobseeker and send forms online.'],
+  ['LuxTrust','','A digital ID (app or card) you use to sign in to MyGuichet safely.'],
+  ['eID','carte d\'identité électronique','The Luxembourg ID card with a chip. It can also sign you in to MyGuichet.'],
+  ['Matricule','numéro d\'identification','Your 13-digit social security number in Luxembourg. You find it on your social security card.'],
+  ['Registration','inscription','Becoming an official jobseeker at ADEM. It starts your rights and your follow-up.'],
+  ['Jobseeker file','dossier de demandeur d\'emploi','Your record at ADEM: your CV, your plan, your appointments and your documents.']]],
+ ['Your counsellor',[
+  ['Counsellor','conseiller','The ADEM person who follows you, helps you find work and answers your questions.'],
+  ['Appointment','entretien','A meeting with your counsellor, at the agency or by phone. Come on time and bring what they asked for.'],
+  ['Available for work','disponible','Being ready to start a job. ADEM expects you to stay available while you are registered.'],
+  ['Leave','congé','Time away, for example a trip abroad. Ask your counsellor first and wait for their OK.']]],
+ ['Money',[
+  ['Unemployment benefits','indemnités de chômage','Money paid for a limited time after you lose your job, if you meet the conditions.'],
+  ['REVIS','revenu d\'inclusion sociale','A monthly income for people and families with very little money.'],
+  ['FNS','Fonds national de solidarité','The public office that pays REVIS.'],
+  ['ONIS','Office national d\'inclusion sociale','The office that helps REVIS receivers back into work and activities.']]],
+ ['Jobs and training',[
+  ['JobBoard','','ADEM\'s job website. Registered jobseekers see new jobs there first.'],
+  ['EURES','','The European job network. Public jobs from Luxembourg also appear there.'],
+  ['CIE','contrat d\'initiation à l\'emploi','A job contract for young jobseekers that includes training at work.'],
+  ['Professional internship','stage de professionnalisation','A short work placement with an employer, to learn a job and show what you can do.'],
+  ['Reintegration contract','contrat de réinsertion-emploi','A contract that helps jobseekers who have been out of work for a long time get back into a job.'],
+  ['Training','formation','A course to learn new skills or a language. ADEM can suggest and sometimes pay for it.']]]];
+V.glossary=()=>`<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#advice">${t('nAdvice')}</a> / ${t('gloss')}</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">${t('gloss')}</h1>
+ <p class="mut" style="margin:8px 0 18px;font-size:18px;max-width:62ch">The words ADEM and its partners use most, each explained in one plain sentence. The official French name is under each word.</p>
+ <label class="qw" style="display:block;max-width:480px"><span class="mut" style="font-size:14px;font-weight:700">Find a word</span><input id="gq" type="search" autocomplete="off" placeholder="REVIS, matricule, leave…" style="width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1.5px solid light-dark(#c9d1d8,#3a4745);border-radius:12px;background:var(--bg);margin-top:4px"></label>
+ <div class="gtabs" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px">${GLX.map((g,i)=>`<a class="chip" style="color:var(--teal);flex:none" href="#glossary" data-gj="${i}">${g[0]}</a>`).join('')}</div>
+ <div id="gl">${glossBody('')}</div>
+ <p class="sample">Plain-language summaries for this concept. Rules and amounts are on <a href="https://guichet.public.lu/en.html">guichet.public.lu</a> and <a href="https://adem.public.lu/en.html">adem.public.lu</a>.</p></div>`;
+function glossBody(q){
+ const nq=q.trim().toLowerCase();
+ const out=GLX.map((g,i)=>{const items=g[1].filter(x=>!nq||(x.join(' ')).toLowerCase().includes(nq));
+  return items.length?`<section id="g${i}" style="margin-top:24px"><h2 style="font-size:22px;margin-bottom:12px">${g[0]}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">${items.map(x=>`<div class="box" style="margin:0"><h3 style="margin:0">${esc(x[0])}</h3>${x[1]?`<div class="mut" style="font-size:14px;font-style:italic;margin-top:2px">${esc(x[1])}</div>`:''}<p style="margin-top:8px">${esc(x[2])}</p></div>`).join('')}</div></section>`:''}).join('');
+ return out||`<div class="empty" style="margin-top:20px"><h3>No word matches "${esc(q)}"</h3><p class="mut">Try another spelling, or ask your counsellor.</p></div>`}
+document.addEventListener('input',e=>{if(e.target.id==='gq')$('#gl').innerHTML=glossBody(e.target.value)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gj]');if(a){e.preventDefault();const g=document.getElementById('g'+a.dataset.gj);if(g)g.scrollIntoView({behavior:'smooth'})}});
+
+/* ---------- news carousel (real news, Nov 2026) ---------- */
+const NEWS=[
+ {k:0,fig:'6.4%',cap:'unemployment rate, end of October',date:'20 Nov 2026',src:'STATEC / ADEM',
+  t:'Unemployment rate stays at 6.4%, but more people are looking for work',
+  p:'20,435 resident jobseekers were registered with ADEM, 9.2% more than a year before.',
+  url:'https://statistiques.public.lu/en/actualites/2026/adem-10-26.html',art:'bars'},
+ {k:2,fig:'6,793',cap:'open job vacancies at ADEM',date:'20 Nov 2026',src:'STATEC / ADEM',
+  t:'Fewer open vacancies than last year, but more new ones in October',
+  p:'Open vacancies fell 5.9% in a year. Employers declared 3,236 new jobs in October, up 3.0%.',
+  url:'https://statistiques.public.lu/en/actualites/2026/adem-10-26.html',art:'doc'},
+ {k:1,fig:'+24.9%',cap:'non-resident jobseekers in a year',date:'20 Nov 2026',src:'STATEC / ADEM',
+  t:'More cross-border residents register with ADEM',
+  p:'4,471 jobseekers living outside Luxembourg were registered at the end of October.',
+  url:'https://statistiques.public.lu/en/actualites/2026/adem-10-26.html',art:'arrows'},
+ {k:3,fig:'1,200+',cap:'visitors at the first Jobday Aides & Soins',date:'21 Oct 2026',src:'Government of Luxembourg',
+  t:'First Jobday for care jobs draws more than 1,200 visitors',
+  p:'COPAS and ADEM brought 32 care providers to the Tramsschapp. A second edition is planned for late 2027.',
+  url:'https://gouvernement.lu/fr/gouvernement/marc-spautz/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B10-octobre%2B20-spautz-deprez-jobday.html',art:'people'},
+ {k:0,fig:'6.5%',cap:'unemployment rate, end of September',date:'20 Oct 2026',src:'ADEM',
+  t:'Unemployment rate at 6.5% in September',
+  p:'20,269 resident jobseekers, 7.1% more than a year before. 3,300 new vacancies were declared.',
+  url:'https://adem.public.lu/en/actualites/adem/2026/10/cp-cc-2026-09.html',art:'bars'},
+ {k:2,fig:'30',cap:'ADEM jobseekers in the new tech academies',date:'17 Jun 2026',src:'ADEM',
+  t:'Digital Learning Hub opens academies for AI, cybersecurity and quantum computing',
+  p:'30 jobseekers took part in the first session. Sign-up for the April 2027 session opens in November 2026.',
+  url:'https://adem.public.lu/en/actualites/adem/2026/06/adem-digital-learning.html',art:'laptop'}];
+const NART={
+ bars:'<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor" opacity=".18"><rect x="40" y="110" width="22" height="90" rx="4"/><rect x="72" y="86" width="22" height="114" rx="4"/><rect x="104" y="96" width="22" height="104" rx="4"/><rect x="136" y="70" width="22" height="130" rx="4"/><rect x="168" y="78" width="22" height="122" rx="4"/></g><path d="M40 92 L83 66 L115 76 L147 46 L190 56" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="147" cy="46" r="8" fill="currentColor" opacity=".7"/></svg>',
+ doc:'<svg viewBox="0 0 200 200" aria-hidden="true"><g opacity=".22" fill="currentColor"><rect x="70" y="30" width="96" height="124" rx="10"/><rect x="96" y="56" width="96" height="124" rx="10" opacity=".7"/></g><g stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M112 84h60M112 104h60M112 124h40"/></g></svg>',
+ arrows:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M120 10v190" stroke="currentColor" stroke-width="4" stroke-dasharray="10 10" opacity=".4"/><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".45"><path d="M40 70h120M140 50l20 20-20 20"/><path d="M60 130h120M160 110l20 20-20 20"/></g></svg>',
+ people:'<svg viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor" opacity=".25"><circle cx="70" cy="80" r="20"/><path d="M36 150a34 34 0 0 1 68 0v50H36z"/><circle cx="150" cy="70" r="22"/><path d="M112 146a38 38 0 0 1 76 0v54h-76z"/></g><g fill="#d32d21" opacity=".8"><path d="M150 112l6 10h-12z"/><rect x="142" y="122" width="16" height="4" rx="2"/></g><path d="M128 40h44v14h-44z" fill="currentColor" opacity=".35"/></svg>',
+ laptop:'<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="60" y="56" width="120" height="80" rx="8" fill="currentColor" opacity=".22"/><rect x="72" y="68" width="96" height="56" rx="4" fill="currentColor" opacity=".25"/><path d="M44 146h152l-12 16H56z" fill="currentColor" opacity=".35"/><g stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M90 86l-10 10 10 10M150 86l10 10-10 10M126 82l-12 30"/></g></svg>'};
+function newsSlide(n,i){return `<article class="ns" role="group" aria-roledescription="slide" aria-label="${i+1} / ${NEWS.length}">
+ <div class="nimg k${n.k}">${NART[n.art]}<div class="fig">${esc(n.fig)}<small>${esc(n.cap)}</small></div></div>
+ <div class="nbody"><div class="meta">${esc(n.date)} · ${esc(n.src)}</div><h3>${esc(n.t)}</h3><p>${esc(n.p)}</p>
+ <a class="more" href="${esc(n.url)}" target="_blank" rel="noopener">${t('readMore')}${ic('arrow')}</a></div></article>`}
+let newsTimer=null,newsIdx=0,newsPause=false;
+function newsGo(i,smooth=true){const v=$('#nv');if(!v)return;newsIdx=(i+NEWS.length)%NEWS.length;v.scrollTo({left:newsIdx*v.clientWidth,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});newsDots()}
+function newsDots(){document.querySelectorAll('[data-nd]').forEach(d=>d.setAttribute('aria-current',+d.dataset.nd===newsIdx))}
+function initNews(){
+ clearInterval(newsTimer);const v=$('#nv');if(!v)return;newsIdx=0;newsPause=false;
+ let st;v.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{newsIdx=Math.round(v.scrollLeft/v.clientWidth);newsDots()},80)},{passive:true});
+ const box=v.closest('.news');
+ box.addEventListener('pointerenter',()=>newsPause=true);box.addEventListener('pointerleave',()=>newsPause=false);
+ box.addEventListener('focusin',()=>newsPause=true);box.addEventListener('focusout',()=>newsPause=false);
+ v.addEventListener('touchstart',()=>{newsPause=true},{passive:true});
+ v.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();newsGo(newsIdx+1)}if(e.key==='ArrowLeft'){e.preventDefault();newsGo(newsIdx-1)}});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)newsTimer=setInterval(()=>{if(!newsPause&&!document.hidden&&$('#nv'))newsGo(newsIdx+1)},6000);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#np,#nn,[data-nd]');if(!b)return;newsPause=true;
+ if(b.id==='np')newsGo(newsIdx-1);else if(b.id==='nn')newsGo(newsIdx+1);else newsGo(+b.dataset.nd)});
+
+/* ---------- My CV and Leave flows (inside the site) ---------- */
+const MS={cv:{state:'review',file:'Sara-Haddad-CV.pdf',date:'12 Dec 2026',skills:['Figma','Adobe Illustrator','Brand identity','Wireframing']},
+ lv:{state:'approved',from:'2026-12-22',to:'2026-12-29',abroad:true,note:''},news:null};
+const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+const nDays=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5)+1;
+const cvSt=()=>({live:['ok','Live for employers'],review:['wa','Waiting for Marc']}[MS.cv.state]);
+const lvSt=()=>({none:['n','No leave planned'],pending:['wa','Waiting for Marc'],approved:['ok',`Approved, ${fmtD(MS.lv.from)} to ${fmtD(MS.lv.to)}`],away:['n','You are on leave'],back:['ok','Back, all done']}[MS.lv.state]);
+const trk=(steps,cur)=>`<ol class="trk">${steps.map(([b,x],i)=>`<li class="${i<cur?'d':''} ${i===cur?'n':''}"><span class="dot">${i<cur?ic('check'):i+1}</span><div><b>${b}</b><span>${x}</span></div></li>`).join('')}</ol>`;
+const demo=(label,act)=>`<div class="demo"><p>Prototype only: play the counsellor</p><button class="btn sm" data-ma="${act}">${label}</button></div>`;
+const crumbMy=x=>`<div class="crumb"><a href="#home">${t('home')}</a> / <a href="#my-adem">${t('tMy')}</a> / ${x}</div>`;
+const CVS=[['You upload your CV','Any time, by yourself'],['Marc checks it','He gets a notification. Usually 1 working day'],['Live for employers','Companies can see your new CV']];
+const LVS=[['Ask for leave','Here, in a few taps'],['Marc answers','You get a notification'],['Tap "I am leaving today"','On your first day'],['Tap "I am back"','When you return']];
+const H1=x=>`<h1 style="font-size:clamp(28px,4vw,42px)">${x}</h1>`;
+V['my-cv']=()=>{const [k,x]=cvSt();return `<div class="w page narrow">${crumbMy('My CV')}${H1('My CV')}
+ ${MS.news&&MS.news[1]==='my-cv'?`<div class="banner">${ic('bell')}<span>${MS.news[0]}</span></div>`:''}
+ <div class="box" style="margin-top:16px"><span class="st ${k}">${x}</span><h3 style="margin-top:12px">${esc(MS.cv.file)}</h3><p class="mut" style="font-size:15px">Updated ${MS.cv.date}</p>
+ ${MS.cv.state==='review'?trk(CVS,1):''}</div>
+ ${MS.cv.state==='review'?demo('Marc approves the CV','approvecv'):`<label class="drop" id="drop" for="cvfile">${ic('up')}<b>Upload a new CV</b><span class="mut" style="font-size:14px">PDF or Word. Tap here or drop the file.</span></label><input id="cvfile" type="file" accept=".pdf,.doc,.docx" style="position:absolute;opacity:0;width:1px;height:1px">
+ <p style="text-align:center;margin-top:12px"><a href="#my-cv-check" style="font-weight:700">Or just edit my skills</a></p>`}
+ <p class="sample">Sample person and data.</p></div>`};
+V['my-cv-check']=()=>`<div class="w page narrow">${crumbMy('<a href="#my-cv">My CV</a> / Check')}${H1('Is this right?')}
+ <p class="mut" style="margin:8px 0 16px;font-size:18px">We read your CV. Fix anything that is wrong, then send it.</p>
+ <div class="box"><b>File</b><p class="mut" style="margin:2px 0 14px">${esc(MS.cv.file)}</p><b>Skills</b>
+ <div class="sk">${MS.cv.skills.map((x,i)=>`<span>${esc(x)}<button data-ma="rm" data-v="${i}" aria-label="Remove ${esc(x)}">${ic('x')}</button></span>`).join('')}</div>
+ <div class="addrow"><input class="fin" id="skin" aria-label="Add a skill" placeholder="Add a skill"><button class="btn ghost sm" data-ma="add">Add</button></div></div>
+ <button class="btn full" style="margin-top:16px" data-ma="sendcv">Send to my counsellor</button></div>`;
+V['my-cv-sent']=()=>`<div class="w page narrow">${crumbMy('<a href="#my-cv">My CV</a> / Sent')}
+ <div style="text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;margin:8px auto 14px">${ic('check')}</div>${H1('Sent to Marc')}<p class="mut" style="margin:8px 0 16px;font-size:18px">He got a notification. You will see here when your CV is live.</p></div>
+ <div class="box">${trk(CVS,1)}</div><a class="btn full" style="margin-top:16px" href="#my-adem">${t('backTo')} ${t('tMy')}</a></div>`;
+V['my-leave']=()=>{const L=MS.lv,[k,x]=lvSt(),cur={none:0,pending:1,approved:2,away:3,back:4}[L.state];
+ const top=`<div class="w page narrow">${crumbMy('Leave')}${H1('Leave')}${MS.news&&MS.news[1]==='my-leave'?`<div class="banner">${ic('bell')}<span>${MS.news[0]}</span></div>`:''}`;
+ if(L.state==='none'||L.state==='back')return top+`${L.state==='back'?`<div class="banner">${ic('check')}<span>Welcome back. Marc knows you are available.</span></div>`:''}
+  <p class="mut" style="margin:8px 0 16px;font-size:18px">Need some time off? Ask Marc here. No email needed.</p><div class="box"><b>How it works</b>${trk(LVS,-1)}</div><a class="btn full" style="margin-top:16px" href="#my-leave-form">Ask for leave</a></div>`;
+ const act={pending:demo('Marc approves the leave','approve'),approved:`<button class="btn full" style="margin-top:16px" data-ma="go">I am leaving today</button><p class="mut" style="text-align:center;font-size:14px;margin-top:6px">This button works from ${fmtD(L.from)}. In the prototype you can tap it now.</p>`,away:`<button class="btn full" style="margin-top:16px" data-ma="back">I am back</button>`}[L.state];
+ return top+`<div class="box" style="margin-top:16px"><span class="st ${k}">${x}</span><h3 style="margin-top:12px">${fmtD(L.from)} to ${fmtD(L.to)}</h3><p class="mut" style="font-size:15px">${nDays(L.from,L.to)} days${L.abroad?', outside Luxembourg':''}</p>${trk(LVS,cur)}</div>${act}
+ ${L.state==='pending'?'<p style="text-align:center;margin-top:10px"><button class="btn ghost sm" data-ma="cancel">Cancel request</button></p>':''}</div>`};
+V['my-leave-form']=()=>{const L=MS.lv,n=nDays(L.from,L.to);return `<div class="w page narrow">${crumbMy('<a href="#my-leave">Leave</a> / Ask')}${H1('When are you away?')}
+ <p class="mut" style="margin:8px 0 16px;font-size:18px">Marc gets your request straight away.</p>
+ <div class="two"><label class="fl2">First day<input class="fin" type="date" id="lvfrom" value="${L.from}"></label><label class="fl2">Last day<input class="fin" type="date" id="lvto" value="${L.to}"></label></div>
+ <p class="mut" id="lvn" style="margin:-4px 0 16px;font-size:14px">${n>0?n+' days':'The last day must be after the first day.'}</p>
+ <div style="font-weight:700;font-size:15px;margin-bottom:6px">Will you be outside Luxembourg?</div>
+ <div class="seg"><button data-ma="ab" data-v="1" aria-pressed="${L.abroad}">Yes</button><button data-ma="ab" data-v="0" aria-pressed="${!L.abroad}">No</button></div>
+ <label class="fl2">Note for Marc (optional)<textarea class="fin" id="lvnote" placeholder="For example: visiting family">${esc(L.note)}</textarea></label>
+ <button class="btn full" data-ma="sendlv" id="lvsend" ${n>0?'':'disabled'}>Send request</button></div>`};
+const msGo=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ma]');if(!b)return;const a=b.dataset.ma,v=b.dataset.v;
+ if(a==='rm'){MS.cv.skills.splice(+v,1);return render()}
+ if(a==='add'){const i=$('#skin'),x=i.value.trim();if(!x)return i.focus();MS.cv.skills.push(x);render();$('#skin').focus();return}
+ if(a==='sendcv'){trail=trail.filter(x=>x!=='my-cv-check');MS.cv.state='review';MS.cv.date='13 Dec 2026';toast('Sent to Marc');return msGo('my-cv-sent')}
+ if(a==='approvecv'){MS.cv.state='live';MS.news=['Marc approved your CV. It is live for employers.','my-cv'];toast('Marc approved your CV');return render()}
+ if(a==='ab'){MS.lv.abroad=v==='1';document.querySelectorAll('[data-ma="ab"]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(a==='sendlv'){forceTop=true;MS.lv.note=$('#lvnote').value;MS.lv.state='pending';MS.news=null;toast('Request sent to Marc');return msGo('my-leave')}
+ if(a==='cancel'){MS.lv.state='none';return render()}
+ if(a==='approve'){MS.lv.state='approved';MS.news=['Marc approved your leave. Tap "I am leaving today" on your first day.','my-leave'];toast('Marc approved your leave');return render()}
+ if(a==='go'){MS.lv.state='away';MS.news=null;toast('Have a good break');return render()}
+ if(a==='back'){MS.lv.state='back';toast('Welcome back. Marc has been told.');return render()}
+});
+document.addEventListener('keydown',e=>{if(e.target.id==='skin'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-ma="add"]').click()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='cvfile'&&e.target.files[0]){MS.cv.file=e.target.files[0].name;msGo('my-cv-check')}
+ if(e.target.id==='lvfrom'||e.target.id==='lvto'){MS.lv[e.target.id==='lvfrom'?'from':'to']=e.target.value;const n=nDays(MS.lv.from,MS.lv.to);$('#lvn').textContent=n>0?n+' days':'The last day must be after the first day.';$('#lvsend').disabled=!(n>0)}
+});
+document.addEventListener('dragover',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('on')}});
+document.addEventListener('dragleave',e=>{const d=e.target.closest('#drop');if(d)d.classList.remove('on')});
+document.addEventListener('drop',e=>{const d=e.target.closest('#drop');if(d){e.preventDefault();const x=e.dataTransfer.files[0];if(x){MS.cv.file=x.name;msGo('my-cv-check')}}});
+
+/* ---------- My training: courses marked "I am interested" ---------- */
+function myTrainingList(){const list=C.filter(c=>interest.has(c.id));
+ return list.length?`<div id="mytlist" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">${list.map(c=>`<article class="course"><span class="pv">${esc(c.pv)}</span><h3>${esc(c.title)}</h3>
+ <div class="meta"><span class="tag ${/Free/.test(c.price)?'free':''}">${esc(c.price)}</span><span class="tag">${esc(c.dur)}</span></div><div class="mut" style="font-size:15px">${esc(c.fmt)}</div>
+ <span class="st wa">Sent to Marc, waiting for his answer</span><button class="btn ghost sm" data-int="${c.id}" aria-pressed="true">Remove</button></article>`).join('')}</div>`
+ :`<div class="empty"><h3>No training saved yet</h3><p class="mut" style="margin:6px 0 14px">Tap "I am interested" on a course. It is saved here and sent to Marc.</p><a class="btn sm" href="#training">See training</a></div>`}
+V['my-training']=()=>`<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#my-adem">${t('tMy')}</a> / My training</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">My training</h1>
+ <p class="mut" style="margin:8px 0 18px;max-width:60ch;font-size:18px">Courses you marked "I am interested". They are saved here, and Marc sees them too.</p>
+ ${myTrainingList()}<p style="margin-top:18px"><a href="#training" style="font-weight:800">Find more training</a></p><p class="sample">Sample courses.</p></div>`;
+
+/* ---------- My profile dashboard ---------- */
+const TODO=[['Bring your updated CV to the meeting','Tue 15 Dec'],['Answer Marc about the French B1 course','By Fri 18 Dec'],['Apply to at least 2 jobs this week','By Sun 20 Dec'],['Tap "I am back" when your leave ends','Wed 30 Dec']];
+let todo=store.get('todo',{});
+const DONE=[['Job interview practice','ADEM','Finished 10 Nov 2026'],['French A2','Institut national des langues','Finished 26 Jun 2026']];
+const APPS=[['UI designer','Pixel Moselle S.à r.l.','Seen by employer','n'],['Front-end developer','Bettembourg Data Labs','Interview, Mon 21 Dec','ok'],['Graphic designer, part-time','Studio Echternach','Not selected','wa']];
+const JD={name:'Jobday Hospitality and Catering',date:'Thu 21 Jan 2027',time:'9:00 to 13:00',where:'ADEM, 19 rue de Bitbourg, Luxembourg-Hamm',firms:'About 25 employers',bring:'10 printed CVs and your ID'};
+let jdReg=store.get('jd',false);
+function jdBox(){return `<h3>${ic('brief')}Next Job Day</h3><div class="big" style="font-size:24px">${JD.date}</div>
+ <p><b>${JD.name}</b><br>${JD.time}<br><span class="mut">${JD.where}</span></p>
+ <p class="mut" style="font-size:14px">${JD.firms} meet jobseekers face to face. Bring: ${JD.bring}.</p>
+ <span class="st ${jdReg?'ok':'wa'}" style="align-self:flex-start">${jdReg?'You are registered':'You are not registered yet'}</span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px">${jdReg?'<button class="btn ghost sm" data-jd="0">Cancel my place</button><button class="btn ghost sm" data-pa="cal">Add to my calendar</button>':'<button class="btn sm" data-jd="1">Register for this Job Day</button>'}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(!b)return;jdReg=b.dataset.jd==='1';store.set('jd',jdReg);const x=$('#jdbox');if(x)x.innerHTML=jdBox();toast(jdReg?'You are registered for the Job Day':'Your place is cancelled')});
+V['my-profile']=()=>{if(!AUTH.seeker)return V['signin-seeker']();
+ const LEAVE_YEAR=25,used=(MS.lv.state==='none'?0:nDays(MS.lv.from,MS.lv.to)),left=Math.max(LEAVE_YEAR-used,0);
+ const plan=C.filter(c=>interest.has(c.id)),[ck,cx]=cvSt(),[lk,lx]=lvSt();
+ const doneN=TODO.filter((_,i)=>todo[i]).length;
+ const checks=[['CV uploaded',true],['Skills checked',MS.cv.state==='live'],['Languages added',true],['Job alert set',false],['Photo or ID checked',true]];
+ const pct=Math.round(checks.filter(c=>c[1]).length/checks.length*100);
+ return `<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / ${t('prof')}</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">${t('prof')}</h1>
+ <div class="pgrid">
+  <div class="box wide"><div class="ph"><span class="av">${ic('user')}</span><div><h3 style="font-size:22px">${esc(AUTH.seeker.mail)}</h3><dl>
+   <div><dt>Matricule</dt><dd>•••• •••• ${esc(AUTH.seeker.mat.slice(-4))}</dd></div>
+   <div><dt>Looking for</dt><dd>Graphic and UI designer</dd></div><div><dt>Counsellor</dt><dd>Marc</dd></div><div><dt>Registered since</dt><dd>2 Oct 2026</dd></div><div><dt>Languages</dt><dd>Arabic, English, French B1</dd></div></dl></div></div>
+   <div><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:8px"><span>Profile complete</span><span>${pct}%</span></div><div class="prog"><i style="width:${pct}%"></i></div>
+   <p class="mut" style="font-size:14px">Still to do: ${checks.filter(c=>!c[1]).map(c=>c[0].toLowerCase()).join(', ')}.</p></div></div>
+  <div class="box" style="background:var(--mintt);border-color:#8ac3ba"><h3>${ic('cal')}Next appointment</h3><div class="big">Tue 15 Dec</div><p><b>10:00</b> with Marc, ADEM agency in Esch-Belval</p><p class="mut" style="font-size:14px">Bring: your updated CV and your ID.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto"><button class="btn sm" data-pa="cal">Add to my calendar</button><button class="btn ghost sm" data-pa="move">Change the time</button></div></div>
+  <div class="box" id="jdbox">${jdBox()}</div>
+  <div class="box"><h3>${ic('list')}To do</h3><p class="mut" style="font-size:14px" id="tdn">${doneN} of ${TODO.length} done</p>
+   <div class="todo">${TODO.map((x,i)=>`<label><input type="checkbox" data-td="${i}"${todo[i]?' checked':''}><span>${x[0]}<small>${x[1]}</small></span></label>`).join('')}</div></div>
+  <div class="box"><h3>${ic('plane')}Leave this year</h3><div class="big">${left} <span style="font-size:18px">days left</span></div>
+   <div class="prog"><i style="width:${(used/LEAVE_YEAR*100).toFixed(0)}%;background:var(--teal)"></i></div><p class="mut" style="font-size:14px">${used} of ${LEAVE_YEAR} days planned or used. <span class="st ${lk}" style="margin-top:6px">${lx}</span></p>
+   <a class="boxlink" href="#my-leave">Open leave</a></div>
+  <div class="box"><h3>${ic('doc')}My CV</h3><p><b>${esc(MS.cv.file)}</b></p><p class="mut" style="font-size:14px">Last uploaded ${MS.cv.date}</p><span class="st ${ck}">${cx}</span>
+   <p class="mut" style="font-size:14px">Skills: ${MS.cv.skills.map(esc).join(', ')}</p><a class="boxlink" href="#my-cv">Open My CV</a></div>
+  <div class="box"><h3>${ic('book')}Training in my plan</h3>${plan.length?plan.map(c=>`<div class="rowi"><span><b>${esc(c.title)}</b><br><span class="mut">${esc(c.pv)}</span></span><span class="st wa" style="align-self:center">Sent</span></div>`).join(''):'<p class="mut">Nothing yet. Tap "I am interested" on a course.</p>'}<a class="boxlink" href="#my-training">Open my training</a></div>
+  <div class="box"><h3>${ic('check')}Courses I finished</h3>${DONE.map(d=>`<div class="rowi"><span><b>${d[0]}</b><br><span class="mut">${d[1]}</span></span><span class="mut" style="text-align:right">${d[2]}</span></div>`).join('')}<p class="mut" style="font-size:14px">Added to your CV automatically.</p></div>
+  <div class="box"><h3>${ic('brief')}My applications</h3>${APPS.map(a=>`<div class="rowi"><span><b>${a[0]}</b><br><span class="mut">${a[1]}</span></span><span class="st ${a[3]}" style="align-self:center">${a[2]}</span></div>`).join('')}</div>
+  <div class="box"><h3>${ic('heart')}Saved jobs</h3><div class="big">${saved.size}</div><p class="mut" style="font-size:14px">Jobs you saved with the heart.</p><a class="boxlink" href="#saved">Open saved jobs</a></div>
+ </div>
+ <p style="margin-top:18px"><button class="btn ghost sm" data-role="employer" data-rgo="company-profile">I am an employer instead</button> <button class="btn ghost sm" data-signout="seeker">Sign out</button></p>
+ <p class="sample">Sample person and data, Job Day date included. Up to 25 working days of absence a year, if you ask first (<a href="#rights">rights and duties</a>).</p></div>`};
+document.addEventListener('change',e=>{if(e.target.dataset.td!==undefined){todo[e.target.dataset.td]=e.target.checked;store.set('todo',todo);$('#tdn').textContent=`${TODO.filter((_,i)=>todo[i]).length} of ${TODO.length} done`}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b)return;toast(b.dataset.pa==='cal'?'Added to your calendar (concept)':'You can pick a new time here (concept)')});
+
+/* ---------- Post a job (employers) ---------- */
+const PJ={co:'',mail:'',title:'',sec:'',town:'',hrs:'Full-time',ct:'Permanent',lg:new Set(['French']),pay:'',desc:''};
+let lastPosted=null;
+const LGS=['English','French','German','Luxembourgish','Portuguese'];
+function pjPreview(){const j={id:0,title:PJ.title||'Job title',co:PJ.co||'Your company',town:PJ.town||'Town',reg:townReg[PJ.town]||'',sec:PJ.sec,hrs:PJ.hrs,ct:PJ.ct,lg:[...PJ.lg],days:1,pay:PJ.pay||'Salary not shown',early:true};
+ return jobCard(j).replace(/<button class="heart"[\s\S]*?<\/button>/,'').replace(/href="#job-0"/,'href="#post-job" tabindex="-1"')}
+V['post-job']=()=>{if(role==='employer'){if(!PJ.co)PJ.co=CO.name;if(!PJ.mail)PJ.mail=CO.mail}const sel=(id,opts,v,ph)=>`<select class="fin" id="${id}" required>${ph?`<option value="">${ph}</option>`:''}${opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select>`;
+ return `<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#employers">${t('nEmp')}</a> / Post a job</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Post a job</h1><p class="mut" style="margin:8px 0 20px;font-size:18px;max-width:60ch">Free for employers. Registered jobseekers see it first, for 7 days.</p>
+ <div class="lay"><form id="pjf" novalidate>
+  <div class="box"><h3>Your company</h3>
+   <label class="fl2">Company name<input class="fin" id="pj-co" value="${esc(PJ.co)}" placeholder="For example: Atelier Nord S.à r.l." required></label>
+   <label class="fl2">Contact email<input class="fin" id="pj-mail" type="email" value="${esc(PJ.mail)}" placeholder="jobs@company.lu" required></label></div>
+  <div class="box"><h3>The job</h3>
+   <label class="fl2">Job title<input class="fin" id="pj-title" value="${esc(PJ.title)}" placeholder="For example: Warehouse operative" required></label>
+   <div class="two"><label class="fl2">Sector${sel('pj-sec',SECT,PJ.sec,'Choose a sector')}</label><label class="fl2">Town${sel('pj-town',Object.values(REG).flat(),PJ.town,'Choose a town')}</label></div>
+   <div class="two"><label class="fl2">Hours${sel('pj-hrs',['Full-time','Part-time'],PJ.hrs)}</label><label class="fl2">Contract${sel('pj-ct',['Permanent','Fixed-term','Seasonal'],PJ.ct)}</label></div>
+   <div class="fl2">Languages really needed<div class="chips" style="margin:2px 0 0;color:var(--teal)">${LGS.map(l=>`<button type="button" class="chip" data-pjl="${l}" aria-pressed="${PJ.lg.has(l)}">${l}</button>`).join('')}</div><span class="mut" style="font-weight:500;font-size:14px">Fewer languages bring more candidates.</span></div>
+   <label class="fl2">Salary (optional)<input class="fin" id="pj-pay" value="${esc(PJ.pay)}" placeholder="For example: €3,200 a month"></label>
+   <label class="fl2">What the job is about<textarea class="fin" id="pj-desc" placeholder="Tasks, team, working hours">${esc(PJ.desc)}</textarea></label></div>
+  <p class="mut" id="pj-err" role="alert" style="color:var(--red);font-weight:700;margin:12px 0 0"></p>
+  <button class="btn full" style="margin-top:12px">Publish the job</button></form>
+ <aside><div class="box" style="position:sticky;top:90px"><h3>Preview</h3><p class="mut" style="font-size:14px;margin-bottom:10px">This is how jobseekers will see it.</p><div id="pjprev">${pjPreview()}</div></div></aside></div></div>`};
+V['post-job-sent']=()=>{const j=lastPosted;if(!j)return V['post-job']();
+ return `<div class="w page narrow"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#employers">${t('nEmp')}</a> / Published</div>
+ <div style="text-align:center"><div style="width:72px;height:72px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;margin:8px auto 14px">${ic('check')}</div><h1 style="font-size:clamp(28px,4vw,42px)">Your job is online</h1><p class="mut" style="margin:8px 0 18px;font-size:18px">${esc(j.title)}, ${esc(j.town)}</p></div>
+ <div class="box"><h3>What happens now</h3>${trk([['Published','Today'],['Registered jobseekers see it first','For the next 7 days'],['ADEM suggests matching candidates','Your counsellor contacts you'],['The job goes public','After 7 days, for everyone']],1)}</div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="btn" href="#job-${j.id}">See my job</a><a class="btn ghost" href="#post-job" data-pjnew="1">Post another job</a></div>
+ <p class="sample">Concept only. The job is added to this page's sample jobs until you reload.</p></div>`};
+function pjRead(){const v=id=>($('#'+id)?.value||'').trim();Object.assign(PJ,{co:v('pj-co'),mail:v('pj-mail'),title:v('pj-title'),sec:v('pj-sec'),town:v('pj-town'),hrs:v('pj-hrs')||'Full-time',ct:v('pj-ct')||'Permanent',pay:v('pj-pay'),desc:v('pj-desc')});const pv=$('#pjprev');if(pv)pv.innerHTML=pjPreview()}
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('pj-')){pjRead();const er=$('#pj-err');if(er)er.textContent=''}});
+document.addEventListener('change',e=>{if(e.target.id&&e.target.id.startsWith('pj-'))pjRead()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pjl]');if(b){const l=b.dataset.pjl;PJ.lg.has(l)?PJ.lg.delete(l):PJ.lg.add(l);b.setAttribute('aria-pressed',PJ.lg.has(l));pjRead()}
+ if(e.target.closest('[data-pjnew]'))Object.assign(PJ,{title:'',pay:'',desc:''})});
+document.addEventListener('submit',e=>{if(e.target.id!=='pjf')return;pjRead();
+ const miss=[['co','company name'],['mail','contact email'],['title','job title'],['sec','sector'],['town','town']].filter(([k])=>!PJ[k]).map(x=>x[1]);
+ if(PJ.mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(PJ.mail))miss.push('a valid email');
+ if(!PJ.lg.size)miss.push('at least one language');
+ if(miss.length){$('#pj-err').textContent='Please add: '+miss.join(', ')+'.';return}
+ const j={id:J.length+1,title:PJ.title,co:PJ.co,town:PJ.town,reg:townReg[PJ.town],sec:PJ.sec,hrs:PJ.hrs,ct:PJ.ct,lg:[...PJ.lg],days:1,pay:PJ.pay||'Salary not shown',early:true};
+ J.push(j);lastPosted=j;if(role==='employer')POSTS.unshift({id:j.id,views:0,cands:0});trail=trail.filter(x=>x!=='post-job');forceTop=true;location.hash='post-job-sent'});
+
+
+/* ---------- Sign in / register before a profile ---------- */
+const AUTH={seeker:null,employer:null};
+const fld=(id,label,type,ph,hint,ac)=>`<label class="fl2">${label}<input class="fin" id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac||'off'}"${type==='text'&&id==='au-mat'?' inputmode="numeric" maxlength="17"':''}>${hint?`<span class="mut" style="font-weight:500;font-size:13px">${hint}</span>`:''}</label>`;
+V['signin-seeker']=()=>`<div class="w page narrow"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#who">${t('prof')}</a> / Jobseeker</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Sign in as a jobseeker</h1><p class="mut" style="margin:8px 0 18px;font-size:18px">Use your social security number and your email.</p>
+ <form id="auf-seeker" class="box" novalidate>
+  ${fld('au-mat','Matricule (social security number)','text','13 digits, for example 1990 0101 12345','You find it on your social security card.')}
+  ${fld('au-mail','Email','email','name@email.com','','email')}
+  <p id="au-err" role="alert" style="color:var(--red);font-weight:700;margin:0 0 10px"></p>
+  <button class="btn full">Continue</button>
+  <p class="mut" style="text-align:center;margin:12px 0 4px;font-size:14px">or</p>
+  <button type="button" class="btn ghost full" data-lux="1">Sign in with LuxTrust or eID</button>
+ </form><p class="sample">Concept only. Nothing you type leaves this page.</p></div>`;
+V['signin-employer']=()=>`<div class="w page narrow"><div class="crumb"><a href="#home">${t('home')}</a> / <a href="#who">${t('prof')}</a> / Employer</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Register your company</h1><p class="mut" style="margin:8px 0 18px;font-size:18px">ADEM uses these details to contact you about your job posts.</p>
+ <form id="auf-employer" class="box" novalidate>
+  ${fld('au-co','Company name','text','For example: Atelier Nord S.à r.l.','','organization')}
+  ${fld('au-cmail','Company email','email','jobs@company.lu','','email')}
+  ${fld('au-addr','Address','text','Street, number, postcode and town','','street-address')}
+  ${fld('au-tel','Phone number','tel','+352 …','','tel')}
+  ${fld('au-rcs','RCS number (optional)','text','For example: B123456','From the Luxembourg Business Register.')}
+  <p id="au-err" role="alert" style="color:var(--red);font-weight:700;margin:0 0 10px"></p>
+  <button class="btn full">Continue</button>
+ </form><p class="sample">Concept only. Nothing you type leaves this page.</p></div>`;
+const isMail=x=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x);
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='auf-seeker'&&f.id!=='auf-employer')return;e.preventDefault();
+ const v=id=>($('#'+id)?.value||'').trim(),miss=[];
+ if(f.id==='auf-seeker'){const mat=v('au-mat').replace(/\s/g,'');
+  if(!/^\d{13}$/.test(mat))miss.push('a matricule with 13 digits');if(!isMail(v('au-mail')))miss.push('a valid email');
+  if(miss.length){$('#au-err').textContent='Please add '+miss.join(' and ')+'.';return}
+  AUTH.seeker={mat,mail:v('au-mail')};toast('Signed in');forceTop=true;render();window.scrollTo(0,0)}
+ else{['au-co','au-addr','au-tel'].forEach((id,i)=>{if(!v(id))miss.push(['company name','address','phone number'][i])});if(!isMail(v('au-cmail')))miss.push('a valid company email');
+  if(v('au-tel')&&!/^[+\d][\d\s/-]{5,}$/.test(v('au-tel')))miss.push('a phone number with digits only');
+  if(miss.length){$('#au-err').textContent='Please add: '+miss.join(', ')+'.';return}
+  Object.assign(CO,{name:v('au-co'),mail:v('au-cmail'),addr:v('au-addr'),tel:v('au-tel')});POSTS.length=0;
+  AUTH.employer=true;PJ.co='';PJ.mail='';toast('Company registered');render();window.scrollTo(0,0)}
+});
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('au-')){const er=$('#au-err');if(er)er.textContent=''}});
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-lux]')){AUTH.seeker={mat:'1990010112345',mail:'signed in with LuxTrust'};toast('Signed in with LuxTrust (concept)');render();return}
+ const so=e.target.closest('[data-signout]');if(so){AUTH[so.dataset.signout]=null;toast('Signed out');location.hash='who'}
+});
+/* ---------- Who are you? + Employer profile ---------- */
+let role='';
+const CO={name:'Atelier Nord S.à r.l.',mail:'jobs@ateliernord.lu',addr:'',tel:'',sec:'Retail and sales',town:'Luxembourg City',since:'March 2024',adv:'Claire'};
+J.find(j=>j.title==='Store manager'&&j.co===CO.name).closed=true;
+const POSTS=J.filter(j=>j.co===CO.name).map((j,i)=>({id:j.id,views:[132,418,960][i],cands:[3,5,8][i]}));
+const CANDS=[['Candidate A','Shop assistant, design store','4 years in retail, cash desk and stock','French, Portuguese, English','Available now'],
+ ['Candidate B','Shop assistant, design store','Fashion studies, 1 year part-time sales','French, English','From 4 Jan'],
+ ['Candidate C','Visual merchandiser','6 years window display, Brussels','French, Dutch, English','Available now']];
+let invited=new Set(store.get('inv',[]));
+const setRole=r=>{role=r};
+V.who=()=>`<div class="w page narrow"><div class="crumb"><a href="#home">${t('home')}</a> / ${t('prof')}</div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Who are you?</h1><p class="mut" style="margin:8px 0 20px;font-size:18px">Pick one to open your profile.</p>
+ <div class="tasks" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+  <a class="task" href="#my-profile" data-role="seeker" data-auth="seeker"><div class="ic">${ic('user')}</div><b>I am looking for work</b><span>Your CV, appointments, leave and training.</span></a>
+  <a class="task" href="#company-profile" data-role="employer" data-auth="employer"><div class="ic">${ic('brief')}</div><b>I am an employer</b><span>Your company, your job posts and the candidates ADEM suggests.</span></a>
+ </div><p style="margin-top:20px"><button class="btn ghost" data-whoback="1">${ic('left')}${t('backTo')} ${esc(pageName(trail.length>1?trail[trail.length-2]:'home'))}</button></p></div>`;
+const postSt=j=>j.closed?['n','Closed']:j.early?['wa',`Registered jobseekers only, ${8-j.days} days left`]:['ok','Public'];
+V['company-profile']=()=>{if(!AUTH.employer)return V['signin-employer']();
+ const posts=POSTS.map(p=>({...p,j:J.find(j=>j.id===p.id)})).filter(p=>p.j);
+ const open=posts.filter(p=>!p.j.closed);
+ return `<div class="w page"><div class="crumb"><a href="#home">${t('home')}</a> / ${t('prof')}</div>
+ <div class="row"><h1 style="font-size:clamp(28px,4vw,42px)">My company</h1><a class="btn" href="#post-job">Post a job</a></div>
+ <div class="pgrid">
+  <div class="box wide"><div class="ph"><span class="av" style="background:var(--red)">${ic('brief')}</span><div><h3 style="font-size:22px">${esc(CO.name)}</h3><dl>
+   <div><dt>Address</dt><dd>${esc(CO.addr)}</dd></div><div><dt>Phone</dt><dd>${esc(CO.tel)}</dd></div><div><dt>Email</dt><dd>${esc(CO.mail)}</dd></div><div><dt>Your ADEM adviser</dt><dd>${CO.adv}</dd></div></dl></div></div></div>
+  <div class="box" style="background:var(--mintt);border-color:#8ac3ba"><h3>${ic('brief')}At a glance</h3>
+   <div class="rowi"><span>Open jobs</span><b>${open.length}</b></div><div class="rowi"><span>Views this month</span><b>${open.reduce((a,p)=>a+p.views,0)}</b></div><div class="rowi"><span>Candidates suggested</span><b>${open.reduce((a,p)=>a+p.cands,0)}</b></div></div>
+  <div class="box wide"><h3>${ic('list')}My job posts</h3>
+   ${posts.length?'':`<p class="mut">No job posts yet. Post your first job and it shows up here.</p>`}${posts.map(p=>{const [k,x]=postSt(p.j);return `<div class="rowi" style="flex-wrap:wrap;align-items:center"><span style="flex:1 1 220px"><a href="#job-${p.j.id}"><b>${esc(p.j.title)}</b></a><br><span class="mut">${esc(p.j.town)}, ${p.j.hrs.toLowerCase()}, ${p.views} views, ${p.cands} candidates</span><br><span class="st ${k}" style="margin-top:4px">${x}</span></span>
+    <span style="display:flex;gap:8px"><a class="btn ghost sm" href="#job-${p.j.id}">View</a><button class="btn ghost sm" data-close="${p.j.id}">${p.j.closed?'Reopen':'Close'}</button></span></div>`}).join('')}
+   <a class="boxlink" href="#post-job">Post a new job</a></div>
+  <div class="box"><h3>${ic('cal')}Next job day</h3><p><b>${EV[0][0]}</b></p><p class="mut" style="font-size:14px">${EV[0][1]}</p><a class="boxlink" href="https://adem.public.lu/en.html">Dates on adem.public.lu</a></div>
+  <div class="box wide"><h3>${ic('user')}Candidates ADEM suggests</h3><p class="mut" style="font-size:14px">Names stay hidden until the person accepts your invitation.</p>
+   ${open.length?'':'<p class="mut">Candidates appear here a few days after you post a job.</p>'}${(open.length?CANDS:[]).map((c,i)=>`<div class="rowi" style="flex-wrap:wrap;align-items:center"><span style="flex:1 1 220px"><b>${c[0]}</b> for ${esc(open[Math.min(i,open.length-1)].j.title)}<br><span class="mut">${c[2]}. ${c[3]}. ${c[4]}.</span></span>
+    ${invited.has(i)?'<span class="st ok">Invited to interview</span>':`<button class="btn sm" data-inv="${i}">Invite to interview</button>`}</div>`).join('')}</div>
+  <div class="box"><h3>${ic('book')}Help to hire</h3><p class="mut" style="font-size:14px">ADEM can support some hires, for example with a CIE or a professional internship.</p><a class="boxlink" href="#glossary">What these words mean</a></div>
+ </div>
+ <p style="margin-top:18px"><button class="btn ghost sm" data-role="seeker" data-rgo="my-profile">I am looking for work instead</button> <button class="btn ghost sm" data-signout="employer">Sign out</button></p>
+ <p class="sample">Sample company, jobs and candidates.</p></div>`};
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-whoback]')){$('#back')?.click();return}
+ const r=e.target.closest('[data-role]');if(r){setRole(r.dataset.role);if(r.dataset.rgo){e.preventDefault();location.hash=r.dataset.rgo}}
+ const c=e.target.closest('[data-close]');if(c){const j=J.find(x=>x.id===+c.dataset.close);j.closed=!j.closed;toast(j.closed?'Job closed. It no longer shows in search.':'Job open again');render()}
+ const v=e.target.closest('[data-inv]');if(v){invited.add(+v.dataset.inv);store.set('inv',[...invited]);toast('Invitation sent. ADEM tells the candidate.');render()}
+},true);
+
+/* ---------- Rights and duties (from guichet.public.lu, Dec 2026) ---------- */
+const RIGHTS=[
+ ['Unemployment benefits','If you lost your job against your will, live in Luxembourg, are 16 to 64, and worked at least 182 days in the 12 months before you registered (at least 16 hours a week).'],
+ ['Apply within 4 weeks','Register with ADEM first, then ask for benefits within 4 weeks of losing your job.'],
+ ['How much','80% of your gross salary from the last 3 months. 85% if you have children. At most 2.5 times the social minimum wage, and 2 times after 182 days of unemployment.'],
+ ['How long','As many months as you worked in the reference period, up to 12 months. Longer for some people aged 50 or more, or with a disability.'],
+ ['Time away','Up to 25 working days a year, for example a trip abroad. Ask first. Benefits are paused on those days.'],
+ ['Help to find work','A counsellor, job offers, training and employment measures.']];
+const DUTIES=[
+ ['Go to every appointment','When your counsellor asks you to come, be there.'],
+ ['Tell ADEM about changes','Moving, a new phone number, a new situation: tell ADEM straight away.'],
+ ['Declare money you earn','Any paid work, regular or one-off.'],
+ ['Accept a suitable job','If ADEM offers a job that fits you, you must accept it.'],
+ ['Take part in training','Courses, training or measures ADEM gives you.'],
+ ['Send proof','Sick: a medical certificate. Training: proof you signed up. Short job: a copy of the contract.'],
+ ['Ask before you go away','Ask for permission before a stay abroad or a personal absence.']];
+const SANC=[['You miss an appointment without a good reason','If it happens again you can lose 7 to 30 days of benefits, or be taken off the list.'],
+ ['You refuse a suitable job or training without a good reason','Your benefits stop.'],
+ ['You give false information','You may have to pay the money back.']];
+V.rights=()=>`<div class="w page"><div class="crumb"></div>
+ <h1 style="font-size:clamp(28px,4vw,42px)">Your rights and duties</h1>
+ <p class="mut" style="margin:8px 0 6px;font-size:18px;max-width:62ch">For people who live in Luxembourg and lost their job as an employee. In plain words, in one place.</p>
+ <div class="split" style="margin-top:20px">
+  <div class="box"><h2 style="font-size:24px;margin-bottom:6px">Your rights</h2>${RIGHTS.map(r=>`<div class="rowi" style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px"><span style="color:var(--ok)">${ic('check')}</span><span><b>${r[0]}</b><br><span class="mut">${r[1]}</span></span></div>`).join('')}</div>
+  <div class="box"><h2 style="font-size:24px;margin-bottom:6px">Your duties</h2>${DUTIES.map(r=>`<div class="rowi" style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px"><span style="color:var(--teal)">${ic('list')}</span><span><b>${r[0]}</b><br><span class="mut">${r[1]}</span></span></div>`).join('')}</div>
+ </div>
+ <div class="box" style="margin-top:14px;border-color:#f2c3bf"><h2 style="font-size:24px;margin-bottom:6px">If you do not follow the rules</h2>${SANC.map(r=>`<div class="rowi" style="display:block"><b>${r[0]}</b><br><span class="mut">${r[1]}</span></div>`).join('')}</div>
+ <p class="sample">Summary of the official rules on guichet.public.lu, checked December 2026. Your own case can differ, so ask your counsellor. <a href="https://guichet.public.lu/fr/citoyens/aides/travail/indemnites-chomage/residents/salarie.html">Full official page (French)</a></p></div>`;
+/* ---------- hero illustration: Luxembourg City, bridge over the valley ---------- */
+function heroArt(){return `<svg viewBox="0 0 480 400" role="img">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fbfa"/><stop offset="1" stop-color="#cfe8e3"/></linearGradient>
+ <linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa598"/><stop offset="1" stop-color="#2f6f68"/></linearGradient>
+ <clipPath id="cl"><rect width="480" height="400" rx="28"/></clipPath></defs>
+ <g clip-path="url(#cl)">
+ <rect width="480" height="400" fill="url(#sky)"/>
+ <circle cx="390" cy="80" r="34" fill="#fff" opacity=".8"/>
+ <g fill="#b9dcd5"><rect x="300" y="110" width="26" height="110"/><rect x="332" y="90" width="34" height="130"/><rect x="372" y="128" width="22" height="92"/><rect x="400" y="104" width="30" height="116"/></g>
+ <g fill="#9fcfc6"><rect x="326" y="90" width="6" height="130"/><rect x="394" y="104" width="6" height="116"/></g>
+ <path d="M0 210 Q60 190 120 200 L120 240 L0 260Z" fill="#a8d2ca"/>
+ <g fill="#e9e2d6"><rect x="30" y="150" width="40" height="60"/><rect x="74" y="164" width="30" height="46"/><rect x="40" y="118" width="12" height="34"/><rect x="58" y="126" width="10" height="26"/></g>
+ <g fill="#5f646a"><path d="M28 150 L50 130 L72 150Z"/><path d="M38 118 L46 100 L54 118Z"/><path d="M56 126 L63 112 L70 126Z"/><path d="M72 164 L89 150 L106 164Z"/></g>
+ <g fill="#5f646a" opacity=".55"><rect x="38" y="160" width="6" height="10"/><rect x="54" y="160" width="6" height="10"/><rect x="38" y="182" width="6" height="10"/><rect x="54" y="182" width="6" height="10"/><rect x="82" y="174" width="6" height="10"/></g>
+ <path d="M0 250 Q120 228 240 250 T480 236 L480 400 L0 400Z" fill="url(#val)"/>
+ <path d="M0 300 Q140 280 250 300 T480 292 L480 400 L0 400Z" fill="#235650"/>
+ <path d="M60 220 L460 220 L460 232 L60 232Z" fill="#efe7da"/>
+ <path d="M60 232 L460 232 L460 330 L60 330Z" fill="#e6dccb"/>
+ <g fill="#2f6f68"><path d="M110 330 L110 290 A70 70 0 0 1 250 290 L250 330Z"/><path d="M290 330 L290 300 A42 42 0 0 1 374 300 L374 330Z"/><path d="M398 330 L398 300 A26 26 0 0 1 450 300 L450 330Z"/><path d="M72 330 L72 300 A14 14 0 0 1 100 300 L100 330Z"/></g>
+ <path d="M60 232 L460 232" stroke="#cbbfa9" stroke-width="3"/>
+ <rect x="60" y="214" width="400" height="6" fill="#d32d21"/>
+ <g fill="#d32d21"><rect x="150" y="196" width="46" height="18" rx="5"/><rect x="330" y="198" width="34" height="16" rx="5"/></g>
+ <g fill="#1f2428"><circle cx="160" cy="214" r="4"/><circle cx="186" cy="214" r="4"/><circle cx="338" cy="214" r="3.5"/><circle cx="356" cy="214" r="3.5"/></g>
+ <path d="M0 330 L480 330 L480 400 L0 400Z" fill="#1d4a45"/>
+ <path d="M0 352 Q120 340 240 352 T480 348" stroke="#8ac3ba" stroke-width="3" fill="none" opacity=".6"/>
+ <g transform="translate(300 30)"><rect width="150" height="44" rx="12" fill="#fff"/><circle cx="22" cy="22" r="10" fill="#d32d21"/><rect x="40" y="13" width="90" height="8" rx="4" fill="#1f2428"/><rect x="40" y="26" width="60" height="7" rx="3.5" fill="#8ac3ba"/></g>
+ </g></svg>`}
+
+/* ---------- router ---------- */
+let trail=[];
+function pageName(h){const m=h.match(/^job-(\d+)$/);if(m){const j=J.find(x=>x.id===+m[1]);return j?j.title:t('nJobs')}
+ return ({home:t('home'),jobs:t('nJobs'),training:t('nTrain'),'lost-job':t('lostLong'),register:t('register'),advice:t('nAdvice'),employers:t('nEmp'),'my-adem':t('tMy'),'my-cv':'My CV','rights':'Rights and duties','who':'Who are you?','company-profile':'My company','post-job':'Post a job','post-job-sent':'Your job is online','my-profile':t('prof'),'my-training':'My training','my-cv-check':'Is this right?','my-cv-sent':'My CV','my-leave':'Leave','my-leave-form':'Ask for leave',saved:t('saved'),glossary:t('gloss')})[h]||t('home')}
+function render(){
+ const h=location.hash.slice(1)||'home';
+ let html,key=h;
+ const m=h.match(/^job-(\d+)$/);
+ if(m){html=V.job(+m[1]);key='jobs'}else{html=(V[h]||V.home)();if(!V[h])key='home'}
+ wasBack=false;if(trail.length>1&&trail[trail.length-2]===h){trail.pop();wasBack=true}else if(trail[trail.length-1]!==h)trail.push(h);
+ if(key!=='home'){const prev=trail.length>1?trail[trail.length-2]:'home';
+  html=`<div class="w backbar"><button class="back" id="back" data-to="${prev}">${ic('left')}${t('backTo')} ${esc(pageName(prev))}</button></div>`+html}
+ $('#v').innerHTML=html;
+ {const c=$('.crumb');if(c&&key!=='home'){const prev=trail.slice(0,-1).filter(x=>x!=='home').slice(-2);c.innerHTML=[`<a href="#home">${t('home')}</a>`,...prev.map(x=>`<a href="#${x}">${esc(pageName(x))}</a>`),esc(pageName(h))].join(' / ')}}
+ {const wb=$('[data-whoback]'),bk=$('#back');if(wb&&bk)wb.innerHTML=bk.innerHTML}
+ document.querySelector('.prof')?.toggleAttribute('aria-current',['my-profile','company-profile','who'].includes(h));
+ document.querySelectorAll('nav.main a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ setMenu(false);
+ svc();
+ initNews();
+}
+function chrome(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));
+ $('#langsel').value=lang;
+}
+function go(where){if(location.hash==='#'+where)render();else location.hash=where;window.scrollTo(0,0)}
+
+const scrollPos={};let forceTop=false,wasBack=false;
+window.addEventListener('hashchange',e=>{let old='home';try{old=new URL(e.oldURL).hash.slice(1)||'home'}catch(x){}scrollPos[old]=window.scrollY;render();const h=location.hash.slice(1)||'home';
+ if(wasBack&&!forceTop&&scrollPos[h]!=null)window.scrollTo(0,scrollPos[h]);else window.scrollTo(0,0);forceTop=false});
+
+document.addEventListener('submit',e=>{
+ e.preventDefault();hideSug();
+ if(e.target.id==='hs'){resetF();F.q=$('#hq').value;F.where=$('#hw').value;go('jobs')}
+ if(e.target.id==='rs'){F.q=$('#rq').value;F.where=$('#rw').value;render()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='hq'||e.target.id==='hw'){
+  const keep={...F};F.q=$('#hq').value;F.where=$('#hw').value;F.dist='10';
+  const n=J.filter(match).length;$('#hgo').textContent=t('search').replace('{n}',n);Object.assign(F,{q:keep.q,where:keep.where,dist:keep.dist})}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='langsel'){lang=e.target.value;store.set('lang2',lang);chrome();render();return}
+ const d=e.target.dataset;
+ if(d.f){e.target.checked?F[d.f].add(e.target.value):F[d.f].delete(e.target.value);render();$('#fl').classList.add('open')}
+ if(e.target.id==='fe'){F.early=e.target.checked;render()}
+ if(e.target.id==='so'){F.sort=e.target.value;render()}
+ if(d.rc!==undefined){checks[d.rc]=e.target.checked;store.set('checks',checks);const n=RC.filter((_,i)=>checks[i]).length;$('#rcn').textContent=`${n} of ${RC.length} ready`;$('#rcb').style.width=n/RC.length*100+'%'}
+});
+const setMenu=o=>{$('#nav').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);const g=$('#burger');g.setAttribute('aria-expanded',o);g.innerHTML=o?`<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="bt">Close</span>`:`<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="bt">Menu</span>`};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){setMenu(false);$('#burger').focus()}});
+document.addEventListener('click',e=>{
+ if($('#nav').classList.contains('open')&&!e.target.closest('#nav,#burger')){e.preventDefault();e.stopPropagation();setMenu(false)}
+},true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(b.classList.contains('logo')){e.preventDefault();if((location.hash||'#home')!=='#home'){forceTop=true;location.hash='home'}window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if(b.id==='back'){const to=b.dataset.to;if(trail.length>1){location.hash=to}else{trail=[];location.hash=to}return}
+ if(b.id==='burger')setMenu(!$('#nav').classList.contains('open'));
+ if(b.closest('#nav'))setMenu(false);
+ if(d.l){lang=d.l;store.set('lang2',lang);chrome();render();toast({en:'English',fr:'Français',de:'Deutsch',lb:'Lëtzebuergesch'}[lang])}
+ if(d.save){e.preventDefault();const id=+d.save;saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);toast(saved.has(id)?'Job saved':'Removed from saved jobs');render()}
+ if(d.int){const id=+d.int;interest.has(id)?interest.delete(id):interest.add(id);store.set('int',[...interest]);const on=interest.has(id);
+  document.querySelectorAll(`[data-int="${id}"]`).forEach(x=>{x.textContent=on?t('added'):t('int');x.classList.toggle('ghost',on);x.setAttribute('aria-pressed',on)});toast(on?'Saved in My training. Marc sees it too.':'Removed from My training');const mc=$('#mytc');if(mc)mc.textContent=`${interest.size} ${interest.size===1?'course':'courses'} saved and sent to Marc`;if(b.closest('#mytlist'))render()}
+ if(d.tr){const c=[['lg','English'],['hrs','Part-time'],['sec','IT and digital'],['sec','Logistics and transport'],['sec','Health and care'],['sec','Hospitality'],['early',1],['where','Luxembourg City']][d.tr];resetF();
+  if(c[0]==='early')F.early=true;else if(c[0]==='where')F.where=c[1];else F[c[0]].add(c[1]);go('jobs')}
+ if(d.go){e.preventDefault();resetF();if(d.go==='where')F.where=d.v;else F[d.go].add(d.v);go('jobs')}
+ if(d.bt){document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#bp').innerHTML=browse(d.bt)}
+ if(b.id==='cn'||b.id==='cp'){const c=$('#car');c.scrollBy({left:(b.id==='cn'?1:-1)*c.clientWidth*.8,behavior:'smooth'})}
+ if(b.id==='clr'||b.id==='clr2'){resetF();render()}
+ if(b.id==='ft'){$('#fl').classList.toggle('open')}
+ if(b.id==='alert')toast('Job alert created for this search (concept)');
+ if(b.id==='apply')toast('Sent with your ADEM CV (concept)');
+ if(d.tf){document.querySelectorAll('[data-tf]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f={All:()=>1,Free:c=>/Free/.test(c.price),Online:c=>/Online|Hybrid/.test(c.fmt),Languages:c=>/French|Luxembourgish/.test(c.title),'ADEM workshops':c=>c.pv==='ADEM'}[d.tf];
+  $('#tl').innerHTML=C.filter(f).map(courseCard).join('')}
+});
+document.addEventListener('keydown',e=>{
+ const c=$('#car');if(!c||!c.contains(document.activeElement))return;
+ if(e.key==='ArrowRight'){c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'})}
+ if(e.key==='ArrowLeft'){c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'})}
+});
+/* ---------- live suggestions after 2 letters ---------- */
+const uniq=a=>[...new Set(a)];
+const SUG=[
+ ...uniq(J.map(j=>j.title)).map(v=>({v,k:'Job',n:J.filter(j=>j.title===v).length})),
+ ...SECT.map(v=>({v,k:'Sector',n:J.filter(j=>j.sec===v).length})),
+ ...Object.keys(REG).map(v=>({v,k:'Region',where:1,n:J.filter(j=>j.reg===v).length})),
+ ...Object.values(REG).flat().map(v=>({v,k:'Place',where:1,n:J.filter(j=>j.town===v).length})),
+ ...uniq(J.map(j=>j.co)).map(v=>({v,k:'Employer',n:J.filter(j=>j.co===v).length})),
+ ...['English','French','German','Luxembourgish','Portuguese'].map(v=>({v,k:'Language',lg:1,n:J.filter(j=>j.lg.includes(v)).length}))];
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let sugList=[],sugIdx=-1,sugFor=null;
+function hl(v,q){const i=norm(v).indexOf(norm(q));return i<0?esc(v):esc(v.slice(0,i))+'<mark>'+esc(v.slice(i,i+q.length))+'</mark>'+esc(v.slice(i+q.length))}
+function showSug(inp){
+ const box=document.getElementById(inp.id+'-s');if(!box)return;const q=inp.value.trim();
+ if(q.length<2){hideSug();return}
+ const nq=norm(q);
+ sugList=SUG.filter(x=>norm(x.v).includes(nq)).sort((a,b)=>norm(a.v).indexOf(nq)-norm(b.v).indexOf(nq)).slice(0,8);sugIdx=-1;sugFor=inp;
+ box.innerHTML=sugList.length?sugList.map((x,i)=>`<button type="button" role="option" id="${inp.id}-o${i}" data-sg="${i}" aria-selected="false"><span>${hl(x.v,q)}</span><small>${x.k}</small><i>${x.n} ${x.n===1?'job':'jobs'}</i></button>`).join(''):`<p>No suggestions. Press search to look for "${esc(q)}" in all jobs.</p>`;
+ box.classList.add('on');inp.setAttribute('aria-expanded','true')}
+function hideSug(){document.querySelectorAll('.sug.on').forEach(b=>b.classList.remove('on'));document.querySelectorAll('[aria-controls$="-s"]').forEach(i=>i.setAttribute('aria-expanded','false'));sugIdx=-1}
+function pickSug(i){
+ const x=sugList[i],inp=sugFor;if(!x||!inp)return;hideSug();resetF();
+ if(x.where){F.where=x.v;if(x.k==='Place')F.dist='0'}else if(x.lg){F.lg.add(x.v)}else{F.q=x.v}
+ go('jobs')}
+document.addEventListener('input',e=>{if(e.target.id==='hq'||e.target.id==='rq')showSug(e.target)});
+document.addEventListener('focusin',e=>{if(e.target.id==='hq'||e.target.id==='rq')showSug(e.target)});
+document.addEventListener('keydown',e=>{
+ const inp=e.target;if(inp.id!=='hq'&&inp.id!=='rq')return;const box=document.getElementById(inp.id+'-s');
+ if(!box||!box.classList.contains('on'))return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!sugList.length)return;sugIdx=(sugIdx+(e.key==='ArrowDown'?1:-1)+sugList.length)%sugList.length;
+  box.querySelectorAll('[data-sg]').forEach((b,i)=>b.setAttribute('aria-selected',i===sugIdx));inp.setAttribute('aria-activedescendant',inp.id+'-o'+sugIdx);box.querySelector(`[data-sg="${sugIdx}"]`).scrollIntoView({block:'nearest'})}
+ if(e.key==='Enter'&&sugIdx>=0){e.preventDefault();pickSug(sugIdx)}
+ if(e.key==='Escape'){hideSug()}
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.qw'))hideSug()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){e.preventDefault();pickSug(+b.dataset.sg)}});
+chrome();render();
+}
+</script>
+</body>
+</html>
