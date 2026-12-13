@@ -717,7 +717,8 @@ function renderShop(){
  justGot=null;stickerHint();
 }
 function buySticker(id){const sc=SCENES[curScene],t=sc.st.find(x=>x.id===id);if(!t||owned(id))return;
- if(bal()<t.p){sBad();$('smsg').textContent=`Für ${t.n} brauchst du noch ${t.p-bal()} Münzen. Löse noch ein paar Aufgaben!`;return}
+ if(bal()<t.p){const need=t.p-bal();sBad();$('smsg').textContent=`Für ${t.n} brauchst du noch ${need} Münzen. Löse noch ein paar Aufgaben!`;
+  dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">Du brauchst mehr Goldmünzen!</h2><p>Für ${t.n} fehlen dir noch <b>${need} Münzen</b>.</p><p>Spiel weiter und löse Aufgaben. Für jede richtige Antwort bekommst du 10 Münzen. Dann kannst du den Sticker kaufen!</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="map">Zur Schatzkarte</button><button class="big sea" data-act="train">Einmaleins üben</button><button class="big ghost" data-act="close">Zurück zum Album</button></div></div>`);return}
  S.stickers=(S.stickers||[]).concat(id);S.spent=(S.spent||0)+t.p;persist();justGot=id;$('total').textContent=bal();
  const done=sceneDone(sc);
  if(done){sWin();confetti();$('smsg').textContent='Das Bild ist fertig! Toll gemacht!'}else{sOk();$('smsg').textContent=`${t.n} ist eingeklebt!`}
@@ -830,7 +831,8 @@ document.addEventListener('click',e=>{
  if(t.dataset.d){const d=t.dataset.d;if(d==='ok'){if(typed)answer(typed)}else if(d==='del')typed=typed.slice(0,-1);else if(typed.length<4)typed=(typed==='0'?'':typed)+d;const ds=$('disp');if(ds){ds.textContent=typed||'Tippe deine Antwort';ds.classList.toggle('empty',!typed)}return}
  const act=t.dataset.act;
  if(act==='shop'){closeDlg();return show('shop')}
- if(act==='map')return show('map');
+ if(act==='map'){closeDlg();return show('map')}
+ if(act==='train'){closeDlg();show('map');const tr=$('trains');tr&&tr.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(act==='buyst')return buySticker(t.dataset.id);
  if(act==='scene'){curScene=+t.dataset.i;renderShop();$('smsg').textContent='Tippe auf einen Sticker, um ihn zu kaufen.';return}
  if(act==='next'){try{SY&&SY.cancel()}catch(e){}return next()}
