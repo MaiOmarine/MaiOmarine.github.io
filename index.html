@@ -146,6 +146,30 @@ html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 footer{padding-bottom:76px}
 @media(max-width:860px){.goup{right:14px;bottom:86px;padding:10px 14px}}
 @media (prefers-reduced-motion:reduce){.goup{transition:none}}
+
+/* skills marquee */
+.marq{max-width:1080px;margin:-12px auto 40px;background:var(--k);color:var(--y);overflow:hidden;box-shadow:0 20px 40px -18px rgba(0,0,0,.45);transform:rotate(-1.2deg)}
+.marq .trk{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq:hover .trk{animation-play-state:paused}
+.marq ul{display:flex;list-style:none;margin:0;padding:14px 0}
+.marq li{font-weight:900;font-size:clamp(14px,1.6vw,18px);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:0 22px;display:flex;align-items:center;gap:44px}
+.marq li:after{content:"✦";color:var(--w);font-size:.8em}
+@keyframes marq{to{transform:translateX(-50%)}}
+/* beyond design */
+.beyond{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center}
+.beyond .lead2{font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.4;margin:0 0 14px}
+.beyond p{color:var(--soft);margin:0 0 12px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gal figure{margin:0;aspect-ratio:1;position:relative;overflow:hidden;background:#1b1b1b;display:grid;place-items:center;color:var(--y)}
+.gal figure:nth-child(3n+2){background:var(--y);color:var(--k)}
+.gal figure:nth-child(4){background:#2a2e36}
+.gal figure.tall{grid-row:span 2;aspect-ratio:auto}
+.gal figure svg{width:34%;height:auto;opacity:.9}
+.gal figcaption{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.gal img,.gal video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.beyond{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.gal{gap:8px}.gal figcaption{font-size:9px;letter-spacing:.04em;left:7px;bottom:6px}}
+@media (prefers-reduced-motion:reduce){.marq .trk{animation:none}.marq{transform:none}}
 </style>
 </head>
 <body>
@@ -170,6 +194,8 @@ footer{padding-bottom:76px}
   <!-- PLACEHOLDER: to use a photo instead, replace this block with <img src="photo.jpg" alt="Mai" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
   <div class="photo" id="photo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="m" id="mono"><span id="mtxt"></span></span><span class="sub" id="msub"></span></div>
 </div>
+
+<div class="marq" aria-label="Skills and tools"><div class="trk"><ul><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul><ul aria-hidden="true"><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>JavaScript</li></ul></div></div>
 
 <div class="sheet sec" id="projects">
   <div class="title"><h2>Portfolio</h2></div>
@@ -219,6 +245,17 @@ footer{padding-bottom:76px}
       <div><b>Interactive apps</b><span>Turning designs into working web apps.</span></div>
 
     </div>
+  </div>
+</div>
+
+<div class="sheet sec" id="beyond">
+  <div class="title"><h2>Beyond design</h2></div>
+  <div class="beyond">
+    <div>
+      <p class="lead2">When I’m not designing, you’ll often find me behind a camera.</p>
+      <p>I love photography and making short videos. Framing a moment, finding the right light and telling a story in a few seconds trains the same eye I use in UI design: composition, colour and attention to detail.</p>
+    </div>
+    <div class="gal"><figure class="tall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg><figcaption>Photography</figcaption></figure><figure class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg><figcaption>Short videos</figcaption></figure><figure class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg><figcaption>Light</figcaption></figure><figure class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="4"/></svg><figcaption>Details</figcaption></figure><figure class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg><figcaption>Stories</figcaption></figure></div>
   </div>
 </div>
 
@@ -290,7 +327,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[download]");if
 const R=document.documentElement;R.classList.add('js');
 const add=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('rv');cls&&e.classList.add(cls);if(step)e.style.setProperty('--d',(i*step)+'s')});
 add('.title');add('.feat:nth-child(odd)','l');add('.feat:nth-child(even)','r');
-add('.about>div:first-child>p','',.1);add('.steps>li','',.12);add('.what','r');
+add('.about>div:first-child>p','',.1);add('.steps>li','',.12);add('.what','r');add('#beyond .beyond>div:first-child');add('.gal figure','',.08);
 add('.contact .lead, .contact .loc, .contact .links, .contact .acts','',.1);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
