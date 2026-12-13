@@ -29,7 +29,8 @@ main{margin-left:170px;padding:40px clamp(16px,4vw,56px) 40px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:520px}
 .hero .txt{padding:clamp(28px,6vw,72px);display:flex;flex-direction:column;justify-content:center}
 .hi{font-size:clamp(20px,2.4vw,26px);letter-spacing:.02em}
-.hero h1{font-size:clamp(44px,6.5vw,80px);margin:4px 0 10px}
+.hero h1{font-size:clamp(40px,4.85vw,72px);line-height:1.02;margin:4px 0 12px}
+@media(max-width:860px){.hero h1{font-size:clamp(40px,8vw,64px)}}
 .hero h1 span{color:var(--y)}
 .role{display:inline-block;align-self:flex-start;background:var(--y);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px}
 .hero p{color:var(--soft);margin:22px 0 28px;max-width:30em}
@@ -160,7 +161,7 @@ footer{padding-bottom:76px}
 <div class="sheet hero">
   <div class="txt">
     <div class="hi">HI THERE!</div>
-    <h1>I’M <span>MAI</span></h1>
+    <h1>I’M <span>MAI<br>OMARINE</span></h1>
     <span class="role">UI/UX Designer</span>
     <span class="open"><i></i>Open to UI/UX opportunities</span>
     <p>I design human-centered digital experiences, translating complex everyday challenges into clear, intuitive and accessible interfaces.</p>
