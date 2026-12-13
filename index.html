@@ -170,6 +170,22 @@ footer{padding-bottom:76px}
 @media(max-width:860px){.beyond{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.gal{gap:8px}.gal figcaption{font-size:9px;letter-spacing:.04em;left:7px;bottom:6px}}
 @media (prefers-reduced-motion:reduce){.marq .trk{animation:none}.marq{transform:none}}
+
+/* contact cards */
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:840px;margin:0 auto;text-align:left}
+.cc{position:relative;display:flex;align-items:center;gap:14px;min-height:84px;padding:16px 18px;background:var(--w);border:2px solid var(--k);color:var(--k);text-decoration:none;box-shadow:5px 5px 0 var(--k);transition:transform .2s,box-shadow .2s,background .2s}
+a.cc:hover,a.cc:focus-visible,.cc.mail:hover,.cc.mail:focus-within{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--y);background:#fffaf0}
+.ci{flex:none;width:48px;height:48px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;transition:transform .3s}
+a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
+.ct{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.ct small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.ct b{font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.copy{margin-left:auto;flex:none;display:grid;place-items:center;background:var(--k);color:var(--y);border:0;border-radius:50%;width:40px;height:40px;cursor:pointer}.ml{display:flex;align-items:center;gap:14px;min-width:0;flex:1;color:inherit;text-decoration:none}.ml:focus-visible{outline:none}.copy.ok{background:#1a7f43;color:#fff}.ct b.em{font-size:15px;overflow-wrap:normal}
+.copy:hover{background:#333}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--k);color:var(--y);font-weight:800;padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.cgrid{grid-template-columns:minmax(0,1fr)}.ct b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.cc,.ci,.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -260,11 +276,13 @@ footer{padding-bottom:76px}
 <div class="sheet sec contact" id="contact">
   <div class="title"><h2>Contact</h2></div>
   <p class="lead">Open to UI/UX opportunities. Have a problem worth solving, or want to work together?</p>
-  <p class="loc"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#f7b32b"/><circle cx="12" cy="9" r="2.6" fill="#111"/></svg>Based in Luxembourg</p>
-  <div class="links">
-    <a href="mailto:mai.omarine.lux@gmail.com">mai.omarine.lux@gmail.com</a>
+  <div class="cgrid">
+    <div class="cc"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="ct"><small>Location</small><b>Based in Luxembourg</b></span></div>
+    <div class="cc mail"><a class="ml" href="mailto:mai.omarine.lux@gmail.com"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="ct"><small>Email</small><b class="em">mai.omarine.lux<wbr>@gmail.com</b></span></a><button class="copy" type="button" data-copy="mai.omarine.lux@gmail.com" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div>
+    <a class="cc" href="cv.html"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="ct"><small>CV</small><b>View my CV</b></span></a>
+    <a class="cc" href="files/Mai-Omarine-CV.pdf" download="Mai-Omarine-CV.pdf"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="ct"><small>CV · PDF</small><b>Download CV</b></span></a>
   </div>
-  <div class="acts" style="justify-content:center;margin-top:22px"><a class="btn" href="cv.html">View my CV</a><a class="btn line" href="files/Mai-Omarine-CV.pdf" download="Mai-Omarine-CV.pdf">Download CV</a></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <footer><span>© 2026 Mai Omarine. All rights reserved.</span><span>Hosted on GitHub Pages</span></footer>
@@ -326,12 +344,16 @@ const R=document.documentElement;R.classList.add('js');
 const add=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((e,i)=>{e.classList.add('rv');cls&&e.classList.add(cls);if(step)e.style.setProperty('--d',(i*step)+'s')});
 add('.title');add('.feat:nth-child(odd)','l');add('.feat:nth-child(even)','r');
 add('.about>div:first-child>p','',.1);add('.steps>li','',.12);add('.what','r');
-add('.contact .lead, .contact .loc, .contact .links, .contact .acts','',.1);
+add('.contact .lead');add('.cgrid>.cc','',.1);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 }</script>
 <button class="goup" id="goup" type="button" aria-label="Go up to the top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Go up</button>
 <script>{const g=document.getElementById('goup');const f=()=>g.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f();
 g.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.hero .btn')?.focus({preventScroll:true})});}</script>
+<script>{const t=document.getElementById('toast');let h;
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const v=b.dataset.copy;
+const done=()=>{t.textContent='Email copied!';t.classList.add('on');b.classList.add('ok');clearTimeout(h);h=setTimeout(()=>{t.classList.remove('on');b.classList.remove('ok')},1800)};
+(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done).catch(()=>{const a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){}a.remove()})}));}</script>
 </body>
 </html>
