@@ -131,7 +131,8 @@ footer{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between
 /* scroll reveal */
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-.js .rv.l{transform:translateX(-40px)}.js .rv.r{transform:translateX(40px)}.js .rv.l.in,.js .rv.r.in{transform:none}
+.js .feat .pic{overflow:hidden;display:block}
+html,body{overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
 .js .title.rv h2{background-size:0% 100%;background-repeat:no-repeat;transition:background-size .9s .25s ease}
 .js .title.rv.in h2{background-size:100% 100%}
 .js .feat .pic img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(1.08)}.js .feat.in .pic img{transform:none}
