@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai · UI/UX Designer</title>
+<title>Mai Omarine · Portfolio</title>
 <meta name="claude:search" content="A personal UI/UX designer portfolio website with an intro, project cards, an about section and contact. Visitors browse design projects and open them, starting with a treasure-island multiplication game. Bold black, white and amber-yellow resume style with a yellow side navigation strip on a light grey textured ground.">
 <meta name="description" content="Portfolio of Mai, UI/UX designer: simple, useful apps for everyday problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +39,10 @@ main{margin-left:170px;padding:40px clamp(16px,4vw,56px) 40px}
 .photo{background:var(--k);display:grid;place-items:center;position:relative;overflow:hidden}
 .photo .m{font-size:clamp(120px,16vw,210px);font-weight:900;color:var(--y);line-height:1;letter-spacing:-.02em;transition:transform .25s ease-out;will-change:transform;position:relative;z-index:1}
 .photo .sub{position:absolute;bottom:34px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3em;text-transform:uppercase;min-height:1em;z-index:1}
+.photo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:40px 24px}
+.photo img{position:relative;z-index:1;display:block;width:min(340px,78%);height:auto;aspect-ratio:1;box-shadow:10px 10px 0 var(--y);transition:transform .3s ease-out}
+.photo:hover img{transform:translate(-3px,-3px)}
+.photo .sub{position:static}
 .ring{position:absolute;border-radius:50%;border:18px solid var(--y);opacity:.22;transition:transform .4s ease-out}
 .r1{width:190px;height:190px;right:-50px;bottom:-50px}.r2{width:110px;height:110px;left:-30px;top:-30px;border-width:12px}
 /* sections */
@@ -125,7 +129,7 @@ footer{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between
  .side{position:sticky;top:0;inset:auto;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 14px;padding:8px 12px}
  .side .logo{position:static;width:38px;height:38px;font-size:14px}.side i{display:none}.side a.l{padding:8px 2px;font-size:12px}
  main{margin-left:0;padding:20px 12px}
- .hero,.about{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.photo{order:-1;min-height:220px}
+ .hero,.about{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.photo{order:-1;padding:32px 20px 26px;gap:22px}.photo img{width:min(240px,64%)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -184,7 +188,8 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
 .copy:hover{background:#333}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--k);color:var(--y);font-weight:800;padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){.cgrid{grid-template-columns:minmax(0,1fr)}.ct b{font-size:15px}}
+.cc.wide{grid-column:1/-1;justify-content:center}
+@media(max-width:640px){.cgrid{grid-template-columns:minmax(0,1fr)}.cc.wide{justify-content:flex-start}.ct b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.cc,.ci,.toast{transition:none}}
 </style>
 </head>
@@ -206,11 +211,10 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
     <p>I design human-centered digital experiences, translating complex everyday challenges into clear, intuitive and accessible interfaces.</p>
     <a class="btn" href="#projects">View my projects</a>
   </div>
-  <!-- PLACEHOLDER: to use a photo instead, replace this block with <img src="photo.jpg" alt="Mai" style="width:100%;height:100%;object-fit:cover;filter:grayscale(1)"> -->
-  <div class="photo" id="photo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="m" id="mono"><span id="mtxt"></span></span><span class="sub" id="msub"></span></div>
+  <div class="photo" id="photo"><span class="ring r1" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span><img src="img/mai-hd.jpg" alt="Mai Omarine" width="1160" height="1160"><span class="sub" id="msub" aria-hidden="true"></span></div>
 </div>
 
-<div class="marq" aria-label="Skills and tools"><div class="trk"><ul><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>AI tools</li><li>Figma AI</li><li>Canva AI</li></ul><ul aria-hidden="true"><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>JavaScript</li><li>AI tools</li><li>Figma AI</li><li>Canva AI</li></ul></div></div>
+<div class="marq" aria-label="Skills and tools"><div class="trk"><ul><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>PHP</li><li>Git</li><li>AI tools</li><li>Figma AI</li><li>Canva AI</li></ul><ul aria-hidden="true"><li>Figma</li><li>UX research</li><li>Wireframing</li><li>Prototyping</li><li>User testing</li><li>UI design</li><li>Responsive design</li><li>Accessibility</li><li>Adobe XD</li><li>Miro</li><li>HTML &amp; CSS</li><li>PHP</li><li>Git</li><li>AI tools</li><li>Figma AI</li><li>Canva AI</li></ul></div></div>
 
 <div class="sheet sec" id="projects">
   <div class="title"><h2>Portfolio</h2></div>
@@ -255,6 +259,8 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
     <div>
       <p class="intro">I design for the small problems people face every day.</p>
       <p>I start with research to understand how people really use a product, then move to wireframes, clear interfaces and interactive prototypes. My development background means my designs are practical and ready to build.</p>
+      <p>I also use AI tools throughout my process, for research, ideation and fast iteration, so I can get from problem to prototype quicker.</p>
+      <p><b style="color:var(--k)">Google UX Design Professional Certificate</b> (Coursera, 2024), plus Figma courses in low- and high-fidelity design and user testing.</p>
       <ol class="steps">
         <li><b>Understand</b><span>Find the real problem</span></li>
         <li><b>Sketch</b><span>Map the flow</span></li>
@@ -268,6 +274,12 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
       <div><b>UX research</b><span>Finding the real problem behind everyday tasks.</span></div>
       <div><b>UI design</b><span>Clear, friendly interfaces that are easy to use.</span></div>
       <div><b>Interactive apps</b><span>Turning designs into working web apps.</span></div>
+      <h3 style="margin:14px 0 4px">Languages</h3>
+      <div class="lang"><b>Arabic</b><span>Native</span></div>
+      <div class="lang"><b>English</b><span>B2</span></div>
+      <div class="lang"><b>French</b><span>B1</span></div>
+      <div class="lang"><b>Luxembourgish</b><span>A2</span></div>
+      <div class="lang"><b>German</b><span>A1</span></div>
 
     </div>
   </div>
@@ -277,15 +289,16 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
   <div class="title"><h2>Contact</h2></div>
   <p class="lead">Open to UI/UX opportunities. Have a problem worth solving, or want to work together?</p>
   <div class="cgrid">
-    <div class="cc"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="ct"><small>Location</small><b>Based in Luxembourg</b></span></div>
     <div class="cc mail"><a class="ml" href="mailto:mai.omarine.lux@gmail.com"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="ct"><small>Email</small><b class="em">mai.omarine.lux<wbr>@gmail.com</b></span></a><button class="copy" type="button" data-copy="mai.omarine.lux@gmail.com" aria-label="Copy email address" title="Copy email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div>
+    <a class="cc" href="https://www.linkedin.com/in/mai-omarine" target="_blank" rel="noopener"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.2c0-3.1-1.66-4.95-4.36-4.95-1.5 0-2.5.82-2.92 1.6V8.5H9.8V20h3.36v-5.7c0-1.5.28-2.95 2.14-2.95 1.83 0 1.86 1.72 1.86 3.05V20h3.28v-6.8z"/></svg></span><span class="ct"><small>LinkedIn</small><b>Connect with me</b></span></a>
     <a class="cc" href="cv.html"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="ct"><small>CV</small><b>View my CV</b></span></a>
     <a class="cc" href="files/Mai-Omarine-CV.pdf" download="Mai-Omarine-CV.pdf"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="ct"><small>CV · PDF</small><b>Download CV</b></span></a>
+    <div class="cc wide"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="ct"><small>Location</small><b>Based in Luxembourg</b></span></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
-<footer><span>© 2026 Mai Omarine. All rights reserved.</span><span>Hosted on GitHub Pages</span></footer>
+<footer><span>© 2026 Mai Omarine. All rights reserved.</span></footer>
 </main>
 <div class="cvpop" id="cvpop" aria-hidden="true">
   <a href="cv.html" tabindex="-1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span><small>Want to work together?</small>View my CV</span></a>
@@ -294,25 +307,18 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
 
 <script>
 {
-const mono=document.getElementById('mono'),txt=document.getElementById('mtxt'),sub=document.getElementById('msub'),photo=document.getElementById('photo');
-const rings=photo.querySelectorAll('.ring');
+const sub=document.getElementById('msub');
 const words=['UI/UX Designer','Problem solver','App builder'];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function type(el,str,d){for(const ch of str){el.textContent+=ch;await wait(d)}}
 async function erase(el,d){while(el.textContent){el.textContent=el.textContent.slice(0,-1);await wait(d)}}
 async function run(){
- if(still){txt.textContent='MO';sub.textContent=words[0];return}
- await wait(400);await type(txt,'MO',260);
+ if(still){sub.textContent=words[0];return}
+ await wait(600);
  for(let i=0;;i=(i+1)%words.length){await type(sub,words[i],70);await wait(2200);await erase(sub,35);await wait(300)}
 }
 run();
-if(!still){
- photo.addEventListener('pointermove',e=>{const r=photo.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  mono.style.transform=`perspective(600px) rotateY(${x*24}deg) rotateX(${-y*24}deg) translate(${x*18}px,${y*18}px)`;
-  rings[0].style.transform=`translate(${-x*40}px,${-y*40}px)`;rings[1].style.transform=`translate(${x*30}px,${y*30}px)`});
- photo.addEventListener('pointerleave',()=>{mono.style.transform='';rings.forEach(r=>r.style.transform='')});
-}
 }
 {
 const pop=document.getElementById('cvpop'),x=document.getElementById('cvx'),contact=document.getElementById('contact');
