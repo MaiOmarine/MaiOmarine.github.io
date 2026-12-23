@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you find your way?</title>
+<meta name="claude:search" content="A short interactive usability test for an unofficial jobs website concept in Luxembourg. People get three missions, try them on a working prototype inside the page, then answer with taps, true or false and short text. Friendly, one step at a time, in red, mint and teal.">
+<meta name="description" content="3 small missions on a jobs website concept. About 5 minutes, no account and no name needed.">
+<meta property="og:title" content="Can you find your way? 3 small missions">
+<meta property="og:description" content="Help me test a website design. About 5 minutes, no account and no name needed. Unofficial concept, not the real ADEM website.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://maiomarine.github.io/adem-test/">
+<meta property="og:image" content="https://maiomarine.github.io/adem-test/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eaf5f3,#10201e);--card:light-dark(#fff,#18302c);--ink:light-dark(#17302c,#eef6f4);--mut:light-dark(#4b625e,#a9c2bd);--line:light-dark(#b9d6d0,#37564f);--red:#d32d21;--teal:light-dark(#2f6f68,#7fc7bc);--ok:light-dark(#dcf3e6,#17402f);--no:light-dark(#ffe9d6,#4a3018)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h1:focus{outline:0}
+p{margin:0 0 14px}small,.mut{color:var(--mut)}small{font-size:14px}
+.top{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+main{max-width:640px;margin:auto;padding:28px 18px 60px}
+main.start{max-width:1040px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+main.start img{width:100%;max-width:330px;justify-self:center;border-radius:28px;border:8px solid #17302c;display:block;height:auto}
+.btn{min-height:54px;padding:10px 24px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:18px}
+.btn.alt{background:none;color:var(--teal);border:2px solid var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+fieldset{border:0;margin:0 0 16px;padding:20px;border-radius:20px;background:var(--card)}
+fieldset.miss{box-shadow:0 0 0 3px var(--red)}
+legend{float:left;width:100%;font-weight:700;font-size:19px;line-height:1.3;margin-bottom:12px;padding:0}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.o{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:600;text-align:left}
+.o[aria-pressed=true]{background:light-dark(#2f6f68,#7fc7bc);border-color:transparent;color:light-dark(#fff,#10201e)}
+.tf .o{flex:1 1 90px;text-align:center;min-height:60px;font-weight:800}
+.o:disabled{cursor:default}.o.right{outline:3px solid #1c9a66;outline-offset:2px}
+.sc{clear:both;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.sc .o{padding:0;text-align:center;font-weight:800}
+.ends{display:flex;justify-content:space-between;margin-top:6px}
+.fb{clear:both;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--ok)}.fb.n{background:var(--no)}
+textarea{clear:both;display:block;width:100%;min-height:92px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px;resize:vertical}
+.goal{background:var(--card);border-radius:20px;padding:22px;font-size:22px;line-height:1.35;font-weight:700;margin-bottom:16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:16px;border-radius:14px;font:15px/1.5 Figtree,sans-serif}
+#site{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--bg)}
+#site iframe{flex:1;width:100%;border:0;background:#fff}
+.mb{background:light-dark(#17302c,#0a1614);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.mb p{flex:1 1 260px;margin:0;font-weight:700;font-size:16px;line-height:1.3}
+.mb button{min-height:44px;padding:6px 16px;border-radius:12px;font-weight:800;font-size:16px;border:2px solid #fff;background:none;color:#fff}
+.mb .d{background:#fff;color:#17302c}
+@media(max-width:760px){main.start{grid-template-columns:1fr;gap:28px}main.start img{max-width:230px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">Unofficial design concept. This is not the real ADEM website.</div>
+<div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<main id="app" aria-live="off"></main>
+<div id="site" hidden>
+  <div class="mb"><p id="goal"></p><button id="stuck">I give up</button><button class="d" id="done">I found it</button></div>
+  <iframe id="fr" title="Jobs website prototype"></iframe>
+</div>
+<script>
+{
+/* ---- Settings ---- */
+const KEY = '32c838a5-2c76-46a5-b851-447622672346'; // Web3Forms access key. Empty = preview, nothing is sent.
+const PROTO = '../adem/index.html';
+
+/* ---- Questions ----
+   pick: one tap | tf: true/false with feedback | multi: several taps, right = correct ones | scale: 1 to 7 | text */
+const ease = {t:'scale', q:'How easy was that?'};
+const M = [
+ {id:'m1', name:'Mission 1', goal:'Find a job that asks only for languages you speak.',
+  intro:'You just moved to Luxembourg and you need work.', qs:[
+  {k:'job', t:'text', q:'Which job did you pick?', ph:'Job title, or "I didn\'t find one"'},
+  {k:'tf', t:'tf', q:'You tick only English and French under "I speak". The site will also show jobs that need German.', a:'False',
+   why:'It only shows jobs where you speak every language the employer asks for.'},
+  {k:'ease', ...ease}]},
+ {id:'m2', name:'Mission 2', goal:'You lost your job today. Find out what to bring to register.',
+  intro:'Take a breath. The site should tell you what to do next.', qs:[
+  {k:'docs', t:'multi', q:'What goes in your bag? Tap everything the site asks for.',
+   o:['ID card or passport','Driving licence','Bank details (IBAN)','Birth certificate','Last work contract','Your CV'],
+   right:['ID card or passport','Bank details (IBAN)','Last work contract','Your CV']},
+  {k:'tf', t:'tf', q:'You can only register online.', a:'False', why:'You can also register in person at an agency.'},
+  {k:'ease', ...ease}]},
+ {id:'m3', name:'Mission 3', goal:'Someone asks for your "matricule". Find out what that is.',
+  intro:'Luxembourg has its own words. Let\'s see if the site helps with this one.', qs:[
+  {k:'own', t:'text', q:'A friend asks you: "What\'s a matricule?" What do you say?', ph:'In your own words'},
+  {k:'tf', t:'tf', q:'ADEM gives you your matricule when you register.', a:'False',
+   why:'It is your 13-digit social security number in Luxembourg. You bring it with you.'},
+  {k:'ease', ...ease}]}
+];
+const S = [
+ {id:'start'},
+ {id:'you', h:'First, a little about you', qs:[
+  {k:'looked', t:'pick', q:'Have you ever looked for a job in Luxembourg?', o:['Yes, right now','Yes, in the past','No, never']},
+  {k:'real', t:'pick', q:'Have you used the real ADEM website?', o:['Yes','No','I don\'t know what ADEM is']}]},
+ ...M.flatMap(m => [{id:m.id+'go', m}, {id:m.id, h:'How did it go?', qs:m.qs}]),
+ {id:'end', h:'Last one. Be honest!', next:'Send my answers', qs:[
+  {k:'words', t:'multi', q:'Which words fit this website? Tap as many as you like.',
+   o:['Clear','Confusing','Friendly','Cold','Calm','Too busy','Trustworthy','Old-fashioned','Modern','Slow to use']},
+  {k:'ready', t:'pick', q:'"If I lost my job tomorrow, this site would show me what to do."', o:['True for me','Not sure','False for me']},
+  {k:'lost', t:'text', q:'Where did you get lost or have to stop and think?', ph:'A page, a button, a word…'},
+  {k:'change', t:'text', q:'You can change one thing. What is it?', ph:'Anything at all'}]},
+ {id:'sent'}
+];
+
+/* ---- State, kept in this browser until the answers are sent ---- */
+const $ = s => document.querySelector(s), app = $('#app'), SK = 'adem-test-1';
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let st = {i:0, a:{}, log:{}};
+try { const o = JSON.parse(localStorage.getItem(SK)); if (o && S[o.i] && o.i < S.length-1) st = o } catch (e) {}
+const save = () => { try { localStorage.setItem(SK, JSON.stringify(st)) } catch (e) {} };
+const val = (s, q) => st.a[s.id+'.'+q.k];
+const locked = v => !!(v && v.lock);
+
+/* ---- Drawing ---- */
+function field(s, q) {
+ const id = s.id+'.'+q.k, v = val(s, q), b = (o, on, dis, c='') => `<button type="button" class="o ${c}" data-q="${id}" data-v="${esc(o)}" aria-pressed="${!!on}"${dis?' disabled':''}>${esc(o)}</button>`;
+ let h = '';
+ if (q.t === 'text') h = `<textarea id="${id}" data-t="${id}" aria-label="${esc(q.q)}" maxlength="800" placeholder="${esc(q.ph)}">${esc(v||'')}</textarea>`;
+ if (q.t === 'pick') h = `<div class="opts">${q.o.map(o => b(o, v===o)).join('')}</div>`;
+ if (q.t === 'scale') h = `<div class="sc">${[1,2,3,4,5,6,7].map(o => b(o, v==o)).join('')}</div><div class="ends"><small>1 = very hard</small><small>7 = very easy</small></div>`;
+ if (q.t === 'tf') { h = `<div class="opts tf">${['True','False','Not sure'].map(o => b(o, v===o, v, v&&o===q.a?'right':'')).join('')}</div>`;
+  if (v) h += `<p class="fb ${v===q.a?'':'n'}" role="status"><b>${v===q.a?'Yes!':'It\'s '+q.a.toLowerCase()+'.'}</b> ${esc(q.why)}${v===q.a?'':' If that wasn\'t clear, that\'s on the design, not on you.'}</p>` }
+ if (q.t === 'multi') { const p = v?.p || [], L = locked(v);
+  h = `<div class="opts">${q.o.map(o => b(o, p.includes(o), L, L&&q.right.includes(o)?'right':'')).join('')}</div>`;
+  if (q.right) h += L ? `<p class="fb" role="status">The ones outlined in green are on the site's list.</p>` : `<div class="row" style="margin-top:14px"><button type="button" class="btn alt" data-check="${id}"${p.length?'':' disabled'}>Check my bag</button></div>` }
+ return `<fieldset id="f-${id}"><legend>${esc(q.q)}</legend>${h}</fieldset>`;
+}
+let warned = false;
+function draw(move) {
+ const s = S[st.i]; warned = false; app.className = s.id;
+ const pc = Math.round(st.i/(S.length-1)*100); $('.bar i').style.width = pc+'%'; $('.bar').setAttribute('aria-valuenow', pc);
+ const back = '<button class="btn alt" id="back">Back</button>';
+ if (s.id === 'start') app.innerHTML = `<div><h1 tabindex="-1">Can you find your way?</h1>
+  <p style="font-size:20px">I redesigned a jobs website for Luxembourg. You get 3 small missions. Try them on the site, then tell me how it went.</p>
+  <p>If you get lost, that's useful: it shows me what to fix. I'm testing the design, not you.</p>
+  <div class="row" style="margin:20px 0"><button class="btn" id="next">Start, it takes about 5 minutes</button></div>
+  <small>No account, no name. Mai, the designer, gets your answers, plus the time each mission took, the pages you opened in the test site and your screen size. They are sent by email through Web3Forms. Please don't type personal details, here or in the test site.</small></div>
+  <img src="shot.jpg" alt="Home page of the jobs website concept on a phone" width="390" height="700">`;
+ else if (s.m) app.innerHTML = `<p class="mut" style="font-weight:700">${s.m.name} of 3</p><h1 tabindex="-1">${esc(s.m.intro)}</h1><div class="goal">${esc(s.m.goal)}</div>
+  <p>The site opens right here and your mission stays on top. Tap "I found it" when you're done.</p><div class="row"><button class="btn" id="go">Open the site</button>${back}</div>`;
+ else if (s.id === 'sent') app.innerHTML = `<h1 tabindex="-1">${KEY?'Thank you! Your answers are in.':'Preview finished'}</h1><p>${KEY?'You just made this design better. You can close this page now.':'This is a preview, so nothing was sent. This is what will arrive after each test:'}</p>${KEY?'':`<pre>${esc(plain())}</pre>`}<div class="row"><button class="btn alt" id="again">${KEY?'Let someone else try':'Start again'}</button></div>`;
+ else app.innerHTML = `<h1 tabindex="-1">${esc(s.h)}</h1>${s.qs.map(q => field(s, q)).join('')}<p id="msg" role="alert" style="font-weight:700"></p><div class="row"><button class="btn" id="next">${s.next||'Next'}</button>${back}</div>`;
+ if (move) { scrollTo(0,0); $('h1').focus({preventScroll:true}) }
+}
+const to = i => { st.i = i; save(); draw(true) };
+const find = id => { const [a,k] = id.split('.'), s = S.find(x => x.id===a); return [s, s.qs.find(q => q.k===k)] };
+function redraw(id) { const [s,q] = find(id), old = document.getElementById('f-'+id), f = document.activeElement?.dataset?.v;
+ old.outerHTML = field(s,q); [...document.getElementById('f-'+id).querySelectorAll('.o')].find(b => b.dataset.v===f)?.focus({preventScroll:true}) }
+
+/* ---- The site inside the page ---- */
+let T0 = 0, cur = null, pages = [];
+const fr = $('#fr');
+const inside = () => { try { return fr.contentWindow.document && fr.contentWindow } catch (e) { return null } };
+function note() { const w = inside(); if (w && cur) { const p = w.location.hash.slice(1) || 'home'; if (pages[pages.length-1] !== p) pages.push(p) } }
+fr.addEventListener('load', () => { const w = inside(); if (!w || !cur) return;
+ const l = w.document.querySelector('#langsel'); if (l && l.value !== 'en') { l.value = 'en'; l.dispatchEvent(new w.Event('change', {bubbles:true})) }
+ w.document.querySelectorAll('a[href]').forEach(l => { if (/portfolio/i.test(l.textContent) && w.getComputedStyle(l).position === 'fixed') l.style.display = 'none' });
+ w.addEventListener('hashchange', note);
+ w.document.addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && !a.getAttribute('href').startsWith('#')) { a.target = '_blank'; a.rel = 'noopener' } }, true);
+ note() });
+function openSite(m) { cur = m; pages = []; T0 = Date.now(); $('#goal').textContent = m.goal; fr.src = PROTO + '?m=' + m.id; $('#site').hidden = false; document.body.style.overflow = 'hidden'; $('#goal').tabIndex = -1; $('#goal').focus() }
+function closeSite(end) { note(); st.log[cur.id] = {end, sec:Math.round((Date.now()-T0)/1000), pages:pages.slice(0,40)}; cur = null; fr.src = 'about:blank'; $('#site').hidden = true; document.body.style.overflow = ''; to(st.i+1) }
+$('#done').onclick = () => closeSite('Found it'); $('#stuck').onclick = () => closeSite('Gave up');
+
+/* ---- Answers ---- */
+function answers() { const o = {};
+ for (const s of S) { if (!s.qs) continue; const m = M.find(x => x.id===s.id), n = m ? m.name+': ' : '';
+  if (m) { const l = st.log[m.id]; o[n+'result'] = l ? `${l.end}, ${l.sec} seconds` : 'Not opened'; o[n+'pages opened'] = l?.pages.join(' > ') || '-' }
+  for (const q of s.qs) { const v = val(s,q); let r = q.t==='multi' ? v?.p?.join(', ') : v;
+   if (r && q.t==='tf') r += r===q.a ? ' (correct)' : ` (the site says ${q.a})`;
+   if (r && q.right) r += ` (${v.p.filter(x => q.right.includes(x)).length} of ${q.right.length} right, ${v.p.filter(x => !q.right.includes(x)).length} wrong)`;
+   if (r && q.t==='scale') r += ' of 7';
+   o[n+q.q] = r ? String(r) : 'Skipped' } }
+ o['Screen'] = innerWidth < 760 ? `Phone size (${innerWidth}px)` : `Large (${innerWidth}px)`; return o }
+const plain = () => Object.entries(answers()).map(([k,v]) => k+'\n'+v).join('\n\n');
+async function send(b) {
+ if (!KEY) return finish();
+ b.disabled = true; b.textContent = 'Sending…';
+ try { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:KEY, subject:'New ADEM usability test answer', from_name:'ADEM usability test', ...answers()})});
+  clearTimeout(t); if (!r.ok || !(await r.json()).success) throw 0; finish() }
+ catch (e) { b.disabled = false; b.textContent = 'Try again'; $('#msg').textContent = 'Your answers didn\'t go through. They are still saved here, so check your connection and try again.' }
+}
+function finish() { st.i = S.length-1; try { localStorage.removeItem(SK) } catch (e) {} draw(true) }
+
+/* ---- Taps and typing ---- */
+app.addEventListener('input', e => { const id = e.target.dataset.t; if (id) { st.a[id] = e.target.value.trim(); save() } });
+app.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = S[st.i];
+ if (b.dataset.q) { const id = b.dataset.q, [,q] = find(id), v = b.dataset.v;
+  if (q.t==='multi') { const p = st.a[id]?.p || []; st.a[id] = {p:p.includes(v) ? p.filter(x => x!==v) : [...p, v]} } else st.a[id] = v;
+  save(); return redraw(id) }
+ if (b.dataset.check) { st.a[b.dataset.check].lock = 1; save(); return redraw(b.dataset.check) }
+ if (b.id==='go') return openSite(s.m);
+ if (b.id==='back') return to(st.i-1);
+ if (b.id==='again') { st = {i:0, a:{}, log:{}}; return draw(true) }
+ if (b.id==='next') {
+  const miss = (s.qs||[]).filter(q => q.t!=='text' && !(q.t==='multi' ? val(s,q)?.p?.length : val(s,q)));
+  if (miss.length && !warned) { warned = true; miss.forEach(q => document.getElementById(`f-${s.id}.${q.k}`).classList.add('miss')); $('#msg').textContent = 'You missed one. Answer it, or tap the button again to skip it.'; document.getElementById(`f-${s.id}.${miss[0].k}`).scrollIntoView({block:'center'}); return }
+  if (s.id==='end') return send(b);
+  to(st.i+1) }
+});
+draw();
+}
+</script>
+</body>
+</html>
