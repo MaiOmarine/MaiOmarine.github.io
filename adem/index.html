@@ -102,7 +102,8 @@ nav.main a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px 0 var(--r
 .task:hover,.task:focus-visible,.task:active{background:var(--red);border-color:var(--red);color:#fff}
 .task:hover span,.task:focus-visible span,.task:active span{color:#ffe3e0}.task:hover .ic,.task:focus-visible .ic,.task:active .ic{background:#ffffff26;color:#fff}
 @media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.tasks{grid-template-columns:1fr}}
+@media(max-width:480px){.tasks{gap:10px}.task{padding:14px}.task b{font-size:17px;line-height:1.25}}
+@media(max-width:860px){.news.side{display:none}}
 
 /* browse */
 .soft{background:var(--soft)}
@@ -304,6 +305,7 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:var(--mut);text-decoration:none}
 footer a:hover{color:var(--teal);text-decoration:underline}
 .fbot{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:560px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -486,11 +488,7 @@ V.home=()=>{
   </form>
   <h2 class="nhead" style="margin:36px 0 0">${t('trend')}</h2><div class="chips" style="margin-top:14px">${tr.map((c,i)=>`<button class="chip" data-tr="${i}">${c[0]}</button>`).join('')}</div>
  </div>
- <section class="news" aria-roledescription="carousel" aria-label="${t('news')}">
-  <h2 class="nhead">${t('news')}</h2>
-  <div class="nv" id="nv" tabindex="0">${NEWS.map(newsSlide).join('')}</div>
-  <div class="nctl"><button id="np" aria-label="Previous news">${ic('left')}</button><div class="dots">${NEWS.map((_,i)=>`<button data-nd="${i}" aria-label="News ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button id="nn" aria-label="Next news">${ic('arrow')}</button></div>
- </section>
+ ${newsBox('news side')}
 </div></section>
 
 <section class="band"><div class="w">
@@ -501,32 +499,7 @@ V.home=()=>{
   <a class="task" href="#employers"><div class="ic">${ic('brief')}</div><b>${t('tHire')}</b><span>${t('tHireS')}</span></a>
   <a class="task" href="#lost-job"><div class="ic">${ic('life')}</div><b>${t('lostLong')}</b><span>${t('tLostS')}</span></a>
  </div>
-</div></section>
-
-<section class="band soft"><div class="w">
- <h2>${t('browse')}</h2>
- <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-bt="sec">${t('bSec')}</button><button role="tab" aria-selected="false" data-bt="reg">${t('bReg')}</button><button role="tab" aria-selected="false" data-bt="lg">${t('bLg')}</button><button role="tab" aria-selected="false" data-bt="hrs">${t('bHrs')}</button></div>
- <div id="bp">${browse('sec')}</div>
- <p class="sample">Sample data: ${J.length} made-up jobs.</p>
-</div></section>
-
-<section class="band"><div class="w">
- <div class="row"><div><h2>${t('courses')}</h2><p class="mut" style="margin-top:6px">${t('cSub')}</p></div>
- <div class="arrows"><button id="cp" aria-label="Previous courses">${ic('left')}</button><button id="cn" aria-label="Next courses">${ic('arrow')}</button></div></div>
- <div class="car" id="car">${C.map(courseCard).join('')}</div>
- <a href="#training" style="font-weight:800">${t('allC')}</a>
-</div></section>
-
-<section class="band soft"><div class="w split">
- <div><h2>${t('events')}</h2>
-  <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div>
-  <p class="sample">Event names from adem.public.lu. Dates and places are on the official site.</p></div>
- <div><h2>${t('advice')}</h2>
-  <div class="list">${ADV.map(a=>`<a class="item" href="#${a[3]==='glossary'||a[3]==='rights'?a[3]:'advice'}"><div class="ic">${ic(a[0])}</div><div><b>${a[1]}</b><small>${a[2]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>
-</div></section>
-
-<section class="cta band"><div class="w"><div><h2>${t('ctaH')}</h2><p>${t('ctaP')}</p></div>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#register">${t('ctaB')}</a><a class="btn ghost" href="#my-adem">${t('tMy')}</a></div></div></section>`};
+</div></section>`};
 
 function browse(k){
  const cnt=(f,v)=>J.filter(j=>f(j,v)).length;
@@ -534,6 +507,12 @@ function browse(k){
  const vals=k==='sec'?SECT:k==='lg'?['English','French','German','Luxembourgish','Portuguese']:['Full-time','Part-time'];
  const f=k==='lg'?(j,v)=>j.lg.includes(v):(j,v)=>j[k]===v;
  return `<div class="links">${vals.map(v=>`<a href="#jobs" data-go="${k}" data-v="${v}">${k==='lg'?'Speaks '+v:v}<span>${cnt(f,v)}</span></a>`).join('')}</div>`}
+
+const newsBox=c=>`<section class="${c}" aria-roledescription="carousel" aria-label="${t('news')}">
+  <h2 class="nhead">${t('news')}</h2>
+  <div class="nv" id="nv" tabindex="0">${NEWS.map(newsSlide).join('')}</div>
+  <div class="nctl"><button id="np" aria-label="Previous news">${ic('left')}</button><div class="dots">${NEWS.map((_,i)=>`<button data-nd="${i}" aria-label="News ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button id="nn" aria-label="Next news">${ic('arrow')}</button></div>
+ </section>`;
 
 function courseCard(c){
  const on=interest.has(c.id);
@@ -569,7 +548,13 @@ V.jobs=()=>{
   ${r.length?r.map(jobCard).join(''):`<div class="empty"><h3>No jobs match all your filters</h3><p class="mut" style="margin:6px 0 14px">Try fewer filters or a bigger area.</p><button class="btn sm" id="clr2">Clear all filters</button></div>`}
   <div class="box" style="margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between"><div><h3 style="margin:0">Get new jobs like these by email</h3><p class="mut">One email a day, stop any time.</p></div><button class="btn sm" id="alert">Create job alert</button></div>
   <p class="sample">Sample data. Jobs and employers are made up.</p>
- </div></div>`};
+ </div></div>
+<section class="band soft"><div class="w">
+ <h2>${t('browse')}</h2>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-bt="sec">${t('bSec')}</button><button role="tab" aria-selected="false" data-bt="reg">${t('bReg')}</button><button role="tab" aria-selected="false" data-bt="lg">${t('bLg')}</button><button role="tab" aria-selected="false" data-bt="hrs">${t('bHrs')}</button></div>
+ <div id="bp">${browse('sec')}</div>
+ <p class="sample">Sample data: ${J.length} made-up jobs.</p>
+</div></section>`};
 
 V.job=id=>{
  const j=J.find(x=>x.id===id);if(!j)return V.jobs();
@@ -616,7 +601,9 @@ V['lost-job']=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</
    <li><span class="n">4</span><div><b>Search and apply</b><p>Registered jobseekers see new jobs 7 days before everyone else.</p><a href="#jobs" style="font-weight:700">Search jobs</a></div></li>
   </ol></div>
   <aside><div class="box"><h3>Your rights and duties</h3><p class="mut">Who gets unemployment benefits, how much, for how long, and what you must do in return.</p><p style="margin-top:10px"><a href="#rights" style="font-weight:700">Open rights and duties</a></p></div>
-  <div class="box"><h3>Words you will hear</h3><p class="mut" style="margin-bottom:10px">REVIS, FNS, matricule and more, in one line each.</p><a href="#glossary" style="font-weight:700">Open the glossary</a></div></aside></div></div>`;
+  <div class="box"><h3>Words you will hear</h3><p class="mut" style="margin-bottom:10px">REVIS, FNS, matricule and more, in one line each.</p><a href="#glossary" style="font-weight:700">Open the glossary</a></div></aside></div></div>
+<section class="cta band"><div class="w"><div><h2>${t('ctaH')}</h2><p>${t('ctaP')}</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#register">${t('ctaB')}</a><a class="btn ghost" href="#my-adem">${t('tMy')}</a></div></div></section>`;
 
 const RC=['My ID card or passport','My residence permit, if I am not an EU citizen','My social security number (matricule)','My last work contract and the letter that ended it','My CV, in any language','My bank details (IBAN)'];
 V.register=()=>{
@@ -645,7 +632,8 @@ V.advice=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / 
   <div class="box"><h3>Words you will hear at ADEM</h3>${glossary()}<p style="margin-top:12px"><a href="#glossary" style="font-weight:700">See all words</a></p></div>
  </div>
  <h2 style="margin-top:36px">${t('events')}</h2>
- <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>`;
+ <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div>
+ <div style="margin-top:36px;max-width:560px">${newsBox('news')}</div></div>`;
 
 V.employers=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / For employers</div>
  <div class="lay"><div><h1 style="font-size:clamp(28px,4vw,42px)">Hire through ADEM</h1>
@@ -1142,7 +1130,6 @@ document.addEventListener('click',e=>{
   if(c[0]==='early')F.early=true;else if(c[0]==='where')F.where=c[1];else F[c[0]].add(c[1]);go('jobs')}
  if(d.go){e.preventDefault();resetF();if(d.go==='where')F.where=d.v;else F[d.go].add(d.v);go('jobs')}
  if(d.bt){document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#bp').innerHTML=browse(d.bt)}
- if(b.id==='cn'||b.id==='cp'){const c=$('#car');c.scrollBy({left:(b.id==='cn'?1:-1)*c.clientWidth*.8,behavior:'smooth'})}
  if(b.id==='clr'||b.id==='clr2'){resetF();render()}
  if(b.id==='ft'){$('#fl').classList.toggle('open')}
  if(b.id==='alert')toast('Job alert created for this search (concept)');
@@ -1150,11 +1137,6 @@ document.addEventListener('click',e=>{
  if(d.tf){document.querySelectorAll('[data-tf]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f={All:()=>1,Free:c=>/Free/.test(c.price),Online:c=>/Online|Hybrid/.test(c.fmt),Languages:c=>/French|Luxembourgish/.test(c.title),'ADEM workshops':c=>c.pv==='ADEM'}[d.tf];
   $('#tl').innerHTML=C.filter(f).map(courseCard).join('')}
-});
-document.addEventListener('keydown',e=>{
- const c=$('#car');if(!c||!c.contains(document.activeElement))return;
- if(e.key==='ArrowRight'){c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'})}
- if(e.key==='ArrowLeft'){c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'})}
 });
 /* ---------- live suggestions after 2 letters ---------- */
 const uniq=a=>[...new Set(a)];
