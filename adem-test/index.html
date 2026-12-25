@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Can you find your way?</title>
-<meta name="claude:search" content="A one-minute usability quiz for an unofficial jobs website concept in Luxembourg. Seven multiple-choice questions, one per screen, answered with a single tap, some with a picture of the design. No typing, in red, mint and teal.">
+<meta name="claude:search" content="A one-minute usability quiz for an unofficial jobs website concept in Luxembourg, in English, French and Arabic. Seven multiple-choice questions, one per screen, answered with a single tap. No typing, in red, mint and teal.">
 <meta name="description" content="7 quick taps about a jobs website concept. About 1 minute, no typing, no account.">
 <meta property="og:title" content="Can you find your way? 7 quick taps">
-<meta property="og:description" content="Help me test a website design. About 1 minute, no typing, no account. Unofficial concept, not the real ADEM website.">
+<meta property="og:description" content="Help me test a website design. About 1 minute, no typing, no account. English, français, العربية. Unofficial concept, not the real ADEM website.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maiomarine.github.io/adem-test/">
 <meta property="og:image" content="https://maiomarine.github.io/adem-test/share-2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eaf5f3,#10201e);--card:light-dark(#fff,#18302c);--ink:light-dark(#17302c,#eef6f4);--mut:light-dark(#4b625e,#a9c2bd);--line:light-dark(#b9d6d0,#37564f);--red:#d32d21;--teal:light-dark(#2f6f68,#7fc7bc);--ok:light-dark(#dcf3e6,#17402f);--no:light-dark(#ffe9d6,#4a3018)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,"Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 button,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
@@ -27,33 +27,50 @@ h1:focus{outline:0}
 p{margin:0 0 14px}small,.mut{color:var(--mut)}small{font-size:14px}
 .top{background:var(--red);color:#fff;font-size:14px;font-weight:600;text-align:center;padding:8px 16px}
 .bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
-main{max-width:640px;margin:auto;padding:28px 18px 60px}
+main{max-width:640px;margin:auto;padding:20px 18px 60px}
 main.start{max-width:1040px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 main.start img{width:100%;max-width:330px;justify-self:center;border-radius:28px;border:8px solid #17302c;display:block;height:auto}
 .btn{min-height:54px;padding:10px 24px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:18px}
 .btn.alt{background:none;color:var(--teal);border:2px solid var(--teal)}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.o{display:block;width:100%;min-height:60px;margin-top:10px;padding:12px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;font-size:18px;line-height:1.3;text-align:left}
+.o{display:block;width:100%;min-height:60px;margin-top:10px;padding:12px 18px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;font-size:18px;line-height:1.3;text-align:start}
 .o span{display:block;font-weight:400;font-size:15px;color:var(--mut)}
 .o[aria-pressed=true]{background:light-dark(#2f6f68,#7fc7bc);border-color:transparent;color:light-dark(#fff,#10201e)}.o[aria-pressed=true] span{color:inherit}
 main h1.q{font-size:clamp(26px,6.5vw,36px);line-height:1.15}
-.pic{display:block;width:100%;max-width:390px;height:auto;margin:0 0 16px;border:2px solid var(--line);border-radius:16px;background:#fff}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);padding:16px;border-radius:14px;font:15px/1.5 Figtree,sans-serif}
+.pic{margin:0 0 16px;padding:18px 20px;border-radius:16px;background:light-dark(#d5ebe6,#234640)}
+.pic b{display:block;font-size:18px}.pic i{display:block;font-size:15px;color:var(--mut)}.pic p{margin:8px 0 0}
+.pic ul{list-style:none;margin:8px 0 0;padding:0}.pic li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);line-height:1.35}
+.pic li::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--mut);border-radius:5px}
+.lang{display:flex;justify-content:center;gap:8px;padding:12px 16px 0}
+.lang button{min-height:44px;padding:4px 16px;border:2px solid var(--line);border-radius:99px;background:none;font-weight:700;font-size:16px}
+.lang button[aria-pressed=true]{background:light-dark(#2f6f68,#7fc7bc);border-color:transparent;color:light-dark(#fff,#10201e)}
+[lang=ar] h1,[lang=ar] main h1.q{line-height:1.35}
 @media(max-width:760px){main.start{grid-template-columns:1fr;gap:28px}main.start img{max-width:230px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top">Unofficial design concept. This is not the real ADEM website.</div>
+<div class="top" id="top"></div>
 <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" lang="en" data-l="en">English</button><button type="button" lang="fr" data-l="fr">Français</button><button type="button" lang="ar" data-l="ar">العربية</button></div>
 <main id="app" aria-live="off"></main>
 <script>
 {
 /* ---- Settings ---- */
-const KEY = '32c838a5-2c76-46a5-b851-447622672346'; // Web3Forms access key. Empty = preview, nothing is sent.
+const KEY = '32c838a5-2c76-46a5-b851-447622672346'; // Web3Forms access key
 
-/* ---- Questions: q = question, o = answers (text, or [title, small text]), pic = picture of the design ---- */
-const Q = [
+/* ---- Texts. Q: q = question, o = answers (text, or [title, small text]), list / word = card taken from the design.
+   Keep questions and answers in the same order in every language: results are always emailed in English. ---- */
+const L = {
+en: {
+ title:'Can you find your way?', top:'Unofficial design concept. This is not the real ADEM website.',
+ intro:'I redesigned a jobs website for Luxembourg. Answer 7 quick questions and help me make it better.',
+ calm:'Just tap, no typing. There are no wrong answers: I\'m testing the design, not you.',
+ start:'Start, it takes 1 minute', priv:'No account, no name. Your answers, language and screen size go to Mai, the designer, by email through Web3Forms.',
+ alt:'Home page of the jobs website concept on a phone', of:'{n} of {t}', next:'Next', back:'Back', send:'Send my answers', sending:'Sending…', again:'Try again',
+ err:'Your answers didn\'t go through. They are still saved here, so check your connection and try again.',
+ thanks:'Thank you! Your answers are in.', bye:'You just made this design better. You can close this page now.', look:'Look around the full design',
+ Q:[
  {q:'Have you ever looked for a job in Luxembourg?', o:['Yes, right now','Yes, in the past','No, never']},
  {q:'You lost your job today. Which button do you tap first?', o:[
   ['Register with ADEM','A checklist of what to bring and what happens next.'],
@@ -65,57 +82,116 @@ const Q = [
   ['Sometimes','Only when something changes.'],
   ['No','I don\'t need it.'],
   'I\'m not sure']},
- {q:'You go to register with ADEM. Is it clear what to bring?', pic:['bring.png',716,850,'Checklist from the design, titled What to bring: ID card or passport, residence permit if not an EU citizen, social security number, last work contract and the letter that ended it, CV, bank details'], o:['Yes, very clear','More or less','No, I\'m confused']},
- {q:'So, what is a "matricule"?', pic:['matricule.png',716,338,'Glossary card from the design. Matricule: your 13-digit social security number in Luxembourg. You find it on your social security card.'], o:['My social security number','A work contract','An appointment at ADEM','I still don\'t know']},
+ {q:'You go to register with ADEM. Is it clear what to bring?', list:['What to bring','My ID card or passport','My residence permit, if I am not an EU citizen','My social security number (matricule)','My last work contract and the letter that ended it','My CV, in any language','My bank details (IBAN)'],
+  o:['Yes, very clear','More or less','No, I\'m confused']},
+ {q:'So, what is a "matricule"?', word:['Matricule','numéro d\'identification','Your 13-digit social security number in Luxembourg. You find it on your social security card.'],
+  o:['My social security number','A work contract','An appointment at ADEM','I still don\'t know']},
  {q:'How easy does this website look?', o:['Very easy','Easy','Okay','Hard','Very hard']},
- {q:'What should I make better first?', o:['Less text','Simpler words','Bigger buttons','Colours and look','Nothing, I like it']}
-];
-const END = Q.length + 1;   // 0 = start, 1..7 = questions, END = thank you
+ {q:'What should I make better first?', o:['Less text','Simpler words','Bigger buttons','Colours and look','Nothing, I like it']}]},
+fr: {
+ title:'Trouverez-vous votre chemin ?', top:'Concept de design non officiel. Ce n\'est pas le vrai site de l\'ADEM.',
+ intro:'J\'ai repensé un site d\'emploi pour le Luxembourg. Répondez à 7 petites questions et aidez-moi à l\'améliorer.',
+ calm:'Touchez une réponse, rien à écrire. Il n\'y a pas de mauvaise réponse : je teste le design, pas vous.',
+ start:'Commencer (1 minute)', priv:'Sans compte et sans nom. Vos réponses, votre langue et la taille de votre écran sont envoyées à Mai, qui a créé ce design, par e-mail via Web3Forms.',
+ alt:'Page d\'accueil du concept de site d\'emploi sur un téléphone', of:'{n} sur {t}', next:'Suivant', back:'Retour', send:'Envoyer mes réponses', sending:'Envoi…', again:'Réessayer',
+ err:'Vos réponses ne sont pas parties. Elles sont toujours enregistrées ici : vérifiez votre connexion et réessayez.',
+ thanks:'Merci ! Vos réponses sont bien arrivées.', bye:'Grâce à vous, ce design va s\'améliorer. Vous pouvez fermer cette page.', look:'Découvrir tout le design',
+ Q:[
+ {q:'Avez-vous déjà cherché un emploi au Luxembourg ?', o:['Oui, en ce moment','Oui, par le passé','Non, jamais']},
+ {q:'Vous avez perdu votre emploi aujourd\'hui. Sur quel bouton appuyez-vous en premier ?', o:[
+  ['S\'inscrire à l\'ADEM','Les documents à apporter et la suite.'],
+  ['Je suis inscrit(e)','Votre CV, vos congés et vos formations dans My ADEM.'],
+  ['Je recrute','Publiez une offre et rencontrez des candidats.'],
+  ['J\'ai perdu mon emploi','Ce qu\'il faut faire cette semaine, étape par étape.']]},
+ {q:'Vous cherchez un emploi. Utiliseriez-vous un espace personnel pour suivre vos progrès ?', o:[
+  ['Oui, souvent','Pour voir mon CV, mes formations et mon prochain rendez-vous.'],
+  ['De temps en temps','Seulement quand quelque chose change.'],
+  ['Non','Je n\'en ai pas besoin.'],
+  'Je ne sais pas']},
+ {q:'Vous allez vous inscrire à l\'ADEM. Est-ce clair, ce qu\'il faut apporter ?', list:['À apporter','Ma carte d\'identité ou mon passeport','Mon titre de séjour, si je ne suis pas citoyen(ne) de l\'UE','Mon numéro de sécurité sociale (matricule)','Mon dernier contrat de travail et la lettre qui y a mis fin','Mon CV, dans n\'importe quelle langue','Mes coordonnées bancaires (IBAN)'],
+  o:['Oui, très clair','Plus ou moins','Non, c\'est confus']},
+ {q:'Alors, c\'est quoi un « matricule » ?', word:['Matricule','numéro d\'identification','Votre numéro de sécurité sociale à 13 chiffres au Luxembourg. Il se trouve sur votre carte de sécurité sociale.'],
+  o:['Mon numéro de sécurité sociale','Un contrat de travail','Un rendez-vous à l\'ADEM','Je ne sais toujours pas']},
+ {q:'Ce site a l\'air facile à utiliser ?', o:['Très facile','Facile','Moyen','Difficile','Très difficile']},
+ {q:'Que dois-je améliorer en premier ?', o:['Moins de texte','Des mots plus simples','Des boutons plus grands','Les couleurs et le style','Rien, ça me plaît']}]},
+ar: {
+ title:'هل الطريق واضح؟', top:'تصميم تجريبي غير رسمي. هذا ليس موقع ADEM الحقيقي.',
+ intro:'أعدتُ تصميم موقع للبحث عن عمل في لوكسمبورغ. 7 أسئلة سريعة تساعدني على تحسينه.',
+ calm:'لمسة واحدة لكل جواب، بدون كتابة. لا توجد إجابات خاطئة: الاختبار للتصميم فقط.',
+ start:'البدء (دقيقة واحدة)', priv:'بدون حساب وبدون اسم. تصل الأجوبة واللغة وحجم الشاشة إلى Mai بالبريد الإلكتروني عبر Web3Forms.',
+ alt:'الصفحة الرئيسية للموقع التجريبي على الهاتف', of:'{n} من {t}', next:'التالي', back:'رجوع', send:'إرسال الأجوبة', sending:'جارٍ الإرسال…', again:'إعادة المحاولة',
+ err:'لم تُرسل الأجوبة. ما زالت محفوظة هنا. يرجى التحقق من الاتصال ثم إعادة المحاولة.',
+ thanks:'شكراً! وصلت الأجوبة.', bye:'هذه الأجوبة ستجعل التصميم أفضل. يمكن إغلاق الصفحة الآن.', look:'مشاهدة التصميم كاملاً (بالإنجليزية)',
+ Q:[
+ {q:'هل سبق لك البحث عن عمل في لوكسمبورغ؟', o:['نعم، حالياً','نعم، في السابق','لا، أبداً']},
+ {q:'خسرت عملك اليوم. أي زر هو خيارك الأول؟', o:[
+  ['التسجيل في ADEM','قائمة بما يجب إحضاره وما يحدث بعد ذلك.'],
+  ['لديّ تسجيل في ADEM','السيرة الذاتية وطلبات الإجازة والدورات في My ADEM.'],
+  ['أبحث عن موظفين','نشر وظيفة ومقابلة مرشحين.'],
+  ['خسرتُ عملي','ما يجب فعله هذا الأسبوع، خطوة بخطوة.']]},
+ {q:'أثناء البحث عن عمل، هل تفيدك مساحة شخصية لمتابعة تقدّمك؟', o:[
+  ['نعم، كثيراً','لرؤية سيرتي الذاتية ودوراتي وموعدي القادم.'],
+  ['أحياناً','فقط عندما يتغيّر شيء.'],
+  ['لا','لا أحتاج إليها.'],
+  'لا أعرف']},
+ {q:'موعد التسجيل في ADEM اقترب. هل من الواضح ما يجب إحضاره؟', list:['ما يجب إحضاره','بطاقة الهوية أو جواز السفر','تصريح الإقامة، لغير مواطني الاتحاد الأوروبي','رقم الضمان الاجتماعي (matricule)','آخر عقد عمل ورسالة إنهائه','السيرة الذاتية، بأي لغة','بيانات الحساب البنكي (IBAN)'],
+  o:['نعم، واضح جداً','إلى حد ما','لا، غير واضح']},
+ {q:'إذاً، ما هو الـ matricule؟', word:['Matricule','numéro d\'identification','رقم الضمان الاجتماعي في لوكسمبورغ، ويتكوّن من 13 رقماً. وهو مكتوب على بطاقة الضمان الاجتماعي.'],
+  o:['رقم الضمان الاجتماعي','عقد عمل','موعد في ADEM','ما زلت لا أعرف']},
+ {q:'هل يبدو هذا الموقع سهلاً؟', o:['سهل جداً','سهل','عادي','صعب','صعب جداً']},
+ {q:'ما أول شيء يحتاج إلى تحسين؟', o:['نص أقل','كلمات أبسط','أزرار أكبر','الألوان والشكل','لا شيء، يعجبني']}]}
+};
+const T = L.en.Q.length, END = T + 1;   // 0 = start, 1..T = questions, END = thank you
 
-/* ---- State, kept in this browser until the answers are sent ---- */
-const $ = s => document.querySelector(s), app = $('#app'), SK = 'adem-test-2';
+/* ---- State, kept in this browser until the answers are sent. a = number of the chosen answer ---- */
+const $ = s => document.querySelector(s), app = $('#app'), SK = 'adem-test-3';
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const name = o => Array.isArray(o) ? o[0] : o;
-let st = {i:0, a:[]}, busy = false;
-try { const o = JSON.parse(localStorage.getItem(SK)); if (o && o.i > 0 && o.i < END && Array.isArray(o.a)) st = o } catch (e) {}
+const known = l => ['en','fr','ar'].includes(l);
+let st = {i:0, a:[], l:''}, busy = false;
+try { const o = JSON.parse(localStorage.getItem(SK)); if (o && o.i >= 0 && o.i < END && Array.isArray(o.a)) st = o } catch (e) {}
+const asked = new URLSearchParams(location.search).get('lang'), own = (navigator.language||'').slice(0,2);
+st.l = known(asked) ? asked : known(st.l) ? st.l : known(own) ? own : 'en';
 const save = () => { try { localStorage.setItem(SK, JSON.stringify(st)) } catch (e) {} };
 
 function draw(move) {
- const n = st.i, q = Q[n-1], pc = Math.round(n/END*100);
+ const t = L[st.l], n = st.i, q = t.Q[n-1], a = st.a[n-1], has = a != null, pc = Math.round(n/END*100);
+ document.documentElement.lang = st.l; document.documentElement.dir = st.l === 'ar' ? 'rtl' : 'ltr'; document.title = t.title; $('#top').textContent = t.top;
+ document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === st.l));
  app.className = n ? '' : 'start'; $('.bar i').style.width = pc+'%'; $('.bar').setAttribute('aria-valuenow', pc);
- if (!n) app.innerHTML = `<div><h1 tabindex="-1">Can you find your way?</h1>
-  <p style="font-size:20px">I redesigned a jobs website for Luxembourg. Answer 7 quick questions and help me make it better.</p>
-  <p>Just tap, no typing. There are no wrong answers: I'm testing the design, not you.</p>
-  <div class="row" style="margin:20px 0"><button class="btn" id="next">Start, it takes 1 minute</button></div>
-  <small>No account, no name. Your answers and screen size go to Mai, the designer, by email through Web3Forms.</small></div>
-  <img src="shot.jpg" alt="Home page of the jobs website concept on a phone" width="390" height="700">`;
- else if (n === END) app.innerHTML = `<h1 tabindex="-1">${KEY?'Thank you! Your answers are in.':'Preview finished'}</h1>
-  <p>${KEY?'You just made this design better. You can close this page now.':'This is a preview, so nothing was sent. This is what will arrive:'}</p>${KEY?'':`<pre>${esc(Object.entries(answers()).map(x => x.join('\n')).join('\n\n'))}</pre>`}
-  <p>Curious? <a href="../adem/index.html" style="color:var(--teal);font-weight:700">Look around the full design</a></p>`;
- else app.innerHTML = `<p class="mut" style="font-weight:700">${n} of ${Q.length}</p><h1 class="q" tabindex="-1">${esc(q.q)}</h1>
-  ${q.pic?`<img class="pic" src="${q.pic[0]}" width="${q.pic[1]}" height="${q.pic[2]}" alt="${esc(q.pic[3])}">`:''}
-  ${q.o.map((o,k) => `<button type="button" class="o" data-k="${k}" aria-pressed="${st.a[n-1]===name(o)}">${esc(name(o))}${Array.isArray(o)?`<span>${esc(o[1])}</span>`:''}</button>`).join('')}
+ if (!n) app.innerHTML = `<div><h1 tabindex="-1">${esc(t.title)}</h1><p style="font-size:20px">${esc(t.intro)}</p><p>${esc(t.calm)}</p>
+  <div class="row" style="margin:20px 0"><button class="btn" id="next">${esc(t.start)}</button></div><small>${esc(t.priv)}</small></div>
+  <img src="shot.jpg" alt="${esc(t.alt)}" width="390" height="700">`;
+ else if (n === END) app.innerHTML = `<h1 tabindex="-1">${esc(t.thanks)}</h1><p>${esc(t.bye)}</p><p><a id="look" href="../adem/index.html" style="color:var(--teal);font-weight:700">${esc(t.look)}</a></p>`;
+ else app.innerHTML = `<p class="mut" style="font-weight:700">${t.of.replace('{n}',n).replace('{t}',T)}</p><h1 class="q" tabindex="-1">${esc(q.q)}</h1>
+  ${q.list?`<div class="pic"><b>${esc(q.list[0])}</b><ul>${q.list.slice(1).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  ${q.word?`<div class="pic"><b>${esc(q.word[0])}</b><i lang="fr">${esc(q.word[1])}</i><p>${esc(q.word[2])}</p></div>`:''}
+  ${q.o.map((o,k) => `<button type="button" class="o" data-k="${k}" aria-pressed="${a===k}">${esc(name(o))}${Array.isArray(o)?`<span>${esc(o[1])}</span>`:''}</button>`).join('')}
   <p id="msg" role="alert" style="font-weight:700;margin:14px 0 0"></p>
-  <div class="row">${n===Q.length?`<button class="btn" id="send"${st.a[n-1]?'':' hidden'}>Send my answers</button>`:st.a[n-1]?'<button class="btn" id="next">Next</button>':''}<button class="btn alt" id="back">Back</button></div>`;
+  <div class="row">${n===T?`<button class="btn" id="send"${has?'':' hidden'}>${esc(t.send)}</button>`:has?`<button class="btn" id="next">${esc(t.next)}</button>`:''}<button class="btn alt" id="back">${esc(t.back)}</button></div>`;
  if (move) { scrollTo(0,0); $('h1').focus({preventScroll:true}) }
 }
 const to = i => { st.i = i; save(); draw(true) };
 
-function answers() { const o = {}; Q.forEach((q,i) => o[(i+1)+'. '+q.q] = st.a[i] || 'Skipped');
+function answers() { const o = {}; L.en.Q.forEach((q,i) => o[(i+1)+'. '+q.q] = st.a[i] == null ? 'Skipped' : name(q.o[st.a[i]]));
+ o['Language'] = {en:'English', fr:'French', ar:'Arabic'}[st.l];
  o['Screen'] = innerWidth < 760 ? `Phone size (${innerWidth}px)` : `Large (${innerWidth}px)`; return o }
 async function send(b) {
- if (KEY) { b.disabled = busy = true; b.textContent = 'Sending…';
-  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
-   const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:KEY, subject:'New ADEM usability test answer', from_name:'ADEM usability test', ...answers()})});
-   clearTimeout(t); if (!r.ok || !(await r.json()).success) throw 0 }
-  catch (e) { b.disabled = busy = false; b.textContent = 'Try again'; $('#msg').textContent = 'Your answers didn\'t go through. They are still saved here, so check your connection and try again.'; return } }
+ b.disabled = busy = true; b.textContent = L[st.l].sending;
+ try { const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  const r = await fetch('https://api.web3forms.com/submit', {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify({access_key:KEY, subject:'New ADEM usability test answer', from_name:'ADEM usability test', ...answers()})});
+  clearTimeout(t); if (!r.ok || !(await r.json()).success) throw 0 }
+ catch (e) { b.disabled = busy = false; b.textContent = L[st.l].again; $('#msg').textContent = L[st.l].err; return }
  busy = false; st.i = END; try { localStorage.removeItem(SK) } catch (e) {} draw(true);
 }
 
-app.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; const n = st.i;
- if (b.dataset.k) { st.a[n-1] = name(Q[n-1].o[b.dataset.k]); save();
+document.addEventListener('click', e => {
+ if (e.target.id === 'look') { try { localStorage.setItem('ademhub-lang2', JSON.stringify(st.l === 'fr' ? 'fr' : 'en')) } catch (x) {} return }  // open the design in the reader's language
+ const b = e.target.closest('button'); if (!b || busy) return; const n = st.i;
+ if (b.dataset.l) { st.l = b.dataset.l; if (n < END) save(); return draw() }
+ if (b.dataset.k) { st.a[n-1] = +b.dataset.k; save();
   app.querySelectorAll('.o').forEach(x => x.setAttribute('aria-pressed', x === b));
-  if (n === Q.length) { $('#send').hidden = false; $('#send').scrollIntoView({block:'nearest'}) }
+  if (n === T) { $('#send').hidden = false; $('#send').scrollIntoView({block:'nearest'}) }
   else { busy = true; setTimeout(() => { busy = false; to(n+1) }, 250) } return }
  if (b.id === 'next') to(n+1);
  if (b.id === 'back') to(n-1);
