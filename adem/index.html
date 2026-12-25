@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADEM jobs hub concept</title>
-<meta name="claude:search" content="A concept website for a public employment service in Luxembourg, laid out like a big job board: one search box for what and where, trending chips, a rotating news carousel with read-more links, browse by sector, region or language, training courses, events and plain-language advice. Suggestions appear after two letters. Includes job results with filters, job pages, saved jobs, a registration checklist and a personal space. Unofficial UX redesign with sample data, in red, mint and teal.">
+<meta name="claude:search" content="A concept website for a public employment service in Luxembourg, with a short start page of three numbered choices: I lost my job, find a job, I am registered. Behind them: job search, training courses, events, news and plain-language advice. Suggestions appear after two letters. Includes job results with filters, job pages, saved jobs, a registration checklist and a personal space. Unofficial UX redesign with sample data, in red, mint and teal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -91,31 +91,22 @@ nav.main a[aria-current=page]{color:var(--red);box-shadow:inset 0 -3px 0 var(--r
 
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.sbox{grid-template-columns:1fr}}
 
-/* tasks */
-.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.task{display:grid;gap:8px;align-content:start;padding:20px;border-radius:18px;background:var(--card);border:2px solid var(--line);text-decoration:none;color:var(--ink)}
-.task{transition:background .15s,border-color .15s,color .15s}
-.task .ic{width:48px;height:48px;border-radius:14px;background:var(--mintt);color:var(--teal);display:grid;place-items:center}
-.task .ic svg{width:26px;height:26px}
-.task b{font-size:19px}
-.task span{color:var(--mut);font-size:15px}
-.task:hover,.task:focus-visible,.task:active{background:var(--red);border-color:var(--red);color:#fff}
-.task:hover span,.task:focus-visible span,.task:active span{color:#ffe3e0}.task:hover .ic,.task:focus-visible .ic,.task:active .ic{background:#ffffff26;color:#fff}
-@media(max-width:900px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.tasks{grid-template-columns:1fr}}
-
-/* browse */
-.soft{background:var(--soft)}
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:18px 0 20px;overflow-x:auto}
-.tabs button{flex:none;background:none;border:0;min-height:48px;padding:0 16px;font-weight:800;font-size:16px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:2px 24px}
-.links a{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:600}
-.links a:hover{color:var(--teal)}
-.links a span{color:var(--mut);font-weight:500}
-.grp h3{margin:4px 0 4px;font-size:15px;color:var(--mut)}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.groups .links{grid-template-columns:1fr}
+/* start: three numbered doors */
+.start{padding-block:clamp(18px,5vw,64px) clamp(20px,5vw,72px)}
+.start .w{max-width:760px}
+.start h1{font-size:clamp(28px,5vw,48px);text-wrap:balance}
+.start .sub{font-size:17px;margin:6px 0 16px;max-width:none}
+.doors{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.door{border-radius:18px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
+a.door,.find>a{display:grid;grid-template-columns:44px minmax(0,1fr) 20px;gap:14px;align-items:center;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.door .n{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center}
+.door b{display:block;font-size:20px;line-height:1.2}.door small{display:block;font-size:15px;line-height:1.35;color:var(--mut);margin-top:2px}
+.door svg{color:var(--teal)}.door:hover{border-color:var(--teal)}
+.find form{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;padding:0 16px 14px}
+.find input{width:100%;min-height:50px;font-size:16px;padding:10px 12px;border:1.5px solid light-dark(#7d8a88,#5d6f6c);border-radius:12px;background:var(--bg)}
+.find .btn{padding:0;min-height:50px}.find .btn svg{color:#fff}
+.also{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}.also a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--onm)}
+.trend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:10px;padding:4px}.trend .chip{flex:none;min-height:44px;background:var(--card)}.trend::-webkit-scrollbar{display:none}
 
 /* carousel */
 .row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
@@ -297,13 +288,11 @@ textarea.fin{min-height:90px;resize:vertical}
 .sample{font-size:13px;color:var(--mut);margin-top:10px}
 
 /* footer */
-footer{background:var(--soft);color:var(--mut);border-top:1px solid var(--line);padding-block:44px 28px}
-.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}
-footer h3{color:var(--ink);font-size:16px;margin-bottom:10px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer{background:var(--soft);color:var(--mut);border-top:1px solid var(--line);padding-block:16px 72px}
+.flinks{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px}.flinks a{display:inline-flex;align-items:center;min-height:44px}
 footer a{color:var(--mut);text-decoration:none}
 footer a:hover{color:var(--teal);text-decoration:underline}
-.fbot{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fbot{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -330,13 +319,7 @@ footer a:hover{color:var(--teal);text-decoration:underline}
 <main id="v"></main>
 <footer>
  <div class="w">
-  <div class="fcols">
-   <div><h3>Jobseekers</h3><ul><li><a href="#jobs">Search jobs</a></li><li><a href="#register">Register with ADEM</a></li><li><a href="#lost-job">I lost my job</a></li><li><a href="#who">My profile</a></li><li><a href="#my-adem">My ADEM</a></li><li><a href="#saved">Saved jobs</a></li></ul></div>
-   <div><h3>Training</h3><ul><li><a href="#training">All courses</a></li><li><a href="#training">Language courses</a></li><li><a href="#training">Free courses</a></li></ul></div>
-   <div><h3>Employers</h3><ul><li><a href="#post-job">Post a job</a></li><li><a href="#employers">Hiring support</a></li><li><a href="#advice">Job days</a></li></ul></div>
-   <div><h3>Advice</h3><ul><li><a href="#glossary">Plain-language glossary</a></li><li><a href="#advice">What happens after I register</a></li><li><a href="#advice">Leave while registered</a></li></ul></div>
-   <div><h3>Official websites</h3><ul><li><a href="https://adem.public.lu/en.html">adem.public.lu</a></li><li><a href="https://guichet.public.lu/en.html">guichet.public.lu</a></li><li><a href="https://www.reed.co.uk/">Layout inspiration: reed.co.uk</a></li></ul></div>
-  </div>
+  <nav class="flinks" aria-label="Footer"><a href="#jobs" data-k="nJobs">Jobs</a><a href="#training" data-k="nTrain">Training</a><a href="#advice" data-k="nAdvice">Advice</a><a href="#employers" data-k="nEmp">For employers</a><a href="https://adem.public.lu/en.html">adem.public.lu</a><a href="https://guichet.public.lu/en.html">guichet.public.lu</a><a href="https://www.reed.co.uk/">Layout inspiration: reed.co.uk</a></nav>
   <div class="fbot"><span>© 2026 Mai Omarine. Unofficial concept, not affiliated with ADEM.</span><span>FR · DE · EN · LU</span></div>
  </div>
 </footer>
@@ -368,19 +351,19 @@ const ic=(n,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${I[n]}</svg>`;
 
 /* ---------- language (navigation chrome in 4 languages; draft LB/DE, needs native check) ---------- */
 const T={
- en:{prof:'My profile',lostH:"Lost your job? Here's what to do next",lostP:'Follow these 4 steps in order. Try to do steps 1 and 2 in your first week.',news:'Latest news',readMore:'Read more',gloss:'Words you will hear at ADEM',backTo:'Back to',home:'Home',tagl:'Jobs and help in Luxembourg',tLostS:'What to do this week, step by step.',tReg:'Register with ADEM',tRegS:'A checklist of what to bring and what happens next.',tMy:'I am registered',tMyS:'Your CV, leave requests and training in My ADEM.',tHire:'I am hiring',tHireS:'Post a job and meet candidates.',bSec:'By sector',bReg:'By region',bLg:'By language',bHrs:'By hours',cSub:'From ADEM and partners, picked for the jobs people search for most.',allC:'See all courses',ctaH:'Book your appointment online',ctaP:'Pick a time with a counsellor in the agency closest to you, instead of calling the contact centre.',ctaB:'Register and book',int:'I am interested',added:'Added to my plan',distTown:'This town only',distNear:'+ nearby towns',allLux:'All of Luxembourg',anyIn:'Whole region',nJobs:'Jobs',nTrain:'Training',nLost:'I lost my job',lostLong:'I lost my job',nAdvice:'Advice',nEmp:'For employers',saved:'Saved',signin:'Sign in',register:'Register',
+ en:{prof:'My profile',lostH:"Lost your job? Here's what to do next",lostP:'Follow these 4 steps in order. Try to do steps 1 and 2 in your first week.',news:'Latest news',readMore:'Read more',gloss:'Words you will hear at ADEM',backTo:'Back to',home:'Home',tagl:'Jobs and help in Luxembourg',tLostS:'What to do this week, step by step.',tFind:'Find a job',tReg:'Register with ADEM',tRegS:'A checklist of what to bring and what happens next.',tMy:'I am registered',tMyS:'Your CV, leave requests and training in My ADEM.',tHire:'I am hiring',tHireS:'Post a job and meet candidates.',bSec:'By sector',bReg:'By region',bLg:'By language',bHrs:'By hours',cSub:'From ADEM and partners, picked for the jobs people search for most.',allC:'See all courses',ctaH:'Book your appointment online',ctaP:'Pick a time with a counsellor in the agency closest to you, instead of calling the contact centre.',ctaB:'Register and book',int:'I am interested',added:'Added to my plan',distTown:'This town only',distNear:'+ nearby towns',allLux:'All of Luxembourg',anyIn:'Whole region',nJobs:'Jobs',nTrain:'Training',nLost:'I lost my job',lostLong:'I lost my job',nAdvice:'Advice',nEmp:'For employers',saved:'Saved',signin:'Sign in',register:'Register',
   h1:'Find work in Luxembourg',sub:'Jobs, training and help from ADEM, in one place and in plain language.',what:'What',where:'Where',dist:'Distance',
   whatPh:'Job title, skill or company',search:'Search {n} jobs',trend:'Trending',tasks:'Where do you want to start?',browse:'Browse jobs',
   courses:'Training that gets you hired',events:'Job days and events',advice:'Plain-language advice'},
- fr:{prof:'Mon profil',lostH:'Vous avez perdu votre emploi ? Voici la marche à suivre',lostP:"Suivez ces 4 étapes dans l'ordre. Essayez de faire les étapes 1 et 2 dès la première semaine.",news:'Actualités',readMore:'Lire la suite',gloss:"Les mots de l'ADEM",backTo:'Retour à',home:'Accueil',tagl:"Emploi et aide au Luxembourg",tLostS:"Ce qu'il faut faire cette semaine, étape par étape.",tReg:"S'inscrire à l'ADEM",tRegS:'Les documents à apporter et la suite.',tMy:'Je suis inscrit(e)',tMyS:'Votre CV, vos congés et vos formations dans My ADEM.',tHire:'Je recrute',tHireS:'Publiez une offre et rencontrez des candidats.',bSec:'Par secteur',bReg:'Par région',bLg:'Par langue',bHrs:'Par horaire',cSub:"De l'ADEM et de ses partenaires, choisies pour les métiers les plus recherchés.",allC:'Toutes les formations',ctaH:'Prenez rendez-vous en ligne',ctaP:"Choisissez un créneau avec un conseiller dans l'agence la plus proche, sans appeler le contact center.",ctaB:"S'inscrire et réserver",int:"Ça m'intéresse",added:'Ajouté à mon plan',distTown:'Cette commune',distNear:'+ communes voisines',allLux:'Tout le Luxembourg',anyIn:'Toute la région',nJobs:'Emplois',nTrain:'Formations',nLost:'Emploi perdu',lostLong:"J'ai perdu mon emploi",nAdvice:'Conseils',nEmp:'Employeurs',saved:'Favoris',signin:'Se connecter',register:"S'inscrire",
+ fr:{prof:'Mon profil',lostH:'Vous avez perdu votre emploi ? Voici la marche à suivre',lostP:"Suivez ces 4 étapes dans l'ordre. Essayez de faire les étapes 1 et 2 dès la première semaine.",news:'Actualités',readMore:'Lire la suite',gloss:"Les mots de l'ADEM",backTo:'Retour à',home:'Accueil',tagl:"Emploi et aide au Luxembourg",tLostS:"Ce qu'il faut faire cette semaine, étape par étape.",tFind:'Trouver un emploi',tReg:"S'inscrire à l'ADEM",tRegS:'Les documents à apporter et la suite.',tMy:'Je suis inscrit(e)',tMyS:'Votre CV, vos congés et vos formations dans My ADEM.',tHire:'Je recrute',tHireS:'Publiez une offre et rencontrez des candidats.',bSec:'Par secteur',bReg:'Par région',bLg:'Par langue',bHrs:'Par horaire',cSub:"De l'ADEM et de ses partenaires, choisies pour les métiers les plus recherchés.",allC:'Toutes les formations',ctaH:'Prenez rendez-vous en ligne',ctaP:"Choisissez un créneau avec un conseiller dans l'agence la plus proche, sans appeler le contact center.",ctaB:"S'inscrire et réserver",int:"Ça m'intéresse",added:'Ajouté à mon plan',distTown:'Cette commune',distNear:'+ communes voisines',allLux:'Tout le Luxembourg',anyIn:'Toute la région',nJobs:'Emplois',nTrain:'Formations',nLost:'Emploi perdu',lostLong:"J'ai perdu mon emploi",nAdvice:'Conseils',nEmp:'Employeurs',saved:'Favoris',signin:'Se connecter',register:"S'inscrire",
   h1:'Trouvez un emploi au Luxembourg',sub:"Emplois, formations et aide de l'ADEM, au même endroit et en langage simple.",what:'Quoi',where:'Où',dist:'Distance',
   whatPh:'Métier, compétence ou entreprise',search:'Rechercher {n} offres',trend:'Tendances',tasks:'Par où voulez-vous commencer ?',browse:'Parcourir les offres',
   courses:'Des formations qui mènent à un emploi',events:'Job days et événements',advice:'Conseils en langage simple'},
- de:{prof:'Mein Profil',lostH:'Arbeit verloren? So geht es jetzt weiter',lostP:'Gehen Sie diese 4 Schritte der Reihe nach. Versuchen Sie, Schritt 1 und 2 in der ersten Woche zu erledigen.',news:'Aktuelles',readMore:'Weiterlesen',gloss:'Begriffe bei der ADEM',backTo:'Zurück zu',home:'Startseite',tagl:'Arbeit und Hilfe in Luxemburg',tLostS:'Was diese Woche zu tun ist, Schritt für Schritt.',tReg:'Bei der ADEM anmelden',tRegS:'Was Sie mitbringen und was danach passiert.',tMy:'Ich bin schon angemeldet',tMyS:'Lebenslauf, Urlaub und Weiterbildung in My ADEM.',tHire:'Ich stelle ein',tHireS:'Stelle veröffentlichen und Kandidaten treffen.',bSec:'Nach Branche',bReg:'Nach Region',bLg:'Nach Sprache',bHrs:'Nach Arbeitszeit',cSub:'Von der ADEM und Partnern, passend zu den meistgesuchten Jobs.',allC:'Alle Kurse',ctaH:'Termin online buchen',ctaP:'Wählen Sie einen Termin bei einem Berater in der nächsten Agentur, statt das Contact Center anzurufen.',ctaB:'Anmelden und buchen',int:'Interessiert mich',added:'In meinem Plan',distTown:'Nur dieser Ort',distNear:'+ Nachbarorte',allLux:'Ganz Luxemburg',anyIn:'Ganze Region',nJobs:'Jobs',nTrain:'Weiterbildung',nLost:'Arbeit verloren',lostLong:'Ich habe meine Arbeit verloren',nAdvice:'Ratgeber',nEmp:'Für Arbeitgeber',saved:'Gemerkt',signin:'Anmelden',register:'Registrieren',
+ de:{prof:'Mein Profil',lostH:'Arbeit verloren? So geht es jetzt weiter',lostP:'Gehen Sie diese 4 Schritte der Reihe nach. Versuchen Sie, Schritt 1 und 2 in der ersten Woche zu erledigen.',news:'Aktuelles',readMore:'Weiterlesen',gloss:'Begriffe bei der ADEM',backTo:'Zurück zu',home:'Startseite',tagl:'Arbeit und Hilfe in Luxemburg',tLostS:'Was diese Woche zu tun ist, Schritt für Schritt.',tFind:'Einen Job finden',tReg:'Bei der ADEM anmelden',tRegS:'Was Sie mitbringen und was danach passiert.',tMy:'Ich bin schon angemeldet',tMyS:'Lebenslauf, Urlaub und Weiterbildung in My ADEM.',tHire:'Ich stelle ein',tHireS:'Stelle veröffentlichen und Kandidaten treffen.',bSec:'Nach Branche',bReg:'Nach Region',bLg:'Nach Sprache',bHrs:'Nach Arbeitszeit',cSub:'Von der ADEM und Partnern, passend zu den meistgesuchten Jobs.',allC:'Alle Kurse',ctaH:'Termin online buchen',ctaP:'Wählen Sie einen Termin bei einem Berater in der nächsten Agentur, statt das Contact Center anzurufen.',ctaB:'Anmelden und buchen',int:'Interessiert mich',added:'In meinem Plan',distTown:'Nur dieser Ort',distNear:'+ Nachbarorte',allLux:'Ganz Luxemburg',anyIn:'Ganze Region',nJobs:'Jobs',nTrain:'Weiterbildung',nLost:'Arbeit verloren',lostLong:'Ich habe meine Arbeit verloren',nAdvice:'Ratgeber',nEmp:'Für Arbeitgeber',saved:'Gemerkt',signin:'Anmelden',register:'Registrieren',
   h1:'Arbeit in Luxemburg finden',sub:'Jobs, Weiterbildung und Hilfe der ADEM, an einem Ort und in einfacher Sprache.',what:'Was',where:'Wo',dist:'Umkreis',
   whatPh:'Beruf, Fähigkeit oder Firma',search:'{n} Jobs suchen',trend:'Gefragt',tasks:'Womit möchten Sie anfangen?',browse:'Jobs durchsuchen',
   courses:'Weiterbildung, die zum Job führt',events:'Jobdays und Veranstaltungen',advice:'Rat in einfacher Sprache'},
- lb:{prof:'Mäi Profil',lostH:'Är Aarbecht verluer? Esou geet et elo weider',lostP:'Maacht dës 4 Schrëtt der Rei no. Probéiert, Schrëtt 1 an 2 an der éischter Woch ze maachen.',news:'Neiegkeeten',readMore:'Méi liesen',gloss:'Wierder, déi Dir bei der ADEM héiert',backTo:'Zréck op',home:'Startsäit',tLostS:'Wat Dir dës Woch maache musst, Schrëtt fir Schrëtt.',tReg:'Bei der ADEM aschreiwen',tRegS:'Wat Dir matbrénge musst, a wat duerno geschitt.',tMy:'Ech si schonn ageschriwwen',tMyS:'Äre CV, Äre Congé an Är Formatiounen am My ADEM.',tHire:'Ech sichen Personal',tHireS:'Eng Aarbechtsplaz publizéieren a Kandidate kennenléieren.',bSec:'No Secteur',bReg:'No Regioun',bLg:'No Sprooch',bHrs:'No Stonnen',cSub:'Vun der ADEM an hire Partner, fir déi Aarbechtsplazen, déi am meeschte gesicht ginn.',allC:'All Formatiounen',ctaH:'Rendez-vous online huelen',ctaP:'Sicht Iech en Termin mat engem Beroder an der Agence, déi am noosten ass, amplaz den Contact Center unzeruffen.',ctaB:'Aschreiwen an Termin huelen',int:'Ech sinn interesséiert',added:'A mengem Plang',distTown:'Nëmmen dës Gemeng',distNear:'+ Nopeschgemengen',allLux:'Ganz Lëtzebuerg',anyIn:'Ganz Regioun',tagl:'Aarbecht an Hëllef zu Lëtzebuerg',nJobs:'Jobs',nTrain:'Formatiounen',nLost:'Aarbecht verluer',nAdvice:'Rotschléi',nEmp:'Fir Patronen',lostLong:"Ech hu meng Aarbecht verluer",saved:'Gespäichert',signin:'Aloggen',register:'Aschreiwen',
+ lb:{prof:'Mäi Profil',lostH:'Är Aarbecht verluer? Esou geet et elo weider',lostP:'Maacht dës 4 Schrëtt der Rei no. Probéiert, Schrëtt 1 an 2 an der éischter Woch ze maachen.',news:'Neiegkeeten',readMore:'Méi liesen',gloss:'Wierder, déi Dir bei der ADEM héiert',backTo:'Zréck op',home:'Startsäit',tLostS:'Wat Dir dës Woch maache musst, Schrëtt fir Schrëtt.',tFind:'Eng Aarbecht fannen',tReg:'Bei der ADEM aschreiwen',tRegS:'Wat Dir matbrénge musst, a wat duerno geschitt.',tMy:'Ech si schonn ageschriwwen',tMyS:'Äre CV, Äre Congé an Är Formatiounen am My ADEM.',tHire:'Ech sichen Personal',tHireS:'Eng Aarbechtsplaz publizéieren a Kandidate kennenléieren.',bSec:'No Secteur',bReg:'No Regioun',bLg:'No Sprooch',bHrs:'No Stonnen',cSub:'Vun der ADEM an hire Partner, fir déi Aarbechtsplazen, déi am meeschte gesicht ginn.',allC:'All Formatiounen',ctaH:'Rendez-vous online huelen',ctaP:'Sicht Iech en Termin mat engem Beroder an der Agence, déi am noosten ass, amplaz den Contact Center unzeruffen.',ctaB:'Aschreiwen an Termin huelen',int:'Ech sinn interesséiert',added:'A mengem Plang',distTown:'Nëmmen dës Gemeng',distNear:'+ Nopeschgemengen',allLux:'Ganz Lëtzebuerg',anyIn:'Ganz Regioun',tagl:'Aarbecht an Hëllef zu Lëtzebuerg',nJobs:'Jobs',nTrain:'Formatiounen',nLost:'Aarbecht verluer',nAdvice:'Rotschléi',nEmp:'Fir Patronen',lostLong:"Ech hu meng Aarbecht verluer",saved:'Gespäichert',signin:'Aloggen',register:'Aschreiwen',
   h1:'Fann eng Aarbecht zu Lëtzebuerg',sub:"Aarbecht, Formatiounen an Hëllef vun der ADEM, alles op enger Plaz an an einfacher Sprooch.",what:'Wat',where:'Wou',dist:'Distanz',
   whatPh:'Beruff, Kompetenz oder Firma',search:'{n} Aarbechtsplaze sichen',trend:'Gefrot',tasks:'Wou wëllt Dir ufänken?',browse:'Aarbechtsplaze kucken',
   courses:'Formatiounen, déi zu enger Aarbecht féieren',events:'Jobdays an Evenementer',advice:'Rotschléi an einfacher Sprooch'}};
@@ -473,67 +456,25 @@ function jobCard(j){
 
 /* ---------- views ---------- */
 const V={};
-V.home=()=>{
- const tr=[['English is enough','lg','English'],['Part-time','hrs','Part-time'],['IT and digital','sec','IT and digital'],['Logistics','sec','Logistics and transport'],['Health and care','sec','Health and care'],['Hospitality','sec','Hospitality'],['Posted early for registered','early',1],['Luxembourg City','where','Luxembourg City']];
- return `
-<section class="hero band"><div class="w hgrid">
- <div>
-  <h1>${t('h1')}</h1><p class="sub">${t('sub')}</p>
-  <form class="sbox" id="hs" role="search">
-   <label class="qw">${t('what')}<input id="hq" type="search" placeholder="${t('whatPh')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-s"><div class="sug" id="hq-s" role="listbox"></div></label>
-   <label>${t('where')}<select id="hw">${whereOpts('')}</select></label>
-   <button class="btn go" id="hgo">${t('search').replace('{n}',J.length)}</button>
-  </form>
-  <h2 class="nhead" style="margin:36px 0 0">${t('trend')}</h2><div class="chips" style="margin-top:14px">${tr.map((c,i)=>`<button class="chip" data-tr="${i}">${c[0]}</button>`).join('')}</div>
- </div>
- <section class="news" aria-roledescription="carousel" aria-label="${t('news')}">
-  <h2 class="nhead">${t('news')}</h2>
+V.home=()=>`
+<section class="hero start"><div class="w">
+ <h1>${t('tasks')}</h1><p class="sub">${t('tagl')}</p>
+ <ol class="doors">
+  <li><a class="door" href="#lost-job"><span class="n">1</span><span class="tx"><b>${t('lostLong')}</b><small>${t('tLostS')}</small></span>${ic('arrow')}</a></li>
+  <li class="door find"><a href="#jobs" data-all><span class="n">2</span><span class="tx"><b>${t('tFind')}</b></span>${ic('arrow')}</a>
+   <form id="hs" role="search"><div class="qw"><input id="hq" type="search" aria-label="${t('whatPh')}" placeholder="${t('whatPh')}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hq-s"><div class="sug" id="hq-s" role="listbox"></div></div>
+   <button class="btn" aria-label="${t('tFind')}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form></li>
+  <li><a class="door" href="#my-adem"><span class="n">3</span><span class="tx"><b>${t('tMy')}</b><small>${t('tMyS')}</small></span>${ic('arrow')}</a></li>
+ </ol>
+ <div class="also"><a href="#register">${t('tReg')}</a><a href="#employers">${t('tHire')}</a></div>
+</div></section>`;
+
+const TREND=[['English is enough','lg','English'],['Part-time','hrs','Part-time'],['IT and digital','sec','IT and digital'],['Logistics','sec','Logistics and transport'],['Health and care','sec','Health and care'],['Hospitality','sec','Hospitality'],['Posted early for registered','early',1],['Luxembourg City','where','Luxembourg City']];
+const newsBox=()=>`<section class="news narrow" style="margin-top:36px" aria-roledescription="carousel" aria-label="${t('news')}">
+  <h2 style="margin-bottom:16px">${t('news')}</h2>
   <div class="nv" id="nv" tabindex="0">${NEWS.map(newsSlide).join('')}</div>
   <div class="nctl"><button id="np" aria-label="Previous news">${ic('left')}</button><div class="dots">${NEWS.map((_,i)=>`<button data-nd="${i}" aria-label="News ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><button id="nn" aria-label="Next news">${ic('arrow')}</button></div>
- </section>
-</div></section>
-
-<section class="band"><div class="w">
- <h2>${t('tasks')}</h2>
- <div class="tasks">
-  <a class="task" href="#register"><div class="ic">${ic('list')}</div><b>${t('tReg')}</b><span>${t('tRegS')}</span></a>
-  <a class="task" href="#my-adem"><div class="ic">${ic('user')}</div><b>${t('tMy')}</b><span>${t('tMyS')}</span></a>
-  <a class="task" href="#employers"><div class="ic">${ic('brief')}</div><b>${t('tHire')}</b><span>${t('tHireS')}</span></a>
-  <a class="task" href="#lost-job"><div class="ic">${ic('life')}</div><b>${t('lostLong')}</b><span>${t('tLostS')}</span></a>
- </div>
-</div></section>
-
-<section class="band soft"><div class="w">
- <h2>${t('browse')}</h2>
- <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-bt="sec">${t('bSec')}</button><button role="tab" aria-selected="false" data-bt="reg">${t('bReg')}</button><button role="tab" aria-selected="false" data-bt="lg">${t('bLg')}</button><button role="tab" aria-selected="false" data-bt="hrs">${t('bHrs')}</button></div>
- <div id="bp">${browse('sec')}</div>
- <p class="sample">Sample data: ${J.length} made-up jobs.</p>
-</div></section>
-
-<section class="band"><div class="w">
- <div class="row"><div><h2>${t('courses')}</h2><p class="mut" style="margin-top:6px">${t('cSub')}</p></div>
- <div class="arrows"><button id="cp" aria-label="Previous courses">${ic('left')}</button><button id="cn" aria-label="Next courses">${ic('arrow')}</button></div></div>
- <div class="car" id="car">${C.map(courseCard).join('')}</div>
- <a href="#training" style="font-weight:800">${t('allC')}</a>
-</div></section>
-
-<section class="band soft"><div class="w split">
- <div><h2>${t('events')}</h2>
-  <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div>
-  <p class="sample">Event names from adem.public.lu. Dates and places are on the official site.</p></div>
- <div><h2>${t('advice')}</h2>
-  <div class="list">${ADV.map(a=>`<a class="item" href="#${a[3]==='glossary'||a[3]==='rights'?a[3]:'advice'}"><div class="ic">${ic(a[0])}</div><div><b>${a[1]}</b><small>${a[2]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>
-</div></section>
-
-<section class="cta band"><div class="w"><div><h2>${t('ctaH')}</h2><p>${t('ctaP')}</p></div>
- <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#register">${t('ctaB')}</a><a class="btn ghost" href="#my-adem">${t('tMy')}</a></div></div></section>`};
-
-function browse(k){
- const cnt=(f,v)=>J.filter(j=>f(j,v)).length;
- if(k==='reg')return `<div class="groups">${Object.entries(REG).map(([r,ts])=>`<div class="grp"><h3>${r}</h3><div class="links"><a href="#jobs" data-go="reg" data-v="${r}"><b>All of the ${r.toLowerCase()}</b><span>${cnt(j=>j.reg===r)}</span></a>${ts.map(x=>`<a href="#jobs" data-go="where" data-v="${x}">${x}<span>${cnt(j=>j.town===x)}</span></a>`).join('')}</div></div>`).join('')}</div>`;
- const vals=k==='sec'?SECT:k==='lg'?['English','French','German','Luxembourgish','Portuguese']:['Full-time','Part-time'];
- const f=k==='lg'?(j,v)=>j.lg.includes(v):(j,v)=>j[k]===v;
- return `<div class="links">${vals.map(v=>`<a href="#jobs" data-go="${k}" data-v="${v}">${k==='lg'?'Speaks '+v:v}<span>${cnt(f,v)}</span></a>`).join('')}</div>`}
+ </section>`;
 
 function courseCard(c){
  const on=interest.has(c.id);
@@ -549,7 +490,8 @@ V.jobs=()=>{
 <section class="sbar"><div class="w"><form id="rs" role="search">
  <div class="qw"><input id="rq" type="search" aria-label="${t('what')}" placeholder="${t('whatPh')}" value="${esc(F.q)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rq-s"><div class="sug" id="rq-s" role="listbox"></div></div>
  <select id="rw" aria-label="${t('where')}">${whereOpts(F.where)}</select>
- <button class="btn">Search</button></form></div></section>
+ <button class="btn">Search</button></form>
+ <div class="chips trend" role="group" aria-label="${t('trend')}">${TREND.map((c,i)=>`<button class="chip" data-tr="${i}">${c[0]}</button>`).join('')}</div></div></section>
 <div class="w res">
  <aside class="fl" id="fl" aria-label="Filters">
   <fieldset><legend>Early access</legend><label><input type="checkbox" id="fe"${F.early?' checked':''}>Only for registered jobseekers, first 7 days<span>${J.filter(j=>j.early).length}</span></label></fieldset>
@@ -645,7 +587,8 @@ V.advice=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / 
   <div class="box"><h3>Words you will hear at ADEM</h3>${glossary()}<p style="margin-top:12px"><a href="#glossary" style="font-weight:700">See all words</a></p></div>
  </div>
  <h2 style="margin-top:36px">${t('events')}</h2>
- <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div></div>`;
+ <div class="list">${EV.map(e=>`<a class="item" href="https://adem.public.lu/en.html"><div class="ic">${ic('cal')}</div><div><b>${e[0]}</b><small>${e[1]}</small></div>${ic('arrow')}</a>`).join('')}</div>
+ ${newsBox()}</div>`;
 
 V.employers=()=>`<div class="w page"><div class="crumb"><a href="#home">Home</a> / For employers</div>
  <div class="lay"><div><h1 style="font-size:clamp(28px,4vw,42px)">Hire through ADEM</h1>
@@ -1107,13 +1050,8 @@ window.addEventListener('hashchange',e=>{let old='home';try{old=new URL(e.oldURL
 
 document.addEventListener('submit',e=>{
  e.preventDefault();hideSug();
- if(e.target.id==='hs'){resetF();F.q=$('#hq').value;F.where=$('#hw').value;go('jobs')}
+ if(e.target.id==='hs'){resetF();F.q=$('#hq').value;go('jobs')}
  if(e.target.id==='rs'){F.q=$('#rq').value;F.where=$('#rw').value;render()}
-});
-document.addEventListener('input',e=>{
- if(e.target.id==='hq'||e.target.id==='hw'){
-  const keep={...F};F.q=$('#hq').value;F.where=$('#hw').value;F.dist='10';
-  const n=J.filter(match).length;$('#hgo').textContent=t('search').replace('{n}',n);Object.assign(F,{q:keep.q,where:keep.where,dist:keep.dist})}
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='langsel'){lang=e.target.value;store.set('lang2',lang);chrome();render();return}
@@ -1138,11 +1076,9 @@ document.addEventListener('click',e=>{
  if(d.save){e.preventDefault();const id=+d.save;saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);toast(saved.has(id)?'Job saved':'Removed from saved jobs');render()}
  if(d.int){const id=+d.int;interest.has(id)?interest.delete(id):interest.add(id);store.set('int',[...interest]);const on=interest.has(id);
   document.querySelectorAll(`[data-int="${id}"]`).forEach(x=>{x.textContent=on?t('added'):t('int');x.classList.toggle('ghost',on);x.setAttribute('aria-pressed',on)});toast(on?'Saved in My training. Marc sees it too.':'Removed from My training');const mc=$('#mytc');if(mc)mc.textContent=`${interest.size} ${interest.size===1?'course':'courses'} saved and sent to Marc`;if(b.closest('#mytlist'))render()}
- if(d.tr){const c=[['lg','English'],['hrs','Part-time'],['sec','IT and digital'],['sec','Logistics and transport'],['sec','Health and care'],['sec','Hospitality'],['early',1],['where','Luxembourg City']][d.tr];resetF();
+ if(d.tr){const c=TREND[d.tr].slice(1);resetF();
   if(c[0]==='early')F.early=true;else if(c[0]==='where')F.where=c[1];else F[c[0]].add(c[1]);go('jobs')}
- if(d.go){e.preventDefault();resetF();if(d.go==='where')F.where=d.v;else F[d.go].add(d.v);go('jobs')}
- if(d.bt){document.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-selected',x===b));$('#bp').innerHTML=browse(d.bt)}
- if(b.id==='cn'||b.id==='cp'){const c=$('#car');c.scrollBy({left:(b.id==='cn'?1:-1)*c.clientWidth*.8,behavior:'smooth'})}
+ if('all' in d)resetF();
  if(b.id==='clr'||b.id==='clr2'){resetF();render()}
  if(b.id==='ft'){$('#fl').classList.toggle('open')}
  if(b.id==='alert')toast('Job alert created for this search (concept)');
@@ -1150,11 +1086,6 @@ document.addEventListener('click',e=>{
  if(d.tf){document.querySelectorAll('[data-tf]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const f={All:()=>1,Free:c=>/Free/.test(c.price),Online:c=>/Online|Hybrid/.test(c.fmt),Languages:c=>/French|Luxembourgish/.test(c.title),'ADEM workshops':c=>c.pv==='ADEM'}[d.tf];
   $('#tl').innerHTML=C.filter(f).map(courseCard).join('')}
-});
-document.addEventListener('keydown',e=>{
- const c=$('#car');if(!c||!c.contains(document.activeElement))return;
- if(e.key==='ArrowRight'){c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'})}
- if(e.key==='ArrowLeft'){c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'})}
 });
 /* ---------- live suggestions after 2 letters ---------- */
 const uniq=a=>[...new Set(a)];
@@ -1201,7 +1132,7 @@ chrome();render();
 #mo-back:hover{transform:translateY(-2px)}
 #mo-back:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #mo-back svg{flex:none}
-@media(max-width:600px){#mo-back{left:10px;bottom:10px;padding:8px 14px 8px 11px;min-height:44px;font-size:12px}#mo-back .mo-l{display:none}}
+@media(max-width:600px){footer{padding-bottom:12px}body{background:linear-gradient(var(--bg),var(--bg)) 0 0/100% 50% no-repeat var(--soft)}#mo-back{position:static;margin:0 16px 24px;box-shadow:none;padding:8px 14px 8px 11px;min-height:44px;font-size:12px}#mo-back .mo-l{display:none}}
 @media print{#mo-back{display:none}}
 </style>
 <a id="mo-back" href="../index.html#projects" aria-label="Back to Mai Omarine’s portfolio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span><span class="mo-l">Back to </span>portfolio</span></a>
