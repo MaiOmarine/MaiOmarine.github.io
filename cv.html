@@ -142,5 +142,6 @@ document.addEventListener("click",e=>{const a=e.target.closest("a[download]");if
  fetch(a.getAttribute("href")).then(r=>r.blob()).then(b=>dl.save({filename:a.getAttribute("download"),data:b})).catch(err=>{if(!err||err.code!=="declined")location.href=a.getAttribute("href")})});
 }
 </script>
+<script data-goatcounter="https://maiomarine.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

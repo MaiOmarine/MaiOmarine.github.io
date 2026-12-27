@@ -361,5 +361,6 @@ g.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-re
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const v=b.dataset.copy;
 const done=()=>{t.textContent='Email copied!';t.classList.add('on');b.classList.add('ok');clearTimeout(h);h=setTimeout(()=>{t.classList.remove('on');b.classList.remove('ok')},1800)};
 (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done).catch(()=>{const a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){}a.remove()})}));}</script>
+<script data-goatcounter="https://maiomarine.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
