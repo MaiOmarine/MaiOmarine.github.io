@@ -342,6 +342,8 @@ h1,h2,h3,.cyc .age,.cph .age,.stats b,.sm .n,.sfd{font-variant-numeric:lining-nu
 .hero .wrap{width:100%;box-sizing:border-box}.hero .rk{background:rgba(24,29,85,.78);color:#fbe3e8;border-color:#f2b8c0}@media(max-width:700px){.hero .hsh{background:linear-gradient(180deg,rgba(24,29,85,.45) 0%,rgba(24,29,85,.6) 40%,rgba(24,29,85,.92) 100%)}}
 @media(prefers-reduced-motion:reduce){.hero .hs{transition:none}}
 .hall{margin:26px 0 0;text-align:center}@media(min-width:900px){#hnews{grid-template-columns:repeat(6,1fr)}#hnews>.card{grid-column:span 2}#hnews>.card:nth-child(n+4){grid-column:span 3}}.pfb{display:none}@media(min-width:900px) and (hover:hover) and (pointer:fine){.pfb{display:block;background:#181d55;color:#f8d3d9;text-align:center;font-size:.85rem;padding:8px 12px;text-decoration:none;letter-spacing:.02em}.pfb:hover{color:#fff;text-decoration:underline}}.pfb:focus-visible{outline:3px solid #f8d3d9;outline-offset:-3px}header.top .logo{height:48px!important;box-sizing:border-box!important;padding:0 14px!important;align-items:center!important;justify-content:center!important;width:auto!important}header.top .logo img{height:32px!important}@media(max-width:600px){header.top .logo{height:46px!important;padding:0 12px!important}header.top .logo img{height:30px!important}}
+.sbt{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.sbt button{font:700 1.1rem/1.15 "Nunito Sans",sans-serif;min-height:56px;min-width:76px;padding:7px 14px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.sbt small{display:block;font-weight:600;font-size:.8rem;color:var(--muted)}.sbt button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.sbt button[aria-pressed="true"] small{color:inherit}.sbt button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sbh{margin:30px 0 4px!important}.sbg{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}.sbg>li{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:18px 20px}.sbg h3{margin:0;font-size:1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.sbg h3 .bd{font-family:"Nunito Sans",sans-serif;font-size:.78rem;letter-spacing:.02em}.sbg ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}.sbg ul li{border-left:5px solid var(--gold-d);padding:2px 0 2px 12px;line-height:1.4;overflow-wrap:anywhere}.sbg ul li.o{border-left-color:var(--violet)}.sbg ul small{display:block;color:var(--muted)}.sbg .no{margin:10px 0 0;color:var(--muted)}
 .cnb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 28px;background:#181d55;color:#fff;font-size:.85rem;line-height:1.4;text-align:center}.cnb span{padding:7px 12px}@media(max-width:430px){.hrt .gl,.hrt .mbn{width:auto;padding:0 12px}.hrt{gap:6px}header.top .logo{padding-left:10px;padding-right:10px}}
 @media(max-width:360px){#cp li span{overflow-wrap:anywhere}#difference .dg{grid-template-columns:minmax(0,1fr)}#difference .dc{padding-left:24px;padding-right:24px;overflow-wrap:break-word}#difference .dc h3{margin-right:64px}}
 </style>
@@ -360,6 +362,7 @@ h1,h2,h3,.cyc .age,.cph .age,.stats b,.sm .n,.sfd{font-variant-numeric:lining-nu
 <div class="mnb"><nav class="mnn" aria-label="Menu">
 <a href="#calendar" data-i="u1"></a>
 <a href="#cycles-all" data-i="n2"></a><div class="mns"><a href="#cycle-1" data-i="y1"></a><a href="#cycle-2" data-i="y2"></a><a href="#cycle-3" data-i="y3"></a><a href="#cycle-4" data-i="y4"></a></div>
+<a href="#subjects" data-i="sbn"></a>
 <a href="#news-all" data-i="n3"></a>
 <a href="#library" data-i="lbt"></a>
 <a href="#map" data-i="mpm"></a>
@@ -392,6 +395,7 @@ h1,h2,h3,.cyc .age,.cph .age,.stats b,.sm .n,.sfd{font-variant-numeric:lining-nu
     <article><a class="cc" href="#cycle-3"><div class="age">8–9</div><h3 data-i="y3"></h3><p data-i="z3"></p><span class="go" data-i="xmore"></span></a></article>
     <article><a class="cc" href="#cycle-4"><div class="age">10–11</div><h3 data-i="y4"></h3><p data-i="z4"></p><span class="go" data-i="xmore"></span></a></article>
   </div>
+  <p class="hall"><a class="btn ghost" href="#subjects" data-i="sbc"></a></p>
 </section>
 </div>
 <section class="dif" id="difference"><div class="wrap">
@@ -450,7 +454,7 @@ h1,h2,h3,.cyc .age,.cph .age,.stats b,.sm .n,.sfd{font-variant-numeric:lining-nu
 <a class="sfr" href="mailto:comite@luxe-gasp.edumail.lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><span data-i="cp2"></span></a>
 <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=17+rue+Verdi+L-2664+Luxembourg" target="_blank" rel="noopener" data-i="mp"></a></div>
 <div><h3 data-i="ql"></h3><div class="sfq">
-<a href="#calendar" data-i="u1"></a><a href="#cycles-all" data-i="n2"></a><a href="#news-all" data-i="n3"></a><a href="#library" data-i="lbh"></a><a href="#map" data-i="mpm"></a><a href="#foyer" data-i="a4"></a>
+<a href="#calendar" data-i="u1"></a><a href="#cycles-all" data-i="n2"></a><a href="#subjects" data-i="sbn"></a><a href="#news-all" data-i="n3"></a><a href="#library" data-i="lbh"></a><a href="#map" data-i="mpm"></a><a href="#foyer" data-i="a4"></a>
 <a href="#portal" id="sfp" data-i="u3"></a><a href="#committee" data-i="a1"></a><a href="#visit" data-i="c2"></a><a class="gdl" href="school-guide-en.pdf" target="_blank" rel="noopener" data-i="gds"></a>
 <a href="#contact" data-q data-i="cta"></a></div></div>
 </div><p class="sfn" data-i="note"></p></div></footer>
@@ -538,7 +542,7 @@ document.querySelectorAll(".lm button").forEach(function(b){b.addEventListener("
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){setFilter(b.dataset.f)})});
 var n=(navigator.language||"en").slice(0,2);
 setLang(T[n]?n:"en");setFilter("all");
-function goHome(){if(typeof CUR!=="undefined"&&(CUR||CAL||ALL||NWP||FYP||CMP||VSP))location.hash="top"}
+function goHome(){if(typeof CUR!=="undefined"&&(CUR||CAL||ALL||NWP||FYP||CMP||VSP||SBP))location.hash="top"}
 var pt=document.getElementById("portal"),plf,pd,pe,pm,pso,pin=false;
 function pTab(t){document.querySelectorAll("#pd [data-v]").forEach(function(v){v.hidden=v.dataset.v!==t});document.querySelectorAll("#pd [data-p]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===t)})}
 function pInit(){
@@ -568,24 +572,58 @@ function renderCy(n){
   var bs=d.b.map(function(b){return '<div class="bc"><b>'+b[0]+(b[3]?" · "+t.xtr:"")+'</b><p>'+b[1]+', '+b[2]+' Luxembourg</p><a class="btn" target="_blank" rel="noopener" href="'+m+encodeURIComponent(b[1]+" "+b[2]+" Luxembourg")+'">'+t.xmap+'</a></div>'}).join("");
   var ts=d.t.map(function(x){return '<li><b>'+t.xcl+' '+x[0]+'</b><span>'+x[1]+'</span></li>'}).join("");
   document.getElementById("cpb").innerHTML='<a class="back" href="#cycles">← '+t.xback+'</a><div class="cph" style="--ac:'+d.c+'"><div class="age">'+d.a+'</div><h1>'+t["y"+n]+'</h1><p>'+t["z"+n]+'</p></div>'
-   +'<div class="cpb"><h2>'+t.xw+'</h2><div class="cg">'+bs+'</div>'
+   +'<div class="cpb"><h2>'+t.sbn+'</h2><p>'+SBT[document.documentElement.lang].sub+'</p><a class="btn" href="#subjects-'+n+'">'+t.sbn+' →</a><h2>'+t.xw+'</h2><div class="cg">'+bs+'</div>'
    +'<h2>'+t.xt+'</h2><ul class="tl">'+ts+'</ul><p class="sx">'+t.xts+'</p>'
    +'<h2>'+t.xi+'</h2><div class="cg"><div class="bc"><b>'+t.xcm+'</b><p><a href="mailto:comite@luxe-gasp.edumail.lu">comite@luxe-gasp.edumail.lu</a></p></div><div class="bc"><b>'+t.xcn+'</b><p><a href="tel:+35247966580">+352 4796 6580</a></p></div><div class="bc"><b>'+t.xed+'</b><p><a href="mailto:enseignement@vdl.lu">enseignement@vdl.lu</a><br><a href="tel:+35247962955">+352 4796 2955</a><br>20, rue du Commerce, L-1351 Luxembourg</p><p class="sx">'+t.xhrs+'</p></div></div>'
    +'<p class="sx">'+t.xsrc+' <a href="https://www.vdl.lu/fr/vivre/education-et-formations/scolariser-ses-enfants/ecoles-de-la-ville/ecole-gasperich" target="_blank" rel="noopener">vdl.lu</a></p></div>';
 }
-var CAL=false,ALL=false,NWP=false,FYP=false,CMP=false,VSP=false,_sl=setLang;setLang=function(l){_sl(l);if(CAL)renderCal();else if(ALL)renderAll();else if(NWP)renderNews();else if(FYP)renderFoyer();else if(CMP)renderCommittee();else if(CUR)renderCy(CUR);renderCalMenu();renderCyMenu();renderNwMenu()};
+var CAL=false,ALL=false,NWP=false,FYP=false,CMP=false,VSP=false,_sl=setLang;setLang=function(l){_sl(l);if(CAL)renderCal();else if(ALL)renderAll();else if(NWP)renderNews();else if(FYP)renderFoyer();else if(CMP)renderCommittee();else if(SBP)renderSubjects();else if(CUR)renderCy(CUR);renderCalMenu();renderCyMenu();renderNwMenu()};
+/* subjects and books: titles from the ministry's 2026/27 catalogue; "+" = series outside it */
+var SBT={
+en:{nav:"Subjects and books",sub:"See which subjects your child has each year, and the books that go with them.",cta:"Subjects and books by year",pick:"Choose a year",age:"age",yr:"Cycle",nw:"New this year",no:"No book listed for this subject.",play:"Learning through play, no school book.",own:"Example, not on the ministry’s list",c1:"In cycle 1 children learn through play in six areas. There are no school books, but these two are for sharing.",note:"Subjects follow the national study plan. Titles come from the Education Ministry’s 2026/2027 catalogue. Teachers choose from it as a team, and may use other series if the school committee agrees.",smp:"Sample selection for this concept project. The books really used in class may differ, so ask your child’s teacher.",free:"School books are free of charge in public primary schools.",alp:"From September 2027, families can choose French or German as the language in which their child learns to read in cycle 2.",src:"See the ministry’s catalogue (PDF)",
+s:{de:"German",fr:"French",lu:"Luxembourgish",ma:"Mathematics",sc:"Discovering science",hi:"History",ge:"Geography",na:"Natural sciences",vi:"Life and society",ar:"Arts and music",sp:"Sport and health",d1:"Numbers and logical thinking",d2:"Language and Luxembourgish",d3:"Discovering the world",d4:"Movement and health",d5:"Creativity, art and music",d6:"Living together and values"}},
+fr:{nav:"Matières et livres",sub:"Découvrez les matières de votre enfant chaque année et les livres qui vont avec.",cta:"Matières et livres par année",pick:"Choisissez une année",age:"âge",yr:"Cycle",nw:"Nouveau cette année",no:"Pas de livre indiqué pour cette matière.",play:"Apprentissage par le jeu, sans manuel.",own:"Exemple, hors de la liste du ministère",c1:"Au cycle 1, les enfants apprennent par le jeu dans six domaines. Il n’y a pas de manuels, mais ces deux livres se partagent ensemble.",note:"Les matières suivent le plan d’études national. Les titres viennent du catalogue 2026/2027 du ministère de l’Éducation. Les enseignants y choisissent en équipe et peuvent utiliser d’autres collections avec l’accord du comité d’école.",smp:"Sélection d’exemple pour ce projet conceptuel. Les livres réellement utilisés en classe peuvent être différents : demandez à l’enseignant de votre enfant.",free:"Les manuels sont gratuits dans les écoles primaires publiques.",alp:"À partir de septembre 2027, les familles peuvent choisir le français ou l’allemand comme langue dans laquelle leur enfant apprend à lire au cycle 2.",src:"Voir le catalogue du ministère (PDF)",
+s:{de:"Allemand",fr:"Français",lu:"Luxembourgeois",ma:"Mathématiques",sc:"Éveil aux sciences",hi:"Histoire",ge:"Géographie",na:"Sciences naturelles",vi:"Vie et société",ar:"Arts et musique",sp:"Sport et santé",d1:"Nombres et raisonnement logique",d2:"Langage et luxembourgeois",d3:"Découverte du monde",d4:"Mouvement et santé",d5:"Créativité, art et musique",d6:"Vie en commun et valeurs"}},
+de:{nav:"Fächer und Bücher",sub:"Sehen Sie, welche Fächer Ihr Kind in jedem Jahr hat und welche Bücher dazugehören.",cta:"Fächer und Bücher nach Jahr",pick:"Jahr auswählen",age:"Alter",yr:"Zyklus",nw:"Neu in diesem Jahr",no:"Für dieses Fach ist kein Buch angegeben.",play:"Spielerisches Lernen, ohne Schulbuch.",own:"Beispiel, nicht in der Liste des Ministeriums",c1:"Im Zyklus 1 lernen die Kinder spielerisch in sechs Bereichen. Schulbücher gibt es nicht, aber diese beiden Bücher laden zum gemeinsamen Entdecken ein.",note:"Die Fächer folgen dem nationalen Lehrplan. Die Titel stammen aus dem Katalog 2026/2027 des Bildungsministeriums. Die Lehrkräfte wählen daraus im Team und dürfen mit Zustimmung des Schulkomitees auch andere Reihen nutzen.",smp:"Beispielauswahl für dieses Konzeptprojekt. Die tatsächlich verwendeten Bücher können abweichen, fragen Sie bitte die Lehrkraft Ihres Kindes.",free:"Schulbücher sind in öffentlichen Grundschulen kostenlos.",alp:"Ab September 2027 können Familien Französisch oder Deutsch als Sprache wählen, in der ihr Kind im Zyklus 2 lesen lernt.",src:"Zum Katalog des Ministeriums (PDF)",
+s:{de:"Deutsch",fr:"Französisch",lu:"Luxemburgisch",ma:"Mathematik",sc:"Sachunterricht",hi:"Geschichte",ge:"Geografie",na:"Naturwissenschaften",vi:"Leben und Gesellschaft",ar:"Kunst und Musik",sp:"Sport und Gesundheit",d1:"Zahlen und logisches Denken",d2:"Sprache und Luxemburgisch",d3:"Die Welt entdecken",d4:"Bewegung und Gesundheit",d5:"Kreativität, Kunst und Musik",d6:"Zusammenleben und Werte"}}};
+for(var k in SBT)T[k].sbn=SBT[k].nav,T[k].sbc=SBT[k].cta;
+var SBM="Papageno, Papagena – Lidderbuch fir d’Kanner aus der Grondschoul",SBA="Diercke Lëtzebuerger Schoulatlas";
+var SB=[
+["1","3–5",[["d1",[]],["d2",["De Kabutz – déi éischt Schicht an der Galerie"]],["d3",[]],["d4",[]],["d5",["Mir sangen"]],["d6",[]]]],
+["2.1","6",[["de",["Mila 1 – Mein erstes Lesebuch","+Flex und Flora 1"]],["fr",["Salut, c’est parti !"]],["lu",[]],["ma",["MATHI C2 – Hefte 1–4","+Flex und Flo 1"]],["sc",["Éveil aux sciences – Arbeitsmappe 1"]],["vi",["VIESO – Z2 / C2"]],["ar",[SBM]],["sp",[]]]],
+["2.2","7",[["de",["Mila 2 – Mein Lesebuch","+Flex und Flora 2"]],["fr",["Salut, c’est parti !"]],["lu",[]],["ma",["Das Luxemburger Zahlenbuch 2","+Flex und Flo 2"]],["sc",["Éveil aux sciences – Arbeitsmappe 2"]],["vi",["VIESO – Z2 / C2"]],["ar",[SBM]],["sp",[]]]],
+["3.1","8",[["de",["Sprachfuchs 3 – Band 1","Dschumanji – Lesebuch 1, 2","+Flex und Flora 3"]],["fr",["Salut, c’est magique ! – 1–6"]],["lu",["FLOTT – Texter fir d’Grondschoul op Lëtzebuergesch"]],["ma",["Das Luxemburger Zahlenbuch 3","+Flex und Flo 3"]],["sc",["Éveil aux sciences – Arbeitsmappe 3"]],["vi",["VIESO – Z3 / C3"]],["ar",[SBM]],["sp",[]]]],
+["3.2","9",[["de",["Sprachfuchs 3 – Band 2","Humpty Dumpty – Lesebuch 1, 2","+Flex und Flora 4"]],["fr",["Salut, c’est magique ! – 7–12"]],["lu",["FLOTT – Texter fir d’Grondschoul op Lëtzebuergesch"]],["ma",["Das Luxemburger Zahlenbuch 4","+Flex und Flo 4"]],["sc",["Éveil aux sciences – Arbeitsmappe 4",SBA]],["vi",["VIESO – Z3 / C3"]],["ar",[SBM]],["sp",[]]]],
+["4.1","10",[["hi",["Die Zeitmaschine – Geschichtsbuch"],1],["ge",["Lëtzebuerger Geographiebuch",SBA],1],["na",["Mensch und Natur","Éveil aux sciences – Arbeitsmappe 5"],1],["de",["Sprachfuchs 4 – Band 1","Baiabong – Lesebuch 1, 2"]],["fr",["Salut, c’est à toi ! – 1–5"]],["lu",["FLOTTFLOTT – Texter fir d’Grondschoul op Lëtzebuergesch"]],["ma",["Das Luxemburger Zahlenbuch – Grundlagen","Mathematik 5 / Mathématiques 5"]],["vi",["VIESO – Z4 / C4"]],["ar",[SBM]],["sp",[]]]],
+["4.2","11",[["hi",["Die Zeitmaschine – Geschichtsbuch"]],["ge",["Lëtzebuerger Geographiebuch",SBA]],["na",["Mensch und Natur","Éveil aux sciences – Arbeitsmappe 6"]],["de",["Sprachfuchs 4 – Band 2","Ubangi-Schari – Lesebuch 1, 2"]],["fr",["Salut, c’est à toi ! – 6–9"]],["lu",["FLOTTFLOTT – Texter fir d’Grondschoul op Lëtzebuergesch"]],["ma",["Das Luxemburger Zahlenbuch – Vertiefung","Mathematik 6 / Mathématiques 6"]],["vi",["VIESO – Z4 / C4"]],["ar",[SBM]],["sp",[]]]]];
+var SBP=false,SBI=1,SBF=0;
+function sbList(){
+  var x=SBT[document.documentElement.lang],y=SB[SBI];
+  document.getElementById("sbl").innerHTML='<h2 class="sbh">'+x.yr+' '+y[0]+' · '+x.age+' '+y[1]+'</h2>'+(SBI?'':'<p>'+x.c1+'</p>')+'<ul class="sbg">'+y[2].map(function(q){
+    return '<li><h3>'+x.s[q[0]]+(q[2]?'<span class="bd nx">'+x.nw+'</span>':'')+'</h3>'+(q[1].length?'<ul>'+q[1].map(function(b){var o=b.charAt(0)==="+";return '<li'+(o?' class="o"':'')+'>'+(o?b.slice(1)+'<small>'+x.own+'</small>':b)+'</li>'}).join("")+'</ul>':'<p class="no">'+(SBI?x.no:x.play)+'</p>')+'</li>'}).join("")+'</ul>'
+   +(y[0].charAt(0)==="2"||!SBI?'<p>'+x.alp+'</p>':'');
+  document.querySelectorAll(".sbt button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.y===SBI))});
+}
+function renderSubjects(){
+  var l=document.documentElement.lang,x=SBT[l];
+  document.getElementById("cpb").innerHTML='<a class="back" href="'+(SBF?'#cycle-'+SBF:'#top')+'">← '+(SBF?T[l]["y"+SBF]:T[l].dbk)+'</a><div class="cph" style="--ac:var(--orange)"><h1>'+x.nav+'</h1><p>'+x.sub+'</p></div>'
+   +'<div class="sbt" role="group" aria-label="'+x.pick+'">'+SB.map(function(y,i){return '<button type="button" data-y="'+i+'">'+(i?y[0]:x.yr+' 1')+'<small>'+x.age+' '+y[1]+'</small></button>'}).join("")+'</div><div id="sbl" aria-live="polite"></div>'
+   +'<p class="sx"><b>'+x.smp+'</b></p><p class="sx">'+x.note+' '+x.free+' <a href="https://men.public.lu/dam-assets/catalogue-publications/enseignement-fondamental/informations-generales/bon-commande-mat-didactique.pdf" target="_blank" rel="noopener">'+x.src+'</a></p>';
+  sbList();
+}
+document.getElementById("cpb").addEventListener("click",function(e){var b=e.target.closest(".sbt button");if(b){SBI=+b.dataset.y;sbList()}});
 function route(){
   calClose();cyClose();nwClose();
-  var m=/^#cycle-([1-4])$/.exec(location.hash),isC=location.hash==="#calendar",isA=location.hash==="#cycles-all",isN=location.hash==="#news-all",isF=location.hash==="#foyer",isM=location.hash==="#committee",isV=location.hash==="#visit",home=document.getElementById("top"),cp=document.getElementById("cp");
-  if(m||isC||isA||isN||isF||isM||isV){CUR=m?+m[1]:0;CAL=isC;ALL=isA;NWP=isN;FYP=isF;CMP=isM;VSP=isV;if(!home.hidden)homeY=window.scrollY;home.hidden=true;cp.hidden=false;if(isC)renderCal();else if(isA)renderAll();else if(isN)renderNews();else if(isF)renderFoyer();else if(isM)renderCommittee();else if(isV)renderVisit();else renderCy(CUR);window.scrollTo({top:0,behavior:"instant"});if(ready){if(isC||isA||isN||isF||isM||isV)rise(cp,600);else reveal(cp,700)}}
-  else{var wc=CAL||ALL||NWP||FYP||CMP||VSP,was=CUR||CAL||ALL||NWP||FYP||CMP||VSP;CUR=0;CAL=false;ALL=false;NWP=false;FYP=false;CMP=false;VSP=false;cp.hidden=true;home.hidden=false;var el=document.getElementById(location.hash.slice(1));if(was&&BK){window.scrollTo({top:homeY,behavior:"instant"})}else if(was&&el)el.scrollIntoView({behavior:"instant"});BK=false;if(was){if(wc)rise(home,600);else reveal(home,700)}}
+  var m=/^#cycle-([1-4])$/.exec(location.hash),isC=location.hash==="#calendar",isA=location.hash==="#cycles-all",isN=location.hash==="#news-all",isF=location.hash==="#foyer",isM=location.hash==="#committee",isV=location.hash==="#visit",sb=/^#subjects(?:-([1-4])(?:\.([12]))?)?$/.exec(location.hash),isS=!!sb,home=document.getElementById("top"),cp=document.getElementById("cp");
+  if(m||isC||isA||isN||isF||isM||isV||isS){CUR=m?+m[1]:0;CAL=isC;ALL=isA;NWP=isN;FYP=isF;CMP=isM;VSP=isV;SBP=isS;if(isS){SBF=sb[1]?+sb[1]:0;if(SBF)SBI=[0,0,1,3,5][SBF]+(SBF>1&&sb[2]==="2"?1:0)}if(!home.hidden)homeY=window.scrollY;home.hidden=true;cp.hidden=false;if(isC)renderCal();else if(isA)renderAll();else if(isN)renderNews();else if(isF)renderFoyer();else if(isM)renderCommittee();else if(isV)renderVisit();else if(isS)renderSubjects();else renderCy(CUR);window.scrollTo({top:0,behavior:"instant"});if(ready){if(isC||isA||isN||isF||isM||isV||isS)rise(cp,600);else reveal(cp,700)}}
+  else{var wc=CAL||ALL||NWP||FYP||CMP||VSP||SBP,was=CUR||CAL||ALL||NWP||FYP||CMP||VSP||SBP;CUR=0;CAL=false;ALL=false;NWP=false;FYP=false;CMP=false;VSP=false;SBP=false;cp.hidden=true;home.hidden=false;var el=document.getElementById(location.hash.slice(1));if(was&&BK){window.scrollTo({top:homeY,behavior:"instant"})}else if(was&&el)el.scrollIntoView({behavior:"instant"});BK=false;if(was){if(wc)rise(home,600);else reveal(home,700)}}
   ready=true;
 }
 var ready=false,homeY=0,BK=false;
 var MNF=null;
 document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest("a.back"),l=e.target.closest&&e.target.closest("a");BK=!!a;
-  if(a&&MNF&&!/^#(calendar|cycles-all|news-all|foyer|committee|visit|cycle-\d)$/.test(a.getAttribute("href")||"")){
+  if(a&&MNF&&!/^#(calendar|cycles-all|news-all|foyer|committee|visit|subjects|cycle-\d)$/.test(a.getAttribute("href")||"")){
     e.preventDefault();var h=MNF.h;MNF=null;
     mnOpen(true);
     if((location.hash||"#top")!==h)location.hash=h;
@@ -945,6 +983,7 @@ function sqIdx(){
   MTG.forEach(function(d){E(t.a1,c.mt,fdt(pdt(d),{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · 18:30",KW.cm+" "+KW.date,"#committee")});
   NWL.forEach(function(n){E(t.n3,t[n[0]],fdt(pdt(n[1])),KW.nw,"#news-all")});
   E(t.mpm,t.mpt,t.mps,"map plan plan lageplan gym swimming pool piscine schwimmbad parking playground cour pausenhof canteen cantine kantine entrance entree eingang school map","#map");
+  SB.forEach(function(y){y[2].forEach(function(q){if(q[1].length)E(t.sbn+" · "+SBT[l].yr+" "+y[0],SBT[l].s[q[0]],q[1].map(function(b){return b.replace(/^\+/,"")}).join(" · "),"subject subjects matiere matieres fach facher book books livre livres manuel buch bucher schulbuch "+(q[0]==="ma"?"maths math mathe ":"")+"age "+y[1],"#subjects-"+y[0])})});
   E(t.lbh,t.lbt,t.lbq,"two weeks deux semaines zwei wochen return rendre zuruckgeben library bibliotheque bibliothek books livres bucher buch reading lecture lesen borrow emprunter ausleihen librarian bibliothecaire bibliothekarin","#library");
   E(t.a6,t.sqc,"17, rue Verdi, L-2664 Luxembourg · +352 4796 6580",KW.ct,"#contact");
   E(t.a6,t.sqs,"20, rue du Commerce, L-1351 · +352 4796 2955 · enseignement@vdl.lu · 8:00–12:00 · 13:30–17:00",KW.ct+" city ville stadt","#contact");
