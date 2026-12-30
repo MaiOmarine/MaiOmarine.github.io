@@ -1228,12 +1228,12 @@ if(!rm&&"IntersectionObserver"in window){
 .tbb,.pfs{display:none}.cnb .pfl,.cnb .pfs{padding:0}
 @media(max-width:350px){.tbb a,.tbb button{font-size:.64rem!important}}
 @media(max-width:700px){.pfl{display:none}.pfs{display:inline}.cnb{gap:0 6px;font-size:.78rem}.cnb span{padding:7px 4px}
-.tbb{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(24,29,85,.10);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tbb{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(24,29,85,.10);padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 10px))}
 .tbb a,.tbb button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border:0;background:none;color:var(--muted);font:700 .72rem/1.1 "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .tbb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tbb [aria-current]{color:var(--orange)}.tbb [aria-current]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--orange)}
 .tbb :focus-visible{outline:3px solid var(--orange);outline-offset:-4px}
-body{padding-bottom:calc(59px + env(safe-area-inset-bottom,0px))}
+html{padding-bottom:0!important}body{padding-bottom:calc(59px + max(0px,calc(env(safe-area-inset-bottom,0px) - 10px)))}
 #mo-back,.hrt .mbn{display:none!important}.cnb .pfb{display:block;color:#f8d3d9;font-size:.78rem;font-weight:700;padding:10px 6px;text-decoration:none}
 }
 @media print{.tbb{display:none}}
