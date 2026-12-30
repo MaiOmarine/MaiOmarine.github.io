@@ -215,9 +215,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .tog input{width:28px;height:28px;accent-color:var(--green)}
 
 /* language */
-.langs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
-.lgb{min-height:48px;padding:6px 20px;border-radius:99px;background:var(--panel);color:var(--ink);font:800 19px/1 "Baloo 2",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-.lgb.on{background:var(--gold);color:#3a2400;box-shadow:0 4px 0 var(--gold2)}
 .lgd{display:block;width:100%;min-height:62px;margin-top:12px;border-radius:18px;background:var(--panel2);color:var(--ink);font:800 24px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.14)}
 .lgd.on{background:var(--gold);color:#3a2400;box-shadow:0 5px 0 var(--gold2)}
 #langbtn{font:800 18px/1 "Baloo 2",sans-serif}
@@ -237,7 +234,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 }
 @media(max-width:480px){
  .brand span{display:none}
- .bar .wrap{gap:7px;padding-left:12px;padding-right:12px}.brand{flex:1 0 34px}.pill{padding-right:10px}.lgb{padding:6px 16px}
+ .bar .wrap{gap:7px;padding-left:12px;padding-right:12px}.brand{flex:1 0 34px}.pill{padding-right:10px}
  .playtop{grid-template-columns:minmax(0,1fr) auto}
  .playtop .prog{grid-column:1/-1;order:3}
  .ch{min-height:74px}
@@ -277,7 +274,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
     <div>
       <h1 data-t="title">Die Schatzinsel</h1>
       <p class="sub" data-t="sub">Das große Einmaleins-Abenteuer</p>
-      <div class="langs" id="langs" role="group" aria-label="Sprache wählen" data-ta="langT"></div>
       <ul class="steps">
         <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg><span data-t="step1">Löse Mal-Aufgaben. Jede richtige Antwort bringt dir 10 Goldmünzen.</span></li>
         <li><svg viewBox="0 0 40 40"><use href="#i-fire"/></svg><span data-t="step2">Mehrere richtige Antworten hintereinander? Dann gibt es Bonus-Münzen!</span></li>
@@ -566,12 +562,12 @@ function useLang(l){
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.ta]));
  document.querySelectorAll('[data-tt]').forEach(e=>e.title=T[e.dataset.tt]);
- $('lgcode').textContent=T.code;$('langs').innerHTML=langBtns('lgb');smsg();pickVoice();
+ $('lgcode').textContent=T.code;smsg();pickVoice();
 }
 function setLang(l){if(!TX[l])return;try{localStorage.setItem(LKEY,l);SY&&SY.cancel()}catch(e){}
  useLang(l);renderStart();
  if(cur==='map')renderMap();else if(cur==='shop')renderShop();else if(cur==='play'&&R)repaintQ();else if(cur==='result'&&RES)paintResult()}
-const langBtns=cls=>Object.keys(TX).map(l=>`<button class="${cls}${l===LG?' on':''}" lang="${l}" data-act="lang" data-l="${l}" aria-pressed="${l===LG}">${TX[l].lang}</button>`).join('');
+const langBtns=()=>Object.keys(TX).map(l=>`<button class="lgd${l===LG?' on':''}" lang="${l}" data-act="lang" data-l="${l}" aria-pressed="${l===LG}">${TX[l].lang}</button>`).join('');
 
 /* ---------- save ---------- */
 const def={owned:['pirat','rot'],hat:'pirat',color:'rot',spent:0,unlocked:1,best:{},total:0,timer2:false,mute:false,round:null,started:false};
@@ -932,7 +928,7 @@ function dialog(html){$('dcard').innerHTML=html;$('dlg').classList.add('on');con
 let held=null;
 function closeDlg(){$('dlg').classList.remove('on');if(held){const h=held;held=null;if(cur==='play'&&R&&!R.locked)startTimer(h[0],h[1])}}
 function langDialog(){if(tick){held=[tSec,Math.max(0,tEnd-Date.now())];stopTimer()}
- dialog(`<h2 id="dtitle">${T.langT}</h2>${langBtns('lgd')}`);const o=$('dcard').querySelector('.on');o&&o.focus()}
+ dialog(`<h2 id="dtitle">${T.langT}</h2>${langBtns()}`);const o=$('dcard').querySelector('.on');o&&o.focus()}
 
 function openLevel(lv){
  const L=LV[lv-1];
@@ -1070,7 +1066,7 @@ document.addEventListener('click',e=>{
  if(act==='scene'){curScene=+t.dataset.i;renderShop();smsg(()=>T.tapSticker);return}
  if(act==='next'){try{SY&&SY.cancel()}catch(e){}return next()}
  if(act==='say'){clearTimeout(auto);const q=R&&R.qs[R.i-1];if(q){const e=document.querySelector('.eqbig');if(e){e.classList.remove('talk');void e.offsetWidth;e.classList.add('talk')}sayEq(q)}return}
- if(act==='lang'){const l=t.dataset.l;setLang(l);closeDlg();if(t.classList.contains('lgb')){const b=$('langs').querySelector('.on');b&&b.focus()}else $('langbtn').focus();return}
+ if(act==='lang'){const l=t.dataset.l;setLang(l);closeDlg();$('langbtn').focus();return}
  if(act==='close')return closeDlg();
  if(act==='start')return startRound(+t.dataset.lv);
  if(act==='open'){closeDlg();return openLevel(+t.dataset.lv)}
