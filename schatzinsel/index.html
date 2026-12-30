@@ -214,6 +214,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .tog{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:18px;padding:12px 14px;margin:12px 0;font-weight:800;cursor:pointer;min-height:44px}
 .tog input{width:28px;height:28px;accent-color:var(--green)}
 
+/* language */
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.lgb{min-height:48px;padding:6px 20px;border-radius:99px;background:var(--panel);color:var(--ink);font:800 19px/1 "Baloo 2",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lgb.on{background:var(--gold);color:#3a2400;box-shadow:0 4px 0 var(--gold2)}
+.lgd{display:block;width:100%;min-height:62px;margin-top:12px;border-radius:18px;background:var(--panel2);color:var(--ink);font:800 24px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.lgd.on{background:var(--gold);color:#3a2400;box-shadow:0 5px 0 var(--gold2)}
+#langbtn{font:800 18px/1 "Baloo 2",sans-serif}
+
 /* confetti */
 .conf{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .conf i{position:absolute;top:-20px;width:12px;height:16px;border-radius:3px;animation:fall 2.6s linear forwards}
@@ -229,21 +237,25 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 }
 @media(max-width:480px){
  .brand span{display:none}
+ .bar .wrap{gap:7px;padding-left:12px;padding-right:12px}.brand{flex:1 0 34px}.pill{padding-right:10px}.lgb{padding:6px 16px}
  .playtop{grid-template-columns:minmax(0,1fr) auto}
  .playtop .prog{grid-column:1/-1;order:3}
  .ch{min-height:74px}
  .big{font-size:21px;padding:12px 22px}
 }
+@media(max-width:420px){.stbtn span{display:none}.stbtn{padding:4px 7px}}
+@media(max-width:340px){.brand{display:none}.bar .wrap{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="brand" id="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-chest"/></svg><span>Die Schatzinsel</span></div>
-  <div class="pill" title="Dein Schatz"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-coin"/></svg><span id="total">0</span></div>
-  <button class="ibtn" id="snd" aria-label="Ton an oder aus"></button>
-  <button class="stbtn" id="shopbtn" aria-label="Stickeralbum öffnen"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 6h22l6 6v22H6z" fill="#fff" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M28 6v6h6" fill="#ffd0cc" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M20 12l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#ffc928" stroke="#c98a00" stroke-width="1.5"/></svg><span>Sticker</span></button>
-  <button class="ibtn" id="home" aria-label="Zur Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
+  <div class="brand" id="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-chest"/></svg><span data-t="title">Die Schatzinsel</span></div>
+  <div class="pill" title="Dein Schatz" data-tt="treasure"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-coin"/></svg><span id="total">0</span></div>
+  <button class="ibtn" id="snd" aria-label="Ton an oder aus" data-ta="sndA"></button>
+  <button class="ibtn" id="langbtn" aria-label="Sprache wählen" data-ta="langT"><span id="lgcode">DE</span></button>
+  <button class="stbtn" id="shopbtn" aria-label="Stickeralbum öffnen" data-ta="albumA"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 6h22l6 6v22H6z" fill="#fff" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M28 6v6h6" fill="#ffd0cc" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M20 12l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#ffc928" stroke="#c98a00" stroke-width="1.5"/></svg><span data-t="sticker">Sticker</span></button>
+  <button class="ibtn" id="home" aria-label="Zur Karte" data-ta="toMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div></header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -263,17 +275,18 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 <section class="screen" id="s-start"><div class="wrap">
   <div class="hero">
     <div>
-      <h1>Die Schatzinsel</h1>
-      <p class="sub">Das große Einmaleins-Abenteuer</p>
+      <h1 data-t="title">Die Schatzinsel</h1>
+      <p class="sub" data-t="sub">Das große Einmaleins-Abenteuer</p>
+      <div class="langs" id="langs" role="group" aria-label="Sprache wählen" data-ta="langT"></div>
       <ul class="steps">
-        <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg>Löse Mal-Aufgaben. Jede richtige Antwort bringt dir 10 Goldmünzen.</li>
-        <li><svg viewBox="0 0 40 40"><use href="#i-fire"/></svg>Mehrere richtige Antworten hintereinander? Dann gibt es Bonus-Münzen!</li>
-        <li><svg viewBox="0 0 40 40"><use href="#i-star"/></svg>Schaffst du 7 von 10 richtig, öffnet sich der nächste Teil der Insel.</li>
-        <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg>Mit deinen Münzen kaufst du Sticker für dein Stickeralbum. Mach alle Bilder fertig!</li>
-        <li><svg viewBox="0 0 40 40"><use href="#i-chest"/></svg>Finde den Schatz in der Schatzhöhle!</li>
+        <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg><span data-t="step1">Löse Mal-Aufgaben. Jede richtige Antwort bringt dir 10 Goldmünzen.</span></li>
+        <li><svg viewBox="0 0 40 40"><use href="#i-fire"/></svg><span data-t="step2">Mehrere richtige Antworten hintereinander? Dann gibt es Bonus-Münzen!</span></li>
+        <li><svg viewBox="0 0 40 40"><use href="#i-star"/></svg><span data-t="step3">Schaffst du 7 von 10 richtig, öffnet sich der nächste Teil der Insel.</span></li>
+        <li><svg viewBox="0 0 40 40"><use href="#i-coin"/></svg><span data-t="step4">Mit deinen Münzen kaufst du Sticker für dein Stickeralbum. Mach alle Bilder fertig!</span></li>
+        <li><svg viewBox="0 0 40 40"><use href="#i-chest"/></svg><span data-t="step5">Finde den Schatz in der Schatzhöhle!</span></li>
       </ul>
-      <button class="big green" id="go">Abenteuer starten!</button>
-      <div><button class="link" id="reset" hidden>Fortschritt löschen und neu beginnen</button></div>
+      <button class="big green" id="go" data-t="go">Abenteuer starten!</button>
+      <div><button class="link" id="reset" hidden data-t="reset">Fortschritt löschen und neu beginnen</button></div>
     </div>
     <div class="heroart" id="heroart"></div>
   </div>
@@ -282,13 +295,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 <!-- MAP -->
 <section class="screen" id="s-map"><div class="wrap">
   <div class="maphead">
-    <div><h2>Die Schatzkarte</h2><p>Tippe auf einen Inselteil, um loszulegen.</p></div>
-    <div class="btns"><button class="big gold" data-act="shop">Stickeralbum</button><button class="big ghost" id="back">Anleitung</button></div>
+    <div><h2 data-t="mapT">Die Schatzkarte</h2><p data-t="mapP">Tippe auf einen Inselteil, um loszulegen.</p></div>
+    <div class="btns"><button class="big gold" data-act="shop" data-t="album">Stickeralbum</button><button class="big ghost" id="back" data-t="howto">Anleitung</button></div>
   </div>
-  <div class="resume" id="resume" hidden><span id="resumeTxt"></span><button class="big sea" id="resumeBtn">Weiterspielen</button></div>
+  <div class="resume" id="resume" hidden><span id="resumeTxt"></span><button class="big sea" id="resumeBtn" data-t="resume">Weiterspielen</button></div>
   <div class="mapbox" id="mapbox"></div>
   <div class="levels" id="levels"></div>
-  <div class="trainhead"><h2>Einmaleins-Training</h2><p>Übe jede Reihe einzeln. Alle Trainings sind sofort offen.</p></div>
+  <div class="trainhead"><h2 data-t="trainT">Einmaleins-Training</h2><p data-t="trainP">Übe jede Reihe einzeln. Alle Trainings sind sofort offen.</p></div>
   <div class="trains" id="trains"></div>
 </div></section>
 
@@ -313,7 +326,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 
 <!-- SHOP -->
 <section class="screen" id="s-shop"><div class="wrap">
-  <div class="maphead"><div><h2>Mein Stickeralbum</h2><p>Kaufe Sticker mit deinen Goldmünzen und mach das Bild fertig.</p></div><button class="big ghost" data-act="map">Zur Karte</button></div>
+  <div class="maphead"><div><h2 data-t="shopT">Mein Stickeralbum</h2><p data-t="shopP">Kaufe Sticker mit deinen Goldmünzen und mach das Bild fertig.</p></div><button class="big ghost" data-act="map" data-t="toMap">Zur Karte</button></div>
   <div class="stabs" id="stabs"></div>
   <div class="albumtop"><div class="pill big-pill"><svg width="40" height="40" viewBox="0 0 40 40"><use href="#i-coin"/></svg><span id="sbal">0</span></div><p id="smsg" aria-live="polite">Tippe auf einen Sticker, um ihn zu kaufen.</p></div>
   <div class="album" id="scene"></div>
@@ -329,15 +342,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
       <p class="lead" id="rlead"></p>
       <div class="bigstars" id="rstars"></div>
       <div class="stats">
-        <div class="stat g"><b id="rok">0</b><span>richtige Antworten</span></div>
-        <div class="stat r"><b id="rbad">0</b><span>falsche Antworten</span></div>
-        <div class="stat c"><b id="rcoin">0</b><span>Goldmünzen gesammelt</span></div>
-        <div class="stat"><b id="rtime">0</b><span>Spielzeit</span></div>
+        <div class="stat g"><b id="rok">0</b><span data-t="rOk">richtige Antworten</span></div>
+        <div class="stat r"><b id="rbad">0</b><span data-t="rBad">falsche Antworten</span></div>
+        <div class="stat c"><b id="rcoin">0</b><span data-t="rCoin">Goldmünzen gesammelt</span></div>
+        <div class="stat"><b id="rtime">0</b><span data-t="rTime">Spielzeit</span></div>
       </div>
-      <div class="btns"><button class="big" id="again">Noch einmal spielen</button><button class="big gold" id="nextlv" hidden>Nächstes Level</button><button class="big ghost" id="tomap">Zur Karte</button><button class="big ghost" data-act="shop">Stickeralbum</button></div>
+      <div class="btns"><button class="big" id="again" data-t="again">Noch einmal spielen</button><button class="big gold" id="nextlv" hidden data-t="nextLv">Nächstes Level</button><button class="big ghost" id="tomap" data-t="toMap">Zur Karte</button><button class="big ghost" data-act="shop" data-t="album">Stickeralbum</button></div>
     </div>
   </div>
-  <div class="card review" id="review" hidden><h3>Diese Aufgaben üben wir noch</h3><ul id="rlist"></ul></div>
+  <div class="card review" id="review" hidden><h3 data-t="reviewT">Diese Aufgaben üben wir noch</h3><ul id="rlist"></ul></div>
 </div></section>
 </main>
 <footer style="text-align:center;padding:10px 16px 18px;color:#fff;opacity:.45;font-size:12px;font-weight:600">© 2026 Mai Omarine. All rights reserved.</footer>
@@ -348,16 +361,217 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 {
 const KEY='schatzinsel-einmaleins-v1';
 const LV=[
- {id:1,name:'Die Goldene Insel',short:'Goldene Insel',dat:'der Goldenen Insel',lvl:'Leicht',n:10,color:'#e0a000',desc:'Einmaleins mit den Zahlen von 1 bis 5.',time:0},
- {id:2,name:'Der geheimnisvolle Dschungel',short:'Dschungel',dat:'dem geheimnisvollen Dschungel',lvl:'Mittel',n:15,color:'#22a356',desc:'Das ganze Einmaleins von 1 bis 10.',time:20},
- {id:3,name:'Die Schatzhöhle',short:'Schatzhöhle',dat:'der Schatzhöhle',lvl:'Schwer',n:20,color:'#8a5cc4',desc:'Gemischte Mal-Aufgaben, Sachaufgaben und Kopfrechnen.',time:30}
+ {id:1,n:10,color:'#e0a000',time:0},
+ {id:2,n:15,color:'#22a356',time:20},
+ {id:3,n:20,color:'#8a5cc4',time:30}
 ];
-[[[1,2,5,10],'Die 1er-, 2er-, 5er- und 10er-Reihe','1 · 2 · 5 · 10','#e0a000',16],[[3],'Die 3er-Reihe','3','#ff5a4e',12],[[4],'Die 4er-Reihe','4','#0a8fb5',12],[[6],'Die 6er-Reihe','6','#22a356',12],[[7],'Die 7er-Reihe','7','#8a5cc4',12],[[8],'Die 8er-Reihe','8','#d9488b',12],[[9],'Die 9er-Reihe','9','#7a4a1e',12]]
- .forEach(([t,name,nr,color,n],i)=>LV.push({id:4+i,train:true,tables:t,name,nr,color,n,lvl:'Training',desc:t.length>1?'Diese vier Reihen sind leicht. Übe sie zusammen!':`Nur Aufgaben aus der ${t[0]}er-Reihe, bunt gemischt.`,time:0}));
+[[[1,2,5,10],'1 · 2 · 5 · 10','#e0a000',16],[[3],'3','#ff5a4e',12],[[4],'4','#0a8fb5',12],[[6],'6','#22a356',12],[[7],'7','#8a5cc4',12],[[8],'8','#d9488b',12],[[9],'9','#7a4a1e',12]]
+ .forEach(([t,nr,color,n],i)=>LV.push({id:4+i,train:true,tables:t,nr,color,n,time:0}));
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const icon=(id,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+/* ---------- languages ---------- */
+/* Every text of the game lives here. To add a language, copy one block and translate it. */
+const TX={
+de:{code:'DE',lang:'Deutsch',voice:'de-DE',vre:/^de/i,
+ title:`Die Schatzinsel`,sub:`Das große Einmaleins-Abenteuer`,treasure:`Dein Schatz`,sndA:`Ton an oder aus`,albumA:`Stickeralbum öffnen`,sticker:`Sticker`,toMap:`Zur Karte`,
+ langT:`Sprache wählen`,koko:`Papagei Koko`,mapA:`Karte der Schatzinsel`,
+ step1:`Löse Mal-Aufgaben. Jede richtige Antwort bringt dir 10 Goldmünzen.`,step2:`Mehrere richtige Antworten hintereinander? Dann gibt es Bonus-Münzen!`,step3:`Schaffst du 7 von 10 richtig, öffnet sich der nächste Teil der Insel.`,step4:`Mit deinen Münzen kaufst du Sticker für dein Stickeralbum. Mach alle Bilder fertig!`,step5:`Finde den Schatz in der Schatzhöhle!`,
+ go:`Abenteuer starten!`,reset:`Fortschritt löschen und neu beginnen`,
+ mapT:`Die Schatzkarte`,mapP:`Tippe auf einen Inselteil, um loszulegen.`,album:`Stickeralbum`,howto:`Anleitung`,resume:`Weiterspielen`,
+ trainT:`Einmaleins-Training`,trainP:`Übe jede Reihe einzeln. Alle Trainings sind sofort offen.`,
+ shopT:`Mein Stickeralbum`,shopP:`Kaufe Sticker mit deinen Goldmünzen und mach das Bild fertig.`,tapSticker:`Tippe auf einen Sticker, um ihn zu kaufen.`,
+ rOk:`richtige Antworten`,rBad:`falsche Antworten`,rCoin:`Goldmünzen gesammelt`,rTime:`Spielzeit`,again:`Noch einmal spielen`,nextLv:`Nächstes Level`,reviewT:`Diese Aufgaben üben wir noch`,
+ lv:[
+  {name:`Die Goldene Insel`,short:`Goldene Insel`,dat:`der Goldenen Insel`,lvl:`Leicht`,desc:`Einmaleins mit den Zahlen von 1 bis 5.`},
+  {name:`Der geheimnisvolle Dschungel`,short:`Dschungel`,dat:`dem geheimnisvollen Dschungel`,lvl:`Mittel`,desc:`Das ganze Einmaleins von 1 bis 10.`},
+  {name:`Die Schatzhöhle`,short:`Schatzhöhle`,dat:`der Schatzhöhle`,lvl:`Schwer`,desc:`Gemischte Mal-Aufgaben, Sachaufgaben und Kopfrechnen.`}],
+ row:t=>t.length>1?{name:`Die 1er-, 2er-, 5er- und 10er-Reihe`,short:`1, 2, 5, 10`,lvl:`Training`,desc:`Diese vier Reihen sind leicht. Übe sie zusammen!`}:{name:`Die ${t[0]}er-Reihe`,short:`${t[0]}er-Reihe`,lvl:`Training`,desc:`Nur Aufgaben aus der ${t[0]}er-Reihe, bunt gemischt.`},
+ level:n=>`Level ${n}`,nQ:n=>`${n} Fragen`,lockedShort:`verschlossen`,locked:`Noch verschlossen`,
+ resumeAt:(l,i,n)=>`Du warst in „${l}“ bei Frage ${i} von ${n}.`,
+ eq:(a,b,c)=>`${a} mal ${b} gleich ${c}`,fmt:(m,s)=>m?`${m} Min. ${s} Sek.`:`${s} Sek.`,
+ wt:[
+  [(n,a,b)=>`${n} findet ${a} Schatzkisten. In jeder Kiste liegen ${b} Goldmünzen. Wie viele Goldmünzen sind es zusammen?`,`Goldmünzen`],
+  [(n,a,b)=>`Ein Piratenschiff hat ${b} Kanonen. Wie viele Kanonen haben ${a} Piratenschiffe zusammen?`,`Kanonen`],
+  [(n,a,b)=>`${n} legt ${a} Reihen mit je ${b} Muscheln an den Strand. Wie viele Muscheln sind es?`,`Muscheln`],
+  [(n,a,b)=>`Im Dschungel stehen ${a} Bäume. Auf jedem Baum sitzen ${b} Papageien. Wie viele Papageien sind es?`,`Papageien`],
+  [(n,a)=>`Eine Spinne hat 8 Beine. Wie viele Beine haben ${a} Spinnen zusammen?`,`Beine`],
+  [(n,a)=>`Ein Seestern hat 5 Arme. Wie viele Arme haben ${a} Seesterne zusammen?`,`Arme`],
+  [(n,a)=>`Eine Woche hat 7 Tage. Wie viele Tage haben ${a} Wochen?`,`Tage`],
+  [(n,a,b)=>`Eine Bootsfahrt kostet ${b} Euro pro Kind. ${a} Kinder fahren mit. Wie viel Euro kostet das zusammen?`,`Euro`],
+  [(n,a,b)=>`${n} packt ${a} Tüten. In jede Tüte kommen ${b} Äpfel. Wie viele Äpfel braucht ${n}?`,`Äpfel`],
+  [(n,a)=>`Ein Affe isst jeden Tag 4 Bananen. Wie viele Bananen isst er in ${a} Tagen?`,`Bananen`],
+  [(n,a,b)=>`In der Höhle hängen ${a} Laternen. Jede Laterne hat ${b} Kerzen. Wie viele Kerzen sind es?`,`Kerzen`],
+  [(n,a)=>`Ein Käfer hat 6 Beine. Wie viele Beine haben ${a} Käfer zusammen?`,`Beine`]],
+ type:{mul:`Einmaleins`,miss:`Welche Zahl fehlt?`,pair:`Welche Aufgabe passt?`,word:`Sachaufgabe`,tens:`Kopfrechnen`,plus:`Kopfrechnen`},
+ x1:`Mal 1 ist ganz leicht: Die Zahl bleibt gleich.`,x10:o=>`Mal 10: Hänge an die ${o} einfach eine 0 an.`,means:(a,b)=>`${a} × ${b} heißt: ${a}-mal die ${b}.`,swap:(a,b)=>`Tausche die Zahlen: ${a} × ${b} ist dasselbe wie ${b} × ${a}.`,x9:`Trick für mal 9: Rechne erst mal 10 und nimm dann einmal weg.`,then:`dann`,and:`und`,split:a=>`Teile die Aufgabe in zwei leichte Teile: ${a} = 5 + ${a-5}.`,together:`Zusammen:`,
+ countRow:(k,c)=>`Sage die ${k}er-Reihe auf und zähle mit, bis du bei ${c} bist:`,missing:(m,e)=>`Die fehlende Zahl ist <b>${m}</b>, denn <b>${e}</b>.`,
+ findPair:c=>`Rechne jede Aufgabe aus und suche die ${c}:`,rightIs:e=>`Richtig ist <b>${e}</b>.`,wordHelp:(a,b)=>`Hier brauchst du eine Mal-Aufgabe: Es sind ${a}-mal ${b}.`,
+ tens1:`Rechne zuerst ohne die Null:`,tens2:`Dann hängst du die 0 wieder an:`,plus1:`Zuerst kommt das Mal-Rechnen:`,plus2:`Dann rechnest du plus:`,
+ pic:n=>`Bild ${n}`,ofN:(a,b)=>`${a} von ${b}`,to:(a,b)=>`${a} bis ${b}`,buyA:(n,p)=>`${n} kaufen, ${p} Münzen`,buy:`Kaufen und einkleben`,needCoins:n=>`Noch ${n} Münzen`,
+ picDone:`Das Bild ist fertig!`,nextPic:n=>`Super! Jetzt ist das nächste Bild frei: ${n}.`,allPics:`Wow! Du hast alle Bilder voll. Du bist ein echter Sticker-Pirat!`,goPic:`Zum nächsten Bild`,
+ shortMsg:(n,c)=>`Für ${n} brauchst du noch ${c} Münzen. Löse noch ein paar Aufgaben!`,moreT:`Du brauchst mehr Goldmünzen!`,moreP:(n,c)=>`Für ${n} fehlen dir noch <b>${c} Münzen</b>.`,moreP2:`Spiel weiter und löse Aufgaben. Für jede richtige Antwort bekommst du 10 Münzen. Dann kannst du den Sticker kaufen!`,toTreasureMap:`Zur Schatzkarte`,practise:`Einmaleins üben`,backAlbum:`Zurück zum Album`,
+ doneMsg:`Das Bild ist fertig! Toll gemacht!`,glued:n=>`${n} ist eingeklebt!`,
+ lockT:`Noch verschlossen!`,lockP:(d,n)=>`Dichter Nebel liegt über ${d}. Schaffe zuerst mindestens 70 % in Level ${n}, dann verschwindet der Nebel.`,toLevel:n=>`Zu Level ${n}`,close:`Schließen`,
+ noTime:`Du hast so viel Zeit, wie du brauchst.`,timer2:`Mit Timer spielen (20 Sekunden pro Frage)`,timer3:`<b>Zeitlimit:</b> 30 Sekunden pro Aufgabe, bei Sachaufgaben 45 Sekunden. Lies genau und bleib ruhig!`,warn:`<b>Achtung:</b> Dein angefangenes Spiel wird dann beendet.`,
+ per10:`10 Goldmünzen für jede richtige Antwort`,goal:(n,k)=>`Ab ${n} richtigen Antworten (70 %) ${k==='star'?`bekommst du einen Stern`:k==='next'?`öffnet sich der nächste Inselteil`:`findest du den Schatz`}`,start:`Los geht's!`,back:`Zurück`,
+ qOf:(i,n)=>`Frage ${i} von ${n}`,streak:n=>`${n} richtig in Folge`,whichPair:c=>`Welche Aufgabe ergibt ${c}?`,typeAns:`Tippe deine Antwort`,del:`Löschen`,sec:s=>`${s} Sek.`,
+ cheer:[`Du schaffst das!`,`Denk gut nach!`,`Los geht's, Pirat!`,`Ich glaube an dich!`,`Schau genau hin!`],praise:[`Super!`,`Toll gemacht!`,`Richtig!`,`Klasse!`,`Spitze!`],sadTime:`Die Zeit ist um. Macht nichts!`,sad:`Fast! Schau mal her.`,
+ toResult:`Zum Ergebnis`,next:`Weiter`,right:`Richtig!`,hear:`Noch einmal hören`,got10:`Du bekommst 10 Goldmünzen.`,bonus:(n,b)=>`${n} richtig hintereinander: +${b} Bonus-Münzen!`,timeUp:`Die Zeit ist um!`,notQuite:`Nicht ganz.`,solution:a=>`Die Lösung ist ${a}.`,noLoss:`Keine Sorge, du verlierst keine Münzen.`,
+ starsA:n=>`${n} von 3 Sternen`,foundT:`Du hast den Schatz gefunden!`,foundP:(c,n)=>`Fantastisch! Du hast ${c} von ${n} Aufgaben richtig gelöst. Du bist ein echter Einmaleins-Pirat!`,perfect:`Perfekt gemacht!`,trainDone:`Training geschafft!`,score:(c,n)=>`${c} von ${n} richtig.`,knowRow:t=>`Du kennst ${t.length>1?`diese Reihen`:`die ${t[0]}er-Reihe`} super!`,all3:`Spiele noch einmal und sammle alle drei Sterne!`,levelDone:`Level geschafft!`,fogGone:n=>`Der Nebel ist weg: ${n} ist jetzt offen!`,waiting:n=>`${n} wartet auf dich.`,
+ fought:`Gut gekämpft!`,needStar:n=>`Für einen Stern brauchst du ${n} richtige Antworten.`,needLevel:n=>`Für das nächste Level brauchst du ${n} richtige Antworten.`,keepOn:`Übe noch ein bisschen, du schaffst das!`,
+ haveT:n=>`Du hast ${n} Goldmünzen!`,haveP:`Damit kannst du dir jetzt Sticker kaufen und dein Bild weitermachen.`,buySt:`Sticker kaufen`,later:`Später`,
+ resetT:`Neu beginnen?`,resetP:`Alle Münzen, Sterne und offenen Inselteile werden gelöscht.`,resetNo:`Nein, behalten`,resetYes:`Ja, löschen`,guest:`GAST`,
+ sc:null,st:null},
+
+en:{code:'EN',lang:'English',voice:'en-GB',vre:/^en/i,
+ title:`Treasure Island`,sub:`The great times tables adventure`,treasure:`Your treasure`,sndA:`Sound on or off`,albumA:`Open the sticker album`,sticker:`Stickers`,toMap:`Back to the map`,
+ langT:`Choose a language`,koko:`Koko the parrot`,mapA:`Map of Treasure Island`,
+ step1:`Solve times tables questions. Every correct answer earns you 10 gold coins.`,step2:`Several correct answers in a row? Then you get bonus coins!`,step3:`Get 7 out of 10 right and the next part of the island opens.`,step4:`Use your coins to buy stickers for your album. Complete all the pictures!`,step5:`Find the treasure in the Treasure Cave!`,
+ go:`Start the adventure!`,reset:`Delete my progress and start again`,
+ mapT:`The treasure map`,mapP:`Tap a part of the island to begin.`,album:`Sticker album`,howto:`How to play`,resume:`Keep playing`,
+ trainT:`Times tables training`,trainP:`Practise each table on its own. All of them are open from the start.`,
+ shopT:`My sticker album`,shopP:`Buy stickers with your gold coins and complete the picture.`,tapSticker:`Tap a sticker to buy it.`,
+ rOk:`correct answers`,rBad:`wrong answers`,rCoin:`gold coins collected`,rTime:`playing time`,again:`Play again`,nextLv:`Next level`,reviewT:`Let's practise these again`,
+ lv:[
+  {name:`Golden Island`,short:`Golden Island`,dat:`Golden Island`,lvl:`Easy`,desc:`Times tables with the numbers 1 to 5.`},
+  {name:`The Mysterious Jungle`,short:`Jungle`,dat:`the Mysterious Jungle`,lvl:`Medium`,desc:`All the times tables from 1 to 10.`},
+  {name:`The Treasure Cave`,short:`Treasure Cave`,dat:`the Treasure Cave`,lvl:`Hard`,desc:`Mixed times tables, word problems and mental maths.`}],
+ row:t=>t.length>1?{name:`The 1, 2, 5 and 10 times tables`,short:`1, 2, 5, 10`,lvl:`Training`,desc:`These four tables are easy. Practise them together!`}:{name:`The ${t[0]} times table`,short:`${t[0]} times table`,lvl:`Training`,desc:`Only questions from the ${t[0]} times table, all mixed up.`},
+ level:n=>`Level ${n}`,nQ:n=>`${n} questions`,lockedShort:`locked`,locked:`Still locked`,
+ resumeAt:(l,i,n)=>`You were in “${l}” at question ${i} of ${n}.`,
+ eq:(a,b,c)=>`${a} times ${b} equals ${c}`,fmt:(m,s)=>m?`${m} min ${s} sec`:`${s} sec`,
+ wt:[
+  [(n,a,b)=>`${n} finds ${a} treasure chests. There are ${b} gold coins in each chest. How many gold coins are there altogether?`,`gold coins`],
+  [(n,a,b)=>`A pirate ship has ${b} cannons. How many cannons do ${a} pirate ships have altogether?`,`cannons`],
+  [(n,a,b)=>`${n} lays out ${a} rows of ${b} shells on the beach. How many shells are there?`,`shells`],
+  [(n,a,b)=>`There are ${a} trees in the jungle. ${b} parrots are sitting in each tree. How many parrots are there?`,`parrots`],
+  [(n,a)=>`A spider has 8 legs. How many legs do ${a} spiders have altogether?`,`legs`],
+  [(n,a)=>`A starfish has 5 arms. How many arms do ${a} starfish have altogether?`,`arms`],
+  [(n,a)=>`A week has 7 days. How many days are there in ${a} weeks?`,`days`],
+  [(n,a,b)=>`A boat trip costs ${b} euros per child. ${a} children go on the trip. How many euros does it cost altogether?`,`euros`],
+  [(n,a,b)=>`${n} packs ${a} bags. ${b} apples go into each bag. How many apples does ${n} need?`,`apples`],
+  [(n,a)=>`A monkey eats 4 bananas every day. How many bananas does it eat in ${a} days?`,`bananas`],
+  [(n,a,b)=>`${a} lanterns are hanging in the cave. Each lantern has ${b} candles. How many candles are there?`,`candles`],
+  [(n,a)=>`A beetle has 6 legs. How many legs do ${a} beetles have altogether?`,`legs`]],
+ type:{mul:`Times tables`,miss:`Which number is missing?`,pair:`Which one fits?`,word:`Word problem`,tens:`Mental maths`,plus:`Mental maths`},
+ x1:`Times 1 is really easy: the number stays the same.`,x10:o=>`Times 10: just put a 0 after the ${o}.`,means:(a,b)=>`${a} × ${b} means ${a} times the number ${b}.`,swap:(a,b)=>`Swap the numbers: ${a} × ${b} is the same as ${b} × ${a}.`,x9:`Trick for times 9: do times 10 first, then take one lot away.`,then:`then`,and:`and`,split:a=>`Split it into two easy parts: ${a} = 5 + ${a-5}.`,together:`Together:`,
+ countRow:(k,c)=>`Say the ${k} times table and count along until you reach ${c}:`,missing:(m,e)=>`The missing number is <b>${m}</b>, because <b>${e}</b>.`,
+ findPair:c=>`Work out each one and look for ${c}:`,rightIs:e=>`The right one is <b>${e}</b>.`,wordHelp:(a,b)=>`You need to multiply here: it is ${a} times ${b}.`,
+ tens1:`First work it out without the zero:`,tens2:`Then put the 0 back on:`,plus1:`Multiply first:`,plus2:`Then add:`,
+ pic:n=>`Picture ${n}`,ofN:(a,b)=>`${a} of ${b}`,to:(a,b)=>`${a} to ${b}`,buyA:(n,p)=>`Buy ${n}, ${p} coins`,buy:`Buy and stick in`,needCoins:n=>`${n} more coins`,
+ picDone:`The picture is complete!`,nextPic:n=>`Great! The next picture is now open: ${n}.`,allPics:`Wow! You have completed every picture. You are a real sticker pirate!`,goPic:`Go to the next picture`,
+ shortMsg:(n,c)=>`You need ${c} more coins for “${n}”. Solve a few more questions!`,moreT:`You need more gold coins!`,moreP:(n,c)=>`You need <b>${c} more coins</b> for “${n}”.`,moreP2:`Keep playing and solve questions. You get 10 coins for every correct answer. Then you can buy the sticker!`,toTreasureMap:`Go to the treasure map`,practise:`Practise times tables`,backAlbum:`Back to the album`,
+ doneMsg:`The picture is complete! Well done!`,glued:n=>`“${n}” is in your album!`,
+ lockT:`Still locked!`,lockP:(d,n)=>`Thick fog covers ${d}. Get at least 70% in level ${n} first and the fog will disappear.`,toLevel:n=>`Go to level ${n}`,close:`Close`,
+ noTime:`Take as much time as you need.`,timer2:`Play with a timer (20 seconds per question)`,timer3:`<b>Time limit:</b> 30 seconds per question, 45 seconds for word problems. Read carefully and stay calm!`,warn:`<b>Careful:</b> this will end the game you already started.`,
+ per10:`10 gold coins for every correct answer`,goal:(n,k)=>`With ${n} correct answers (70%) ${k==='star'?`you get a star`:k==='next'?`the next part of the island opens`:`you find the treasure`}`,start:`Let's go!`,back:`Back`,
+ qOf:(i,n)=>`Question ${i} of ${n}`,streak:n=>`${n} right in a row`,whichPair:c=>`Which one makes ${c}?`,typeAns:`Type your answer`,del:`Delete`,sec:s=>`${s} sec`,
+ cheer:[`You can do it!`,`Think carefully!`,`Let's go, pirate!`,`I believe in you!`,`Look closely!`],praise:[`Super!`,`Well done!`,`Correct!`,`Great!`,`Brilliant!`],sadTime:`Time is up. Never mind!`,sad:`Almost! Have a look.`,
+ toResult:`See my result`,next:`Next`,right:`Correct!`,hear:`Hear it again`,got10:`You get 10 gold coins.`,bonus:(n,b)=>`${n} right in a row: +${b} bonus coins!`,timeUp:`Time is up!`,notQuite:`Not quite.`,solution:a=>`The answer is ${a}.`,noLoss:`Don't worry, you don't lose any coins.`,
+ starsA:n=>`${n} of 3 stars`,foundT:`You found the treasure!`,foundP:(c,n)=>`Fantastic! You solved ${c} of ${n} questions correctly. You are a real times tables pirate!`,perfect:`Perfect!`,trainDone:`Training complete!`,score:(c,n)=>`${c} of ${n} correct.`,knowRow:t=>`You know ${t.length>1?`these tables`:`the ${t[0]} times table`} really well!`,all3:`Play again and collect all three stars!`,levelDone:`Level complete!`,fogGone:n=>`The fog has gone: ${n} is now open!`,waiting:n=>`${n} is waiting for you.`,
+ fought:`Good effort!`,needStar:n=>`You need ${n} correct answers for a star.`,needLevel:n=>`You need ${n} correct answers for the next level.`,keepOn:`Practise a little more, you can do it!`,
+ haveT:n=>`You have ${n} gold coins!`,haveP:`Now you can buy stickers and carry on with your picture.`,buySt:`Buy stickers`,later:`Later`,
+ resetT:`Start again?`,resetP:`All your coins, stars, stickers and open island parts will be deleted.`,resetNo:`No, keep them`,resetYes:`Yes, delete`,guest:`GUEST`,
+ sc:{schiff:`The Pirate Ship`,meer:`The Underwater World`,dschungel:`The Jungle`,weltraum:`Outer Space`,dino:`Dino Valley`,burg:`The Knights' Castle`,nordpol:`The North Pole`,stadion:`The Football Stadium`,safari:`The Safari`,schatz:`The Treasure Chamber`},
+ st:{schiff:`Pirate ship`,palme:`Palm tree`,sonne:`Sun`,wolke:`Cloud`,moewe:`Seagull`,kokos:`Coconuts`,krabbe:`Crab`,papagei:`Parrot`,pirat1:`Pirate Paul`,pirat2:`Captain Kim`,truhe:`Treasure chest`,
+  wal:`Whale`,delfin:`Dolphin`,schildi:`Turtle`,oktopus:`Octopus`,fisch1:`Orange fish`,fisch2:`Yellow fish`,seestern:`Starfish`,muschel:`Shell`,korallen:`Corals`,qualle:`Jellyfish`,seepferd:`Seahorse`,truhe2:`Sunken chest`,
+  baum:`Jungle tree`,wasserfall:`Waterfall`,falter:`Butterfly`,blume:`Flower`,banane:`Bananas`,frosch:`Frog`,schlange:`Snake`,tukan:`Toucan`,affe:`Monkey`,tiger:`Tiger`,
+  erde:`Earth`,saturn:`Saturn`,mond:`Moon`,komet:`Comet`,satellit:`Satellite`,rakete:`Rocket`,ufo:`UFO`,astro:`Astronaut`,alien:`Alien`,
+  vulkan:`Volcano`,brachio:`Brachiosaurus`,trex:`T. rex`,tricera:`Triceratops`,ptero:`Pterosaur`,nest:`Dino nest`,farn:`Fern`,libelle:`Dragonfly`,
+  burg:`Castle`,drache:`Dragon`,ritter:`Knight`,pferd:`Horse`,zelt:`Tournament tent`,banner:`Flag`,schild:`Shield`,schwert:`Sword`,
+  eisberg:`Iceberg`,narwal:`Narwhal`,iglu:`Igloo`,schneemann:`Snowman`,eisbaer:`Polar bear`,robbe:`Seal`,pinguin:`Penguin`,baby:`Baby penguin`,
+  tor:`Goal`,torwart:`Goalkeeper`,tafel:`Scoreboard`,stuermer:`Striker`,ball:`Football`,pokal:`Trophy`,luxfahne:`Luxembourg flag`,loewe:`Red lion`,
+  akazie:`Acacia`,giraffe:`Giraffe`,elefant:`Elephant`,loewe2:`Lion`,zebra:`Zebra`,erdm:`Meerkat`,flamingo:`Flamingo`,vogel:`Weaver bird`,
+  goldberg:`Mountain of gold`,drache2:`Golden dragon`,krone:`Crown`,kelch:`Goblet`,lampe:`Magic lamp`,schwert2:`Jewelled sword`,diamant:`Diamond`,rubin:`Ruby`,karte:`Treasure map`,schluessel:`Golden key`}},
+
+fr:{code:'FR',lang:'Français',voice:'fr-FR',vre:/^fr/i,
+ title:`L’Île au trésor`,sub:`La grande aventure des tables de multiplication`,treasure:`Ton trésor`,sndA:`Activer ou couper le son`,albumA:`Ouvrir l’album d’autocollants`,sticker:`Album`,toMap:`Retour à la carte`,
+ langT:`Choisis ta langue`,koko:`Koko le perroquet`,mapA:`Carte de l’île au trésor`,
+ step1:`Résous des multiplications. Chaque bonne réponse te rapporte 10 pièces d’or.`,step2:`Plusieurs bonnes réponses d’affilée ? Tu gagnes des pièces bonus !`,step3:`Avec 7 bonnes réponses sur 10, la partie suivante de l’île s’ouvre.`,step4:`Avec tes pièces, achète des autocollants pour ton album. Complète toutes les images !`,step5:`Trouve le trésor dans la Grotte au trésor !`,
+ go:`Commencer l’aventure !`,reset:`Effacer ma progression et recommencer`,
+ mapT:`La carte au trésor`,mapP:`Touche une partie de l’île pour commencer.`,album:`Album d’autocollants`,howto:`Règles du jeu`,resume:`Continuer`,
+ trainT:`Entraînement aux tables`,trainP:`Entraîne-toi table par table. Tout est ouvert dès le début.`,
+ shopT:`Mon album d’autocollants`,shopP:`Achète des autocollants avec tes pièces d’or et complète l’image.`,tapSticker:`Touche un autocollant pour l’acheter.`,
+ rOk:`bonnes réponses`,rBad:`mauvaises réponses`,rCoin:`pièces d’or gagnées`,rTime:`temps de jeu`,again:`Rejouer`,nextLv:`Niveau suivant`,reviewT:`À revoir ensemble`,
+ lv:[
+  {name:`L’Île dorée`,short:`Île dorée`,dat:`l’Île dorée`,lvl:`Facile`,desc:`Les tables avec les nombres de 1 à 5.`},
+  {name:`La Jungle mystérieuse`,short:`Jungle`,dat:`la Jungle mystérieuse`,lvl:`Moyen`,desc:`Toutes les tables de 1 à 10.`},
+  {name:`La Grotte au trésor`,short:`Grotte au trésor`,dat:`la Grotte au trésor`,lvl:`Difficile`,desc:`Multiplications variées, petits problèmes et calcul mental.`}],
+ row:t=>t.length>1?{name:`Les tables de 1, 2, 5 et 10`,short:`1, 2, 5, 10`,lvl:`Entraînement`,desc:`Ces quatre tables sont faciles. Travaille-les ensemble !`}:{name:`La table de ${t[0]}`,short:`Table de ${t[0]}`,lvl:`Entraînement`,desc:`Seulement la table de ${t[0]}, dans le désordre.`},
+ level:n=>`Niveau ${n}`,nQ:n=>`${n} questions`,lockedShort:`fermé`,locked:`Encore fermé`,
+ resumeAt:(l,i,n)=>`Tu étais dans « ${l} », à la question ${i} sur ${n}.`,
+ eq:(a,b,c)=>`${a} fois ${b} égale ${c}`,fmt:(m,s)=>m?`${m} min ${s} s`:`${s} s`,
+ wt:[
+  [(n,a,b)=>`${n} trouve ${a} coffres au trésor. Dans chaque coffre, il y a ${b} pièces d’or. Combien de pièces d’or y a-t-il en tout ?`,`pièces d’or`],
+  [(n,a,b)=>`Un bateau pirate a ${b} canons. Combien de canons ont ${a} bateaux pirates en tout ?`,`canons`],
+  [(n,a,b)=>`${n} pose ${a} rangées de ${b} coquillages sur la plage. Combien de coquillages y a-t-il ?`,`coquillages`],
+  [(n,a,b)=>`Dans la jungle, il y a ${a} arbres. Sur chaque arbre, il y a ${b} perroquets. Combien de perroquets y a-t-il ?`,`perroquets`],
+  [(n,a)=>`Une araignée a 8 pattes. Combien de pattes ont ${a} araignées en tout ?`,`pattes`],
+  [(n,a)=>`Une étoile de mer a 5 bras. Combien de bras ont ${a} étoiles de mer en tout ?`,`bras`],
+  [(n,a)=>`Une semaine a 7 jours. Combien de jours y a-t-il dans ${a} semaines ?`,`jours`],
+  [(n,a,b)=>`Une promenade en bateau coûte ${b} euros par enfant. ${a} enfants y participent. Combien d’euros cela coûte-t-il en tout ?`,`euros`],
+  [(n,a,b)=>`${n} prépare ${a} sacs. Dans chaque sac, il faut ${b} pommes. Combien de pommes faut-il en tout ?`,`pommes`],
+  [(n,a)=>`Un singe mange 4 bananes par jour. Combien de bananes mange-t-il en ${a} jours ?`,`bananes`],
+  [(n,a,b)=>`Dans la grotte, il y a ${a} lanternes. Chaque lanterne a ${b} bougies. Combien de bougies y a-t-il ?`,`bougies`],
+  [(n,a)=>`Un scarabée a 6 pattes. Combien de pattes ont ${a} scarabées en tout ?`,`pattes`]],
+ type:{mul:`Multiplication`,miss:`Quel nombre manque ?`,pair:`Quel calcul convient ?`,word:`Petit problème`,tens:`Calcul mental`,plus:`Calcul mental`},
+ x1:`Multiplier par 1, c’est très facile : le nombre ne change pas.`,x10:o=>`Multiplier par 10 : écris simplement un 0 après le ${o}.`,means:(a,b)=>`${a} × ${b}, c’est ${a} fois le nombre ${b}.`,swap:(a,b)=>`Échange les nombres : ${a} × ${b}, c’est pareil que ${b} × ${a}.`,x9:`L’astuce pour 9 : multiplie d’abord par 10, puis enlève une fois le nombre.`,then:`puis`,and:`et`,split:a=>`Partage le calcul en deux parties faciles : ${a} = 5 + ${a-5}.`,together:`Ensemble :`,
+ countRow:(k,c)=>`Récite la table de ${k} et compte jusqu’à ${c} :`,missing:(m,e)=>`Le nombre qui manque est <b>${m}</b>, car <b>${e}</b>.`,
+ findPair:c=>`Fais chaque calcul et cherche ${c} :`,rightIs:e=>`La bonne réponse est <b>${e}</b>.`,wordHelp:(a,b)=>`Ici, il faut une multiplication : c’est ${a} fois ${b}.`,
+ tens1:`Calcule d’abord sans le zéro :`,tens2:`Puis remets le 0 :`,plus1:`On commence par la multiplication :`,plus2:`Puis on ajoute :`,
+ pic:n=>`Image ${n}`,ofN:(a,b)=>`${a} sur ${b}`,to:(a,b)=>`${a} à ${b}`,buyA:(n,p)=>`Acheter : ${n}, ${p} pièces`,buy:`Acheter et coller`,needCoins:n=>`Encore ${n} pièces`,
+ picDone:`L’image est complète !`,nextPic:n=>`Super ! L’image suivante est ouverte : ${n}.`,allPics:`Waouh ! Toutes tes images sont complètes. Tu es un vrai pirate des autocollants !`,goPic:`Image suivante`,
+ shortMsg:(n,c)=>`Il te manque ${c} pièces pour « ${n} ». Résous encore quelques calculs !`,moreT:`Il te faut plus de pièces d’or !`,moreP:(n,c)=>`Il te manque <b>${c} pièces</b> pour « ${n} ».`,moreP2:`Continue à jouer et à calculer. Chaque bonne réponse te donne 10 pièces. Ensuite, tu pourras acheter l’autocollant !`,toTreasureMap:`Aller à la carte`,practise:`Réviser les tables`,backAlbum:`Retour à l’album`,
+ doneMsg:`L’image est complète ! Bravo !`,glued:n=>`« ${n} » est dans ton album !`,
+ lockT:`Encore fermé !`,lockP:(d,n)=>`Un épais brouillard couvre ${d}. Réussis d’abord au moins 70 % au niveau ${n} et le brouillard disparaîtra.`,toLevel:n=>`Aller au niveau ${n}`,close:`Fermer`,
+ noTime:`Prends tout le temps qu’il te faut.`,timer2:`Jouer avec un chrono (20 secondes par question)`,timer3:`<b>Temps limité :</b> 30 secondes par question, 45 secondes pour les petits problèmes. Lis bien et reste calme !`,warn:`<b>Attention :</b> la partie que tu as commencée sera terminée.`,
+ per10:`10 pièces d’or pour chaque bonne réponse`,goal:(n,k)=>`Dès ${n} bonnes réponses (70 %), ${k==='star'?`tu gagnes une étoile`:k==='next'?`la partie suivante de l’île s’ouvre`:`tu trouves le trésor`}`,start:`C’est parti !`,back:`Retour`,
+ qOf:(i,n)=>`Question ${i} sur ${n}`,streak:n=>`${n} bonnes réponses d’affilée`,whichPair:c=>`Quel calcul donne ${c} ?`,typeAns:`Écris ta réponse`,del:`Effacer`,sec:s=>`${s} s`,
+ cheer:[`Tu vas y arriver !`,`Réfléchis bien !`,`En avant, pirate !`,`Je crois en toi !`,`Regarde bien !`],praise:[`Super !`,`Bien joué !`,`Exact !`,`Bravo !`,`Génial !`],sadTime:`Le temps est écoulé. Ce n’est pas grave !`,sad:`Presque ! Regarde.`,
+ toResult:`Voir mon résultat`,next:`Suivant`,right:`Exact !`,hear:`Écouter encore`,got10:`Tu gagnes 10 pièces d’or.`,bonus:(n,b)=>`${n} bonnes réponses d’affilée : +${b} pièces bonus !`,timeUp:`Le temps est écoulé !`,notQuite:`Pas tout à fait.`,solution:a=>`La réponse est ${a}.`,noLoss:`Pas de souci, tu ne perds aucune pièce.`,
+ starsA:n=>`${n} étoiles sur 3`,foundT:`Tu as trouvé le trésor !`,foundP:(c,n)=>`Fantastique ! Tu as réussi ${c} calculs sur ${n}. Tu es un vrai pirate des tables !`,perfect:`Parfait !`,trainDone:`Entraînement réussi !`,score:(c,n)=>`${c} bonnes réponses sur ${n}.`,knowRow:t=>`Tu connais très bien ${t.length>1?`ces tables`:`la table de ${t[0]}`} !`,all3:`Rejoue pour gagner les trois étoiles !`,levelDone:`Niveau réussi !`,fogGone:n=>`Le brouillard a disparu : ${n} est maintenant ouverte !`,waiting:n=>`${n} t’attend.`,
+ fought:`Bel effort !`,needStar:n=>`Il te faut ${n} bonnes réponses pour une étoile.`,needLevel:n=>`Il te faut ${n} bonnes réponses pour le niveau suivant.`,keepOn:`Entraîne-toi encore un peu, tu vas y arriver !`,
+ haveT:n=>`Tu as ${n} pièces d’or !`,haveP:`Tu peux maintenant acheter des autocollants et continuer ton image.`,buySt:`Acheter`,later:`Plus tard`,
+ resetT:`Recommencer ?`,resetP:`Toutes tes pièces, tes étoiles, tes autocollants et les parties ouvertes de l’île seront effacés.`,resetNo:`Non, je garde`,resetYes:`Oui, effacer`,guest:`EXT.`,
+ sc:{schiff:`Le bateau pirate`,meer:`Le monde sous-marin`,dschungel:`La jungle`,weltraum:`L’espace`,dino:`La vallée des dinos`,burg:`Le château fort`,nordpol:`Le pôle Nord`,stadion:`Le stade de foot`,safari:`Le safari`,schatz:`La salle du trésor`},
+ st:{schiff:`Bateau pirate`,palme:`Palmier`,sonne:`Soleil`,wolke:`Nuage`,moewe:`Mouette`,kokos:`Noix de coco`,krabbe:`Crabe`,papagei:`Perroquet`,pirat1:`Paul le pirate`,pirat2:`Capitaine Kim`,truhe:`Coffre au trésor`,
+  wal:`Baleine`,delfin:`Dauphin`,schildi:`Tortue`,oktopus:`Pieuvre`,fisch1:`Poisson orange`,fisch2:`Poisson jaune`,seestern:`Étoile de mer`,muschel:`Coquillage`,korallen:`Coraux`,qualle:`Méduse`,seepferd:`Hippocampe`,truhe2:`Coffre englouti`,
+  baum:`Grand arbre`,wasserfall:`Cascade`,falter:`Papillon`,blume:`Fleur`,banane:`Bananes`,frosch:`Grenouille`,schlange:`Serpent`,tukan:`Toucan`,affe:`Singe`,tiger:`Tigre`,
+  erde:`Terre`,saturn:`Saturne`,mond:`Lune`,komet:`Comète`,satellit:`Satellite`,rakete:`Fusée`,ufo:`OVNI`,astro:`Astronaute`,alien:`Extraterrestre`,
+  vulkan:`Volcan`,brachio:`Brachiosaure`,trex:`T-Rex`,tricera:`Tricératops`,ptero:`Ptérosaure`,nest:`Nid de dino`,farn:`Fougère`,libelle:`Libellule`,
+  burg:`Château fort`,drache:`Dragon`,ritter:`Chevalier`,pferd:`Cheval`,zelt:`Tente de tournoi`,banner:`Drapeau`,schild:`Bouclier`,schwert:`Épée`,
+  eisberg:`Iceberg`,narwal:`Narval`,iglu:`Igloo`,schneemann:`Bonhomme de neige`,eisbaer:`Ours polaire`,robbe:`Phoque`,pinguin:`Manchot`,baby:`Bébé manchot`,
+  tor:`But`,torwart:`Gardien de but`,tafel:`Tableau des scores`,stuermer:`Attaquant`,ball:`Ballon de foot`,pokal:`Coupe`,luxfahne:`Drapeau du Luxembourg`,loewe:`Lion rouge`,
+  akazie:`Acacia`,giraffe:`Girafe`,elefant:`Éléphant`,loewe2:`Lion`,zebra:`Zèbre`,erdm:`Suricate`,flamingo:`Flamant rose`,vogel:`Tisserin`,
+  goldberg:`Montagne d’or`,drache2:`Dragon doré`,krone:`Couronne`,kelch:`Calice`,lampe:`Lampe magique`,schwert2:`Épée aux joyaux`,diamant:`Diamant`,rubin:`Rubis`,karte:`Carte au trésor`,schluessel:`Clé en or`}}
+};
+const LKEY='schatzinsel-lang';
+let LG='de',T=TX.de;
+/* ?lang= in the link wins, then the saved choice. Children who already have a saved game stay in German. New players get their browser language. */
+function firstLang(){
+ let l=null;try{l=new URLSearchParams(location.search).get('lang')}catch(e){}
+ if(l&&TX[l=l.toLowerCase()])return l;
+ try{l=localStorage.getItem(LKEY)}catch(e){}
+ if(TX[l])return l;
+ if(S.started||S.total>0)return 'de';
+ for(const x of navigator.languages||[navigator.language||'']){const k=x.slice(0,2).toLowerCase();if(TX[k])return k}
+ return 'en'}
+function useLang(l){
+ LG=l;T=TX[l];document.documentElement.lang=l;document.title=T.title;
+ LV.forEach((L,i)=>Object.assign(L,L.train?T.row(L.tables):T.lv[i]));
+ SCENES.forEach(sc=>{sc.de=sc.de||sc.name;sc.name=T.sc?T.sc[sc.id]:sc.de;sc.st.forEach(t=>{t.de=t.de||t.n;t.n=T.st?T.st[t.id]:t.de})});
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+ document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.ta]));
+ document.querySelectorAll('[data-tt]').forEach(e=>e.title=T[e.dataset.tt]);
+ $('lgcode').textContent=T.code;$('langs').innerHTML=langBtns('lgb');smsg();pickVoice();
+}
+function setLang(l){if(!TX[l])return;try{localStorage.setItem(LKEY,l);SY&&SY.cancel()}catch(e){}
+ useLang(l);renderStart();
+ if(cur==='map')renderMap();else if(cur==='shop')renderShop();else if(cur==='play'&&R)repaintQ();else if(cur==='result'&&RES)paintResult()}
+const langBtns=cls=>Object.keys(TX).map(l=>`<button class="${cls}${l===LG?' on':''}" lang="${l}" data-act="lang" data-l="${l}" aria-pressed="${l===LG}">${TX[l].lang}</button>`).join('');
 
 /* ---------- save ---------- */
 const def={owned:['pirat','rot'],hat:'pirat',color:'rot',spent:0,unlocked:1,best:{},total:0,timer2:false,mute:false,round:null,started:false};
@@ -375,14 +589,14 @@ const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,i*.14,'triangle'));
 function sndIcon(){$('snd').innerHTML=S.mute?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M19.5 5a9 9 0 0 1 0 14"/></svg>'}
 
 /* ---------- speech ---------- */
-const SY=window.speechSynthesis;let deVoice=null;
-function pickVoice(){try{const v=SY.getVoices();deVoice=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}}
+const SY=window.speechSynthesis;let voice=null;
+function pickVoice(){if(!SY)return;try{const v=SY.getVoices(),w=T.voice.toLowerCase();voice=v.find(x=>x.lang.replace('_','-').toLowerCase()===w)||v.find(x=>T.vre.test(x.lang))||null}catch(e){}}
 if(SY){pickVoice();try{SY.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 function eqOf(q){if(q.type==='pair')return [q.a,q.b,q.c];return [q.a,q.b,q.a*q.b]}
 function say(text,done){if(S.mute||!SY){done&&done();return}
- try{SY.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=.85;u.pitch=1.1;
+ try{SY.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=T.voice;if(voice)u.voice=voice;u.rate=.85;u.pitch=1.1;
  let fin=false;const end=()=>{if(!fin){fin=true;done&&done()}};u.onend=end;u.onerror=end;setTimeout(end,5000);SY.speak(u)}catch(e){done&&done()}}
-const sayEq=(q,done)=>{const [a,b,c]=eqOf(q);say(`${a} mal ${b} gleich ${c}`,done)};
+const sayEq=(q,done)=>{const [a,b,c]=eqOf(q);say(T.eq(a,b,c),done)};
 
 /* ---------- art ---------- */
 const COLS={rot:{b:'#e8352b',y:'#ffcf3f',w:'#1f9e5a'},blau:{b:'#2a6fdb',y:'#ffd84d',w:'#1fb5a5'},gruen:{b:'#22a356',y:'#ffe066',w:'#2a6fdb'},rosa:{b:'#e84a9a',y:'#ffe3f1',w:'#8a5cc4'},gold:{b:'#f0b400',y:'#fff1a8',w:'#e8352b'}};
@@ -393,7 +607,7 @@ const HATS={
  krone:'<path d="M60 40l-2-24 13 11 13-17 13 17 13-11-2 24z" fill="#ffc928" stroke="#c98a00" stroke-width="3" stroke-linejoin="round"/><circle cx="84" cy="30" r="4" fill="#e8352b"/><circle cx="68" cy="33" r="3" fill="#2a6fdb"/><circle cx="100" cy="33" r="3" fill="#22a356"/>',
  zauber:'<path d="M58 40L90 2l18 38z" fill="#5b3fb0"/><path d="M52 40h64" stroke="#5b3fb0" stroke-width="8" stroke-linecap="round"/><path d="M84 22l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffc928"/><circle cx="96" cy="30" r="2.5" fill="#ffc928"/>'
 };
-const parrot=(mood='',hat,col)=>{const C=COLS[col||S.color||'rot']||COLS.rot;return `<svg viewBox="0 0 160 190" aria-label="Papagei Koko">
+const parrot=(mood='',hat,col)=>{const C=COLS[col||S.color||'rot']||COLS.rot;return `<svg viewBox="0 0 160 190" aria-label="${T.koko}">
 <path d="M18 168h124" stroke="#7a4a1e" stroke-width="10" stroke-linecap="round"/>
 <path d="M66 140l-14 44 12-2 10-40zM78 142l2 46 10-6-4-40z" fill="#2a6fdb"/>
 <ellipse cx="80" cy="110" rx="36" ry="46" fill="${C.b}"/>
@@ -423,15 +637,15 @@ const cloud=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#f
 function mapSVG(){
  const u=S.unlocked, b=S.best;
  const pin=(lv,x,y)=>{const L=LV[lv-1],open=lv<=u,st=(b[lv]||{}).stars||0;
-  return `<g class="zone" data-lv="${lv}" role="button" tabindex="0" aria-label="${L.name}, ${L.lvl}${open?'':', noch verschlossen'}">
+  return `<g class="zone" data-lv="${lv}" role="button" tabindex="0" aria-label="${L.name}, ${L.lvl}${open?'':', '+T.lockedShort}">
   <g class="pin"><rect class="pinbg" x="${x-112}" y="${y-30}" width="224" height="${open?84:60}" rx="22" fill="${open?'#fff':'#e4e9ee'}" stroke="${open?L.color:'#9aa9b6'}" stroke-width="5"/>
   <circle cx="${x-84}" cy="${y-2}" r="18" fill="${open?L.color:'#9aa9b6'}"/>
   ${open?`<text x="${x-84}" y="${y+7}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26" fill="#fff">${lv}</text>`:`<svg x="${x-100}" y="${y-18}" width="32" height="32" viewBox="0 0 40 40"><use href="#i-lock"/></svg>`}
   <text x="${x-58}" y="${y-4}" font-family="Baloo 2,sans-serif" font-weight="800" font-size="21" fill="#1d2b3a">${L.short}</text>
-  <text x="${x-58}" y="${y+17}" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#4b5b6b">${L.lvl}${open?'':' · verschlossen'}</text>
+  <text x="${x-58}" y="${y+17}" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#4b5b6b">${L.lvl}${open?'':' · '+T.lockedShort}</text>
   ${open?[0,1,2].map(i=>`<svg x="${x-48+i*34}" y="${y+22}" width="28" height="28" viewBox="0 0 40 40"><use href="#i-star${i<st?'':'0'}"/></svg>`).join(''):''}
   </g></g>`};
- return `<svg viewBox="0 0 800 520" role="img" aria-label="Karte der Schatzinsel">
+ return `<svg viewBox="0 0 800 520" role="img" aria-label="${T.mapA}">
  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient>
  <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f2c36b"/></linearGradient>
  <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7a2b8"/><stop offset="1" stop-color="#6e6884"/></linearGradient></defs>
@@ -472,20 +686,8 @@ function chestSVG(open){return `<svg viewBox="0 0 300 230" aria-hidden="true">
 
 /* ---------- questions ---------- */
 const names=['Lena','Tom','Noah','Emma','Luca','Mia','Ben','Sofia','Léa','Liam','Ella','Max','Nora','Leo'];
-const WT=[
- {t:(n,a,b)=>`${n} findet ${a} Schatzkisten. In jeder Kiste liegen ${b} Goldmünzen. Wie viele Goldmünzen sind es zusammen?`,u:'Goldmünzen'},
- {t:(n,a,b)=>`Ein Piratenschiff hat ${b} Kanonen. Wie viele Kanonen haben ${a} Piratenschiffe zusammen?`,u:'Kanonen'},
- {t:(n,a,b)=>`${n} legt ${a} Reihen mit je ${b} Muscheln an den Strand. Wie viele Muscheln sind es?`,u:'Muscheln'},
- {t:(n,a,b)=>`Im Dschungel stehen ${a} Bäume. Auf jedem Baum sitzen ${b} Papageien. Wie viele Papageien sind es?`,u:'Papageien'},
- {t:(n,a)=>`Eine Spinne hat 8 Beine. Wie viele Beine haben ${a} Spinnen zusammen?`,u:'Beine',b:8},
- {t:(n,a)=>`Ein Seestern hat 5 Arme. Wie viele Arme haben ${a} Seesterne zusammen?`,u:'Arme',b:5},
- {t:(n,a)=>`Eine Woche hat 7 Tage. Wie viele Tage haben ${a} Wochen?`,u:'Tage',b:7},
- {t:(n,a,b)=>`Eine Bootsfahrt kostet ${b} Euro pro Kind. ${a} Kinder fahren mit. Wie viel Euro kostet das zusammen?`,u:'Euro'},
- {t:(n,a,b)=>`${n} packt ${a} Tüten. In jede Tüte kommen ${b} Äpfel. Wie viele Äpfel braucht ${n}?`,u:'Äpfel'},
- {t:(n,a)=>`Ein Affe isst jeden Tag 4 Bananen. Wie viele Bananen isst er in ${a} Tagen?`,u:'Bananen',b:4},
- {t:(n,a,b)=>`In der Höhle hängen ${a} Laternen. Jede Laterne hat ${b} Kerzen. Wie viele Kerzen sind es?`,u:'Kerzen'},
- {t:(n,a)=>`Ein Käfer hat 6 Beine. Wie viele Beine haben ${a} Käfer zusammen?`,u:'Beine',b:6}
-];
+const WTB=[0,0,0,0,8,5,7,0,0,4,0,6]; /* fixed second number, 0 = random */
+const wText=q=>q.w===undefined?q.text:T.wt[q.w][0](q.nm,q.a,q.b),wUnit=q=>q.w===undefined?q.u:T.wt[q.w][1];
 
 function mulQ(a,b,mode){return {type:'mul',a,b,ans:a*b,mode,plain:`${a} × ${b}`}}
 function genRound(lv){
@@ -509,7 +711,7 @@ function genRound(lv){
  else{
   let c=0;while(c<4&&guard++<2000){const a=rnd(3,10),b=rnd(3,10);if(add(mulQ(a,b,'input'),pairKey(a,b)))c++}
   c=0;while(c<4&&guard++<2000){const a=rnd(2,10),b=rnd(3,10);if(add({type:'miss',a,b,ans:a,mode:'choice',plain:`? × ${b} = ${a*b}`},'s'+a+'x'+b))c++}
-  shuffle([...WT.keys()]).slice(0,6).forEach(i=>{const w=WT[i],a=rnd(3,9),b=w.b||rnd(3,9);add({type:'word',a,b,ans:a*b,mode:'choice',text:w.t(names[rnd(0,names.length-1)],a,b),u:w.u,plain:w.t('',a,b).replace(/^ /,'').slice(0,60)+'…',t:45},'w'+i)});
+  shuffle([...WTB.keys()]).slice(0,6).forEach(i=>{const a=rnd(3,9),b=WTB[i]||rnd(3,9);add({type:'word',a,b,ans:a*b,mode:'choice',w:i,nm:names[rnd(0,names.length-1)],t:45},'w'+i)});
   c=0;while(c<3&&guard++<2000){const a=rnd(2,9),d=rnd(2,5);if(add({type:'tens',a,b:d*10,d,ans:a*d*10,mode:'input',plain:`${a} × ${d*10}`},'t'+a+'x'+d))c++}
   c=0;while(c<3&&guard++<2000){const a=rnd(2,9),b=rnd(2,9),p=rnd(2,9);if(add({type:'plus',a,b,p,ans:a*b+p,mode:'input',plain:`${a} × ${b} + ${p}`},'p'+a+'x'+b))c++}
   shuffle(out);
@@ -528,27 +730,26 @@ function options(q){
  let k=1;while(s.size<4){s.add(q.ans+k*3);k++}
  return shuffle([...s]);
 }
-const typeName={mul:'Einmaleins',miss:'Welche Zahl fehlt?',pair:'Welche Aufgabe passt?',word:'Sachaufgabe',tens:'Kopfrechnen',plus:'Kopfrechnen'};
 
 function dots(a,b){if(a*b>60||a>10)return '';return `<div class="dots" aria-hidden="true">${Array.from({length:a},()=>`<div>${'<i></i>'.repeat(b)}</div>`).join('')}</div>`}
 function explain(q){
  const {a,b,ans}=q;
  if(q.type==='mul'){
   let s='';
-  if(a===1||b===1)s=`<p>Mal 1 ist ganz leicht: Die Zahl bleibt gleich. <b>${a} × ${b} = ${ans}</b></p>`;
-  else if(b===10||a===10){const o=a===10?b:a;s=`<p>Mal 10: Hänge an die ${o} einfach eine 0 an. <b>${a} × ${b} = ${ans}</b></p>`}
-  else if(a<=5)s=`<p>${a} × ${b} heißt: ${a}-mal die ${b}.</p><p><b>${Array(a).fill(b).join(' + ')} = ${ans}</b></p>`;
-  else if(b<=5)s=`<p>Tausche die Zahlen: ${a} × ${b} ist dasselbe wie ${b} × ${a}.</p><p><b>${Array(b).fill(a).join(' + ')} = ${ans}</b></p>`;
-  else if(a===9||b===9){const o=a===9?b:a;s=`<p>Trick für mal 9: Rechne erst mal 10 und nimm dann einmal weg.</p><p><b>10 × ${o} = ${o*10}</b>, dann <b>${o*10} − ${o} = ${ans}</b></p>`}
-  else s=`<p>Teile die Aufgabe in zwei leichte Teile: ${a} = 5 + ${a-5}.</p><p><b>5 × ${b} = ${5*b}</b> und <b>${a-5} × ${b} = ${(a-5)*b}</b></p><p>Zusammen: <b>${5*b} + ${(a-5)*b} = ${ans}</b></p>`;
+  if(a===1||b===1)s=`<p>${T.x1} <b>${a} × ${b} = ${ans}</b></p>`;
+  else if(b===10||a===10){const o=a===10?b:a;s=`<p>${T.x10(o)} <b>${a} × ${b} = ${ans}</b></p>`}
+  else if(a<=5)s=`<p>${T.means(a,b)}</p><p><b>${Array(a).fill(b).join(' + ')} = ${ans}</b></p>`;
+  else if(b<=5)s=`<p>${T.swap(a,b)}</p><p><b>${Array(b).fill(a).join(' + ')} = ${ans}</b></p>`;
+  else if(a===9||b===9){const o=a===9?b:a;s=`<p>${T.x9}</p><p><b>10 × ${o} = ${o*10}</b>, ${T.then} <b>${o*10} − ${o} = ${ans}</b></p>`}
+  else s=`<p>${T.split(a)}</p><p><b>5 × ${b} = ${5*b}</b> ${T.and} <b>${a-5} × ${b} = ${(a-5)*b}</b></p><p>${T.together} <b>${5*b} + ${(a-5)*b} = ${ans}</b></p>`;
   return s+dots(a,b);
  }
  if(q.type==='miss'){const kn=q.pos?a:b,m=q.pos?b:a,row=Array.from({length:10},(_,i)=>(i+1)*kn);
-  return `<p>Sage die ${kn}er-Reihe auf und zähle mit, bis du bei ${a*b} bist:</p><div class="seq">${row.map((v,i)=>`<span class="${i+1===m?'hit':''}">${v}</span>`).join('')}</div><p>Die fehlende Zahl ist <b>${m}</b>, denn <b>${a} × ${b} = ${a*b}</b>.</p>`}
- if(q.type==='pair')return `<p>Rechne jede Aufgabe aus und suche die ${q.c}:</p><div class="seq">${(q.opts||[q.ans]).map(o=>{const [x,y]=o.split(' × ').map(Number);return `<span class="${x*y===q.c?'hit':''}">${o} = ${x*y}</span>`}).join('')}</div><p>Richtig ist <b>${q.ans} = ${q.c}</b>.</p>`+dots(a,b);
- if(q.type==='word')return `<p>Hier brauchst du eine Mal-Aufgabe: Es sind ${a}-mal ${b}.</p><p><b>${a} × ${b} = ${ans} ${q.u}</b></p>`+dots(a,b);
- if(q.type==='tens')return `<p>Rechne zuerst ohne die Null: <b>${a} × ${q.d} = ${a*q.d}</b>.</p><p>Dann hängst du die 0 wieder an: <b>${a} × ${b} = ${ans}</b></p>`;
- if(q.type==='plus')return `<p>Zuerst kommt das Mal-Rechnen: <b>${a} × ${b} = ${a*b}</b>.</p><p>Dann rechnest du plus: <b>${a*b} + ${q.p} = ${ans}</b></p>`;
+  return `<p>${T.countRow(kn,a*b)}</p><div class="seq">${row.map((v,i)=>`<span class="${i+1===m?'hit':''}">${v}</span>`).join('')}</div><p>${T.missing(m,`${a} × ${b} = ${a*b}`)}</p>`}
+ if(q.type==='pair')return `<p>${T.findPair(q.c)}</p><div class="seq">${(q.opts||[q.ans]).map(o=>{const [x,y]=o.split(' × ').map(Number);return `<span class="${x*y===q.c?'hit':''}">${o} = ${x*y}</span>`}).join('')}</div><p>${T.rightIs(`${q.ans} = ${q.c}`)}</p>`+dots(a,b);
+ if(q.type==='word')return `<p>${T.wordHelp(a,b)}</p><p><b>${a} × ${b} = ${ans} ${wUnit(q)}</b></p>`+dots(a,b);
+ if(q.type==='tens')return `<p>${T.tens1} <b>${a} × ${q.d} = ${a*q.d}</b>.</p><p>${T.tens2} <b>${a} × ${b} = ${ans}</b></p>`;
+ if(q.type==='plus')return `<p>${T.plus1} <b>${a} × ${b} = ${a*b}</b>.</p><p>${T.plus2} <b>${a*b} + ${q.p} = ${ans}</b></p>`;
  return '';
 }
 
@@ -564,7 +765,7 @@ function show(id){
 const elapsed=()=>R?R.elapsed+(R.seg?Date.now()-R.seg:0):0;
 function pauseClock(){if(R){R.elapsed=elapsed();R.seg=0;saveRound()}}
 function saveRound(){S.round=R?Object.assign({},R,{elapsed:elapsed(),seg:0,locked:false}):null;persist()}
-function fmt(ms){const s=Math.round(ms/1000),m=Math.floor(s/60);return m?`${m} Min. ${s%60} Sek.`:`${s} Sek.`}
+function fmt(ms){const s=Math.round(ms/1000),m=Math.floor(s/60);return T.fmt(m,s%60)}
 
 function renderStart(){$('heroart').innerHTML=`<svg viewBox="0 0 420 360" aria-hidden="true">
  <ellipse cx="210" cy="300" rx="200" ry="56" fill="#f2c36b"/><ellipse cx="210" cy="292" rx="186" ry="46" fill="#ffe7a3"/>
@@ -577,11 +778,11 @@ function renderStart(){$('heroart').innerHTML=`<svg viewBox="0 0 420 360" aria-h
 
 function renderMap(){
  $('mapbox').innerHTML=mapSVG();
- $('trains').innerHTML=LV.filter(L=>L.train).map(L=>{const st=(S.best[L.id]||{}).stars||0;return `<button class="tr" data-lv="${L.id}"><span class="nr${L.tables.length>1?' sm':''}" style="background:${L.color}">${L.nr}</span><b>${L.tables.length>1?'1, 2, 5, 10':L.tables[0]+'er-Reihe'}</b><small>${L.n} Fragen</small><span class="st">${[0,1,2].map(i=>icon(i<st?'i-star':'i-star0',22)).join('')}</span></button>`}).join('');
+ $('trains').innerHTML=LV.filter(L=>L.train).map(L=>{const st=(S.best[L.id]||{}).stars||0;return `<button class="tr" data-lv="${L.id}"><span class="nr${L.tables.length>1?' sm':''}" style="background:${L.color}">${L.nr}</span><b>${L.short}</b><small>${T.nQ(L.n)}</small><span class="st">${[0,1,2].map(i=>icon(i<st?'i-star':'i-star0',22)).join('')}</span></button>`}).join('');
  $('levels').innerHTML=LV.filter(L=>!L.train).map(L=>{const open=L.id<=S.unlocked,st=(S.best[L.id]||{}).stars||0;
-  return `<button class="lv ${open?'':'lock'}" data-lv="${L.id}"><span class="tag" style="background:${open?L.color:'#8696a5'}">Level ${L.id} · ${L.lvl}</span><b>${L.name}</b><span>${L.n} Fragen. ${L.desc}</span>${open?`<span class="st">${[0,1,2].map(i=>icon(i<st?'i-star':'i-star0',24)).join('')}</span>`:`<span style="display:flex;gap:6px;align-items:center;font-weight:800">${icon('i-lock',22)} Noch verschlossen</span>`}</button>`}).join('');
+  return `<button class="lv ${open?'':'lock'}" data-lv="${L.id}"><span class="tag" style="background:${open?L.color:'#8696a5'}">${T.level(L.id)} · ${L.lvl}</span><b>${L.name}</b><span>${T.nQ(L.n)}. ${L.desc}</span>${open?`<span class="st">${[0,1,2].map(i=>icon(i<st?'i-star':'i-star0',24)).join('')}</span>`:`<span style="display:flex;gap:6px;align-items:center;font-weight:800">${icon('i-lock',22)} ${T.locked}</span>`}</button>`}).join('');
  const r=S.round;$('resume').hidden=!r;
- if(r)$('resumeTxt').textContent=`Du warst in „${LV[r.level-1].name}“ bei Frage ${r.i+1} von ${r.qs.length}.`;
+ if(r)$('resumeTxt').textContent=T.resumeAt(LV[r.level-1].name,r.i+1,r.qs.length);
 }
 
 const nest=(svg,x,y,w,h)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
@@ -699,44 +900,49 @@ const SCENES=[
   st:[W('goldberg','Goldberg',3,400,470,1.3,G2.goldberg,'-120 -96 240 98'),W('drache2','Golddrache',3,600,150,.9,drache('#ffc21a','#e0a000'),'-155 -88 280 130'),W('krone','Krone',2,400,345,.9,G2.krone,'-60 -60 120 82'),W('kelch','Kelch',2,220,460,1,G2.kelch,'-38 -100 76 102'),W('lampe','Wunderlampe',2,700,465,1,G2.lampe,'-55 -116 140 120'),W('schwert2','Juwelenschwert',2,590,450,1,G2.schwert,'-60 -85 120 130'),W('diamant','Diamant',1,110,460,1,G2.diamant,'-32 -32 64 64'),W('rubin','Rubin',1,300,470,1,G2.rubin,'-24 -28 48 52'),W('karte','Schatzkarte',1,510,478,.8,G2.karte,'-48 -34 96 68'),W('schluessel','Goldschlüssel',1,150,250,1,G2.schluessel,'-56 -22 104 40')]}
 ];
 SCENES.forEach((sc,i)=>sc.st.forEach(t=>t.p=PR[i][t.w-1]));
-const stk=(g,cls)=>`<g class="${cls}"><g class="sh" transform="translate(3 4)">${g}</g><g class="ol">${g}</g>${g}</g>`;
+const art=g=>g.replace('>GAST<',`>${T.guest}<`).replace('Papagei Koko',T.koko); /* words inside the sticker pictures */
+const stk=(g0,cls,g=art(g0))=>`<g class="${cls}"><g class="sh" transform="translate(3 4)">${g}</g><g class="ol">${g}</g>${g}</g>`;
 const cheapest=()=>{for(let i=0;i<SCENES.length;i++){if(!sceneOpen(i))break;const l=SCENES[i].st.filter(t=>!owned(t.id));if(l.length)return Math.min(...l.map(t=>t.p))}return Infinity};
 function stickerHint(){const c=bal()>=cheapest();$('shopbtn').classList.toggle('can',c);return c}
 const owned=id=>(S.stickers||[]).includes(id);
 const sceneDone=sc=>sc.st.every(t=>owned(t.id));
 const sceneOpen=i=>i===0||sceneDone(SCENES[i-1]);
-let curScene=0,justGot=null;
+let curScene=0,justGot=null,smsgF=()=>T.tapSticker;
+function smsg(f){if(f)smsgF=f;$('smsg').textContent=smsgF()}
 function renderShop(){
  if(!sceneOpen(curScene))curScene=0;
  const sc=SCENES[curScene];
  $('sbal').textContent=bal();
- $('stabs').innerHTML=SCENES.map((x,i)=>{const n=x.st.filter(t=>owned(t.id)).length,op=sceneOpen(i),pr=PR[i];return `<button class="stab${i===curScene?' on':''}${n===x.st.length?' full':''}" data-act="scene" data-i="${i}" ${op?'':'disabled'}><small>${op?'':icon('i-lock',16)} Bild ${i+1}</small><b>${x.name}</b><span class="mini"><i style="width:${n/x.st.length*100}%"></i></span><small>${n} von ${x.st.length} · ${icon('i-coin',16)} ${pr[0]} bis ${pr[2]}</small></button>`}).join('');
+ $('stabs').innerHTML=SCENES.map((x,i)=>{const n=x.st.filter(t=>owned(t.id)).length,op=sceneOpen(i),pr=PR[i];return `<button class="stab${i===curScene?' on':''}${n===x.st.length?' full':''}" data-act="scene" data-i="${i}" ${op?'':'disabled'}><small>${op?'':icon('i-lock',16)} ${T.pic(i+1)}</small><b>${x.name}</b><span class="mini"><i style="width:${n/x.st.length*100}%"></i></span><small>${T.ofN(n,x.st.length)} · ${icon('i-coin',16)} ${T.to(pr[0],pr[2])}</small></button>`}).join('');
  $('scene').innerHTML=`<svg viewBox="0 0 800 500" role="img" aria-label="${sc.name}">${sc.bg}${sc.st.map(t=>{const o=owned(t.id);
-  return `<g transform="translate(${t.x} ${t.y}) scale(${t.s})"${o?'':` class="slot" data-act="buyst" data-id="${t.id}" role="button" tabindex="0" aria-label="${t.n} kaufen, ${t.p} Münzen"`}>${o?stk(t.g,justGot===t.id?'stk new':'stk'):`<g class="sil">${t.g}</g>`}${o?'':`<g transform="scale(${1/t.s})"><circle r="17" fill="#fff" stroke="#c98a00" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#7a4a1e">${t.p}</text></g>`}</g>`}).join('')}</svg>`;
+  return `<g transform="translate(${t.x} ${t.y}) scale(${t.s})"${o?'':` class="slot" data-act="buyst" data-id="${t.id}" role="button" tabindex="0" aria-label="${T.buyA(t.n,t.p)}"`}>${o?stk(t.g,justGot===t.id?'stk new':'stk'):`<g class="sil">${art(t.g)}</g>`}${o?'':`<g transform="scale(${1/t.s})"><circle r="17" fill="#fff" stroke="#c98a00" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#7a4a1e">${t.p}</text></g>`}</g>`}).join('')}</svg>`;
  const left=sc.st.filter(t=>!owned(t.id));
- $('shoplist').innerHTML=left.length?left.slice().sort((a,b)=>a.p-b.p).map(t=>{const can=bal()>=t.p;return `<div class="item"><svg class="pv" viewBox="${t.vb}" aria-hidden="true">${stk(t.g,'stk')}</svg><b>${t.n}</b><span class="price">${icon('i-coin',22)}${t.p}</span><button class="buy" data-act="buyst" data-id="${t.id}" ${can?'':'disabled'}>${can?'Kaufen und einkleben':`Noch ${t.p-bal()} Münzen`}</button></div>`}).join(''):`<div class="card done"><h3>Das Bild ist fertig!</h3><p>${curScene<SCENES.length-1?`Super! Jetzt ist das nächste Bild frei: ${SCENES[curScene+1].name}.`:'Wow! Du hast alle Bilder voll. Du bist ein echter Sticker-Pirat!'}</p>${curScene<SCENES.length-1?`<button class="big gold" data-act="scene" data-i="${curScene+1}">Zum nächsten Bild</button>`:''}</div>`;
+ $('shoplist').innerHTML=left.length?left.slice().sort((a,b)=>a.p-b.p).map(t=>{const can=bal()>=t.p;return `<div class="item"><svg class="pv" viewBox="${t.vb}" aria-hidden="true">${stk(t.g,'stk')}</svg><b>${t.n}</b><span class="price">${icon('i-coin',22)}${t.p}</span><button class="buy" data-act="buyst" data-id="${t.id}" ${can?'':'disabled'}>${can?T.buy:T.needCoins(t.p-bal())}</button></div>`}).join(''):`<div class="card done"><h3>${T.picDone}</h3><p>${curScene<SCENES.length-1?T.nextPic(SCENES[curScene+1].name):T.allPics}</p>${curScene<SCENES.length-1?`<button class="big gold" data-act="scene" data-i="${curScene+1}">${T.goPic}</button>`:''}</div>`;
  justGot=null;stickerHint();
 }
 function buySticker(id){const sc=SCENES[curScene],t=sc.st.find(x=>x.id===id);if(!t||owned(id))return;
- if(bal()<t.p){const need=t.p-bal();sBad();$('smsg').textContent=`Für ${t.n} brauchst du noch ${need} Münzen. Löse noch ein paar Aufgaben!`;
-  dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">Du brauchst mehr Goldmünzen!</h2><p>Für ${t.n} fehlen dir noch <b>${need} Münzen</b>.</p><p>Spiel weiter und löse Aufgaben. Für jede richtige Antwort bekommst du 10 Münzen. Dann kannst du den Sticker kaufen!</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="map">Zur Schatzkarte</button><button class="big sea" data-act="train">Einmaleins üben</button><button class="big ghost" data-act="close">Zurück zum Album</button></div></div>`);return}
+ if(bal()<t.p){const need=t.p-bal();sBad();smsg(()=>T.shortMsg(t.n,need));
+  dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.moreT}</h2><p>${T.moreP(t.n,need)}</p><p>${T.moreP2}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="map">${T.toTreasureMap}</button><button class="big sea" data-act="train">${T.practise}</button><button class="big ghost" data-act="close">${T.backAlbum}</button></div></div>`);return}
  S.stickers=(S.stickers||[]).concat(id);S.spent=(S.spent||0)+t.p;persist();justGot=id;$('total').textContent=bal();
  const done=sceneDone(sc);
- if(done){sWin();confetti();$('smsg').textContent='Das Bild ist fertig! Toll gemacht!'}else{sOk();$('smsg').textContent=`${t.n} ist eingeklebt!`}
+ if(done){sWin();confetti();smsg(()=>T.doneMsg)}else{sOk();smsg(()=>T.glued(t.n))}
  renderShop()}
 
 function dialog(html){$('dcard').innerHTML=html;$('dlg').classList.add('on');const f=$('dcard').querySelector('button');f&&f.focus()}
-function closeDlg(){$('dlg').classList.remove('on')}
+let held=null;
+function closeDlg(){$('dlg').classList.remove('on');if(held){const h=held;held=null;if(cur==='play'&&R&&!R.locked)startTimer(h[0],h[1])}}
+function langDialog(){if(tick){held=[tSec,Math.max(0,tEnd-Date.now())];stopTimer()}
+ dialog(`<h2 id="dtitle">${T.langT}</h2>${langBtns('lgd')}`);const o=$('dcard').querySelector('.on');o&&o.focus()}
 
 function openLevel(lv){
  const L=LV[lv-1];
- if(!L.train&&lv>S.unlocked){dialog(`<h2>Noch verschlossen!</h2><p>Dichter Nebel liegt über ${L.dat}. Schaffe zuerst mindestens 70 % in Level ${lv-1}, dann verschwindet der Nebel.</p><div class="btns"><button class="big" data-act="open" data-lv="${lv-1}">Zu Level ${lv-1}</button><button class="big ghost" data-act="close">Schließen</button></div>`);return}
+ if(!L.train&&lv>S.unlocked){dialog(`<h2 id="dtitle">${T.lockT}</h2><p>${T.lockP(L.dat,lv-1)}</p><div class="btns"><button class="big" data-act="open" data-lv="${lv-1}">${T.toLevel(lv-1)}</button><button class="big ghost" data-act="close">${T.close}</button></div>`);return}
  let extra='';
- if(lv===1||L.train)extra='<p>Du hast so viel Zeit, wie du brauchst.</p>';
- if(lv===2)extra=`<label class="tog"><input type="checkbox" id="t2" ${S.timer2?'checked':''}> Mit Timer spielen (20 Sekunden pro Frage)</label>`;
- if(lv===3)extra='<p><b>Zeitlimit:</b> 30 Sekunden pro Aufgabe, bei Sachaufgaben 45 Sekunden. Lies genau und bleib ruhig!</p>';
- const warn=S.round&&S.round.level!==lv?'<p><b>Achtung:</b> Dein angefangenes Spiel wird dann beendet.</p>':'';
- dialog(`<span class="tag" style="display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:2px 12px;background:${L.color}">${L.train?'Einmaleins-Training':`Level ${lv} · ${L.lvl}`}</span><h2 id="dtitle" style="margin-top:8px">${L.name}</h2><p>${L.desc}</p><ul><li>${L.n} Fragen</li><li>10 Goldmünzen für jede richtige Antwort</li><li>Ab ${Math.ceil(L.n*.7)} richtigen Antworten (70 %) ${L.train?'bekommst du einen Stern':lv<3?'öffnet sich der nächste Inselteil':'findest du den Schatz'}</li></ul>${extra}${warn}<div class="btns"><button class="big green" data-act="start" data-lv="${lv}">Los geht's!</button><button class="big ghost" data-act="close">Zurück</button></div>`);
+ if(lv===1||L.train)extra=`<p>${T.noTime}</p>`;
+ if(lv===2)extra=`<label class="tog"><input type="checkbox" id="t2" ${S.timer2?'checked':''}> ${T.timer2}</label>`;
+ if(lv===3)extra=`<p>${T.timer3}</p>`;
+ const warn=S.round&&S.round.level!==lv?`<p>${T.warn}</p>`:'';
+ dialog(`<span class="tag" style="display:inline-block;color:#fff;font-weight:800;border-radius:99px;padding:2px 12px;background:${L.color}">${L.train?T.trainT:`${T.level(lv)} · ${L.lvl}`}</span><h2 id="dtitle" style="margin-top:8px">${L.name}</h2><p>${L.desc}</p><ul><li>${T.nQ(L.n)}</li><li>${T.per10}</li><li>${T.goal(Math.ceil(L.n*.7),L.train?'star':lv<3?'next':'end')}</li></ul>${extra}${warn}<div class="btns"><button class="big green" data-act="start" data-lv="${lv}">${T.start}</button><button class="big ghost" data-act="close">${T.back}</button></div>`);
 }
 
 function startRound(lv){
@@ -745,57 +951,94 @@ function startRound(lv){
  R={level:lv,qs:genRound(lv),i:0,correct:0,wrong:0,coins:0,streak:0,bestStreak:0,wrongList:[],elapsed:0,seg:0,timer:lv===3?30:(lv===2&&S.timer2?20:0)};
  S.started=true;saveRound();enterPlay();
 }
-function enterPlay(){if(R.i>=R.qs.length){R.seg=0;cur='play';return finish()}show('play');R.seg=Date.now();$('pname').textContent=LV[R.level-1].name;renderQ()}
+function enterPlay(){if(R.i>=R.qs.length){R.seg=0;cur='play';return finish()}show('play');R.seg=Date.now();renderQ()}
 
 function renderQ(){
- clearTimeout(auto);R.locked=false;typed='';
- const q=R.qs[R.i],n=R.qs.length;
- $('pbar').style.width=(R.i/n*100)+'%';$('ptxt').textContent=`Frage ${R.i+1} von ${n}`;
- $('rcoins').textContent=R.coins;$('qtype').textContent=typeName[q.type];
- $('streak').hidden=R.streak<2;$('streak').innerHTML=icon('i-fire',22)+` ${R.streak} richtig in Folge`;
+ clearTimeout(auto);R.locked=false;typed='';FB=null;
+ const q=R.qs[R.i],k=rnd(0,4);
+ paintQ(q,R.i);buddy('',()=>T.cheer[k]);
+ startTimer(q.t&&R.timer?q.t:R.timer);
+}
+function repaintQ(){
+ if(!R.locked){paintQ(R.qs[R.i],R.i);buddy();return}
+ paintQ(R.qs[R.i-1],R.i-1);buddy();markAns();paintFb();paintLeft();
+}
+function paintQ(q,i){
+ const n=R.qs.length;$('pname').textContent=LV[R.level-1].name;
+ $('pbar').style.width=(i/n*100)+'%';$('ptxt').textContent=T.qOf(i+1,n);
+ $('rcoins').textContent=R.coins;$('qtype').textContent=T.type[q.type];
+ $('streak').hidden=R.streak<2;$('streak').innerHTML=icon('i-fire',22)+' '+T.streak(R.streak);
  $('fb').className='fb';$('fb').innerHTML='';
- if(q.type==='word')$('qbox').innerHTML=`<p class="qtext word">${q.text}</p>`;
+ if(q.type==='word')$('qbox').innerHTML=`<p class="qtext word">${wText(q)}</p>`;
  else if(q.type==='miss')$('qbox').innerHTML=q.pos?`<p class="qtext">${q.a} × <span class="q">?</span> = ${q.a*q.b}</p>`:`<p class="qtext"><span class="q">?</span> × ${q.b} = ${q.a*q.b}</p>`;
- else if(q.type==='pair')$('qbox').innerHTML=`<p class="qlabel">Welche Aufgabe ergibt ${q.c}?</p><p class="qtext"><span class="q">?</span> × <span class="q">?</span> = ${q.c}</p>`;
+ else if(q.type==='pair')$('qbox').innerHTML=`<p class="qlabel">${T.whichPair(q.c)}</p><p class="qtext"><span class="q">?</span> × <span class="q">?</span> = ${q.c}</p>`;
  else if(q.type==='plus')$('qbox').innerHTML=`<p class="qtext">${q.a} × ${q.b} + ${q.p} = <span class="q">?</span></p>`;
  else $('qbox').innerHTML=`<p class="qtext">${q.a} × ${q.b} = <span class="q">?</span></p>`;
  if(q.mode==='choice'){const o=q.opts&&q.opts.length?q.opts:options(q);q.opts=o;$('abox').innerHTML=`<div class="choices">${o.map(v=>`<button class="ch${q.type==='pair'?' pair':''}" data-v="${v}">${v}</button>`).join('')}</div>`}
- else{$('abox').innerHTML=`<div class="inp"><div class="disp empty" id="disp" aria-live="polite">Tippe deine Antwort</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="del" data-d="del" aria-label="Löschen">Löschen</button><button data-d="0">0</button><button class="okk" data-d="ok">OK</button></div></div>`}
- buddy('',['Du schaffst das!','Denk gut nach!','Los geht\'s, Pirat!','Ich glaube an dich!','Schau genau hin!'][rnd(0,4)]);
- const t=q.t&&R.timer?q.t:R.timer;startTimer(t);
+ else{$('abox').innerHTML=`<div class="inp"><div class="disp${typed?'':' empty'}" id="disp" aria-live="polite">${typed||T.typeAns}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}<button class="del" data-d="del" aria-label="${T.del}">${T.del}</button><button data-d="0">0</button><button class="okk" data-d="ok">OK</button></div></div>`}
 }
-function buddy(m,txt){$('buddy').innerHTML=parrot(m);$('bubble').textContent=txt}
-function startTimer(sec){stopTimer();$('timer').hidden=!sec;$('tleft').hidden=!sec;if(!sec)return;
- const end=Date.now()+sec*1000;$('timer').classList.remove('warn');
- const up=()=>{const left=Math.max(0,end-Date.now());$('tbar').style.width=(left/sec/10)+'%';$('tleft').innerHTML=icon('i-clock',22)+` ${Math.ceil(left/1000)} Sek.`;$('timer').classList.toggle('warn',left<6000);if(left<=0){stopTimer();answer(null,true)}};
+let bud=['',()=>T.cheer[0]];
+function buddy(m,f){if(f)bud=[m,f];$('buddy').innerHTML=parrot(bud[0]);$('bubble').textContent=bud[1]()}
+let tEnd=0,tSec=0,tLeft=0;
+function paintLeft(){$('tleft').innerHTML=icon('i-clock',22)+' '+T.sec(tLeft)}
+function startTimer(sec,left0){stopTimer();$('timer').hidden=!sec;$('tleft').hidden=!sec;if(!sec)return;
+ const end=tEnd=Date.now()+(left0===undefined?sec*1000:left0);tSec=sec;$('timer').classList.remove('warn');
+ const up=()=>{const left=Math.max(0,end-Date.now());$('tbar').style.width=(left/sec/10)+'%';tLeft=Math.ceil(left/1000);paintLeft();$('timer').classList.toggle('warn',left<6000);if(left<=0){stopTimer();answer(null,true)}};
  up();tick=setInterval(up,200)}
 function stopTimer(){clearInterval(tick);tick=null}
 
-function answer(v,timeout){
- if(!R||R.locked)return;R.locked=true;stopTimer();
- const q=R.qs[R.i],ok=!timeout&&String(v)===String(q.ans),fb=$('fb');
+let FB=null; /* the last answer, kept so its feedback can be shown again in another language */
+function markAns(){
+ const {q,v,timeout}=FB;
  document.querySelectorAll('.ch').forEach(b=>{b.disabled=true;if(b.dataset.v===String(q.ans))b.classList.add('right');else if(!timeout&&b.dataset.v==String(v))b.classList.add('wrong')});
  document.querySelectorAll('.pad button').forEach(b=>b.disabled=true);
+}
+function paintFb(){
+ const {q,ok,timeout,bonus}=FB,fb=$('fb'),nextTxt=R.i>=R.qs.length?T.toResult:T.next;
+ if(ok){
+  const [ea,eb,ec]=eqOf(q);
+  fb.className='fb good on';fb.innerHTML=LV[R.level-1].train?`<h3>${T.right}</h3><p class="eqbig talk">${ea} × ${eb} = ${ec}</p><p><button class="say" data-act="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/></svg> ${T.hear}</button></p>`:`<h3>${T.right} ${q.mode==='input'?`${q.plain} = ${q.ans}`:''}</h3>`;fb.innerHTML+=`<p>${T.got10}</p>${bonus?`<p><span class="toast">${icon('i-fire',22)} ${T.bonus(R.streak,bonus)}</span></p>`:''}<div class="row"><span></span><button class="big sea" data-act="next">${nextTxt}</button></div>`;
+ }else{
+  fb.className='fb bad on';fb.innerHTML=`<h3>${timeout?T.timeUp:T.notQuite} ${T.solution(q.ans)}</h3>${explain(q)}<p>${T.noLoss}</p><div class="row"><span></span><button class="big sea" data-act="next">${nextTxt}</button></div>`;
+ }
+}
+function answer(v,timeout){
+ if(!R||R.locked)return;R.locked=true;stopTimer();
+ const q=R.qs[R.i],ok=!timeout&&String(v)===String(q.ans),fb=$('fb'),k=rnd(0,4);let bonus=0;
  R.i++;
- const last=R.i>=R.qs.length,nextTxt=last?'Zum Ergebnis':'Weiter';
  if(ok){
   R.correct++;R.streak++;R.bestStreak=Math.max(R.bestStreak,R.streak);
-  const bonus=R.streak>=5?10:R.streak>=3?5:0;R.coins+=10+bonus;$('rcoins').textContent=R.coins;
-  sOk();buddy('happy',['Super!','Toll gemacht!','Richtig!','Klasse!','Spitze!'][rnd(0,4)]);
+  bonus=R.streak>=5?10:R.streak>=3?5:0;R.coins+=10+bonus;$('rcoins').textContent=R.coins;
+  sOk();buddy('happy',()=>T.praise[k]);
   const f=document.createElement('div');f.className='float';f.innerHTML=icon('i-coin',34)+'+'+(10+bonus);$('qcard').appendChild(f);setTimeout(()=>f.remove(),1200);
-  const tr=LV[R.level-1].train,[ea,eb,ec]=eqOf(q);
-  fb.className='fb good on';fb.innerHTML=tr?`<h3>Richtig!</h3><p class="eqbig talk">${ea} × ${eb} = ${ec}</p><p><button class="say" data-act="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8"/></svg> Noch einmal hören</button></p>`:`<h3>Richtig! ${q.mode==='input'?`${q.plain} = ${q.ans}`:''}</h3>`;fb.innerHTML+=`<p>Du bekommst 10 Goldmünzen.</p>${bonus?`<p><span class="toast">${icon('i-fire',22)} ${R.streak} richtig hintereinander: +${bonus} Bonus-Münzen!</span></p>`:''}<div class="row"><span></span><button class="big sea" data-act="next">${nextTxt}</button></div>`;
-  if(tr&&!S.mute&&SY){const myI=R.i;setTimeout(()=>{if(R&&R.i===myI&&cur==='play')sayEq(q)},450)}
+  if(LV[R.level-1].train&&!S.mute&&SY){const myI=R.i;setTimeout(()=>{if(R&&R.i===myI&&cur==='play')sayEq(q)},450)}
  }else{
   R.wrong++;R.streak=0;R.wrongList.push({f:q.type==='pair'?`${q.ans} = ${q.c}`:q.type==='miss'?`${q.a} × ${q.b} = ${q.a*q.b}`:`${q.type==='word'?`${q.a} × ${q.b}`:q.plain} = ${q.ans}`});
-  sBad();buddy('sad',timeout?'Die Zeit ist um. Macht nichts!':'Fast! Schau mal her.');
-  fb.className='fb bad on';fb.innerHTML=`<h3>${timeout?'Die Zeit ist um!':'Nicht ganz.'} Die Lösung ist ${q.ans}.</h3>${explain(q)}<p>Keine Sorge, du verlierst keine Münzen.</p><div class="row"><span></span><button class="big sea" data-act="next">${nextTxt}</button></div>`;
+  sBad();buddy('sad',()=>timeout?T.sadTime:T.sad);
  }
+ FB={q,v,ok,timeout,bonus};markAns();paintFb();
  saveRound();
  setTimeout(()=>{const b=fb.querySelector('button');b&&b.focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'})},50);
 }
 function next(){clearTimeout(auto);if(!R||cur!=='play')return;if(R.i>=R.qs.length)finish();else renderQ()}
 
+let RES=null;
+function paintResult(){
+ const {done,n,pct,stars,newly}=RES,L=LV[done.level-1];
+ $('rok').textContent=done.correct;$('rbad').textContent=done.wrong;$('rcoin').textContent=done.coins;$('rtime').textContent=fmt(done.elapsed);
+ $('rstars').innerHTML=[0,1,2].map(i=>`<svg class="${i<stars?'on':''}" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-star${i<stars?'':'0'}"/></svg>`).join('');
+ $('rstars').setAttribute('aria-label',T.starsA(stars));
+ const passed=pct>=.7;
+ $('chestart').innerHTML=chestSVG(passed);
+ if(passed&&done.level===3){$('rtitle').textContent=T.foundT;$('rlead').textContent=T.foundP(done.correct,n)}
+ else if(passed&&L.train){$('rtitle').textContent=stars===3?T.perfect:T.trainDone;$('rlead').textContent=`${T.score(done.correct,n)} ${stars===3?T.knowRow(L.tables):T.all3}`}
+ else if(passed){$('rtitle').textContent=stars===3?T.perfect:T.levelDone;$('rlead').textContent=`${T.score(done.correct,n)} ${newly?T.fogGone(LV[done.level].name):T.waiting(LV[done.level].name)}`}
+ else{$('rtitle').textContent=T.fought;$('rlead').textContent=`${T.score(done.correct,n)} ${L.train?T.needStar(Math.ceil(n*.7)):T.needLevel(Math.ceil(n*.7))} ${T.keepOn}`}
+ $('nextlv').hidden=!(passed&&done.level<3);$('nextlv').dataset.lv=done.level+1;
+ $('again').dataset.lv=done.level;
+ $('review').hidden=!done.wrongList.length;
+ $('rlist').innerHTML=done.wrongList.map(w=>`<li>${w.f||(w.p+' = '+w.a)}</li>`).join('');
+}
 function finish(){
  R.elapsed=elapsed();R.seg=0;
  const L=LV[R.level-1],n=R.qs.length,pct=R.correct/n,stars=pct>=.95?3:pct>=.85?2:pct>=.7?1:0;
@@ -805,22 +1048,11 @@ function finish(){
  const newly=pct>=.7&&R.level<3&&S.unlocked<R.level+1;
  if(pct>=.7&&R.level<3)S.unlocked=Math.max(S.unlocked,R.level+1);
  const done=R;S.round=null;persist();R=null;
- show('result');
- $('rok').textContent=done.correct;$('rbad').textContent=done.wrong;$('rcoin').textContent=done.coins;$('rtime').textContent=fmt(done.elapsed);
- $('rstars').innerHTML=[0,1,2].map(i=>`<svg class="${i<stars?'on':''}" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-star${i<stars?'':'0'}"/></svg>`).join('');
- $('rstars').setAttribute('aria-label',`${stars} von 3 Sternen`);
+ RES={done,n,pct,stars,newly};
+ show('result');paintResult();
  const passed=pct>=.7;
- $('chestart').innerHTML=chestSVG(passed);
- if(passed&&done.level===3){$('rtitle').textContent='Du hast den Schatz gefunden!';$('rlead').textContent=`Fantastisch! Du hast ${done.correct} von ${n} Aufgaben richtig gelöst. Du bist ein echter Einmaleins-Pirat!`}
- else if(passed&&L.train){$('rtitle').textContent=stars===3?'Perfekt gemacht!':'Training geschafft!';$('rlead').textContent=`${done.correct} von ${n} richtig. ${stars===3?`Du kennst ${L.tables.length>1?'diese Reihen':'die '+L.tables[0]+'er-Reihe'} super!`:'Spiele noch einmal und sammle alle drei Sterne!'}`}
- else if(passed){$('rtitle').textContent=stars===3?'Perfekt gemacht!':'Level geschafft!';$('rlead').textContent=`${done.correct} von ${n} richtig. ${newly?`Der Nebel ist weg: ${LV[done.level].name} ist jetzt offen!`:`${LV[done.level].name} wartet auf dich.`}`}
- else{$('rtitle').textContent='Gut gekämpft!';$('rlead').textContent=`${done.correct} von ${n} richtig. ${L.train?`Für einen Stern brauchst du ${Math.ceil(n*.7)} richtige Antworten.`:`Für das nächste Level brauchst du ${Math.ceil(n*.7)} richtige Antworten.`} Übe noch ein bisschen, du schaffst das!`}
- $('nextlv').hidden=!(passed&&done.level<3);$('nextlv').dataset.lv=done.level+1;
- $('again').dataset.lv=done.level;
- $('review').hidden=!done.wrongList.length;
- $('rlist').innerHTML=done.wrongList.map(w=>`<li>${w.f||(w.p+' = '+w.a)}</li>`).join('');
  if(passed){sWin();confetti()}
- if(stickerHint())setTimeout(()=>{if(cur==='result')dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">Du hast ${bal()} Goldmünzen!</h2><p>Damit kannst du dir jetzt Sticker kaufen und dein Bild weitermachen.</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="shop">Sticker kaufen</button><button class="big ghost" data-act="close">Später</button></div></div>`)},passed?1600:700);
+ if(stickerHint())setTimeout(()=>{if(cur==='result')dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.haveT(bal())}</h2><p>${T.haveP}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="shop">${T.buySt}</button><button class="big ghost" data-act="close">${T.later}</button></div></div>`)},passed?1600:700);
 }
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='conf';const col=['#ffc928','#ff5a4e','#22a356','#0a8fb5','#8a5cc4'];
  c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${rnd(0,100)}%;background:${col[i%5]};animation-delay:${Math.random()*0.8}s;animation-duration:${2+Math.random()*1.5}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
@@ -829,15 +1061,16 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-lv].zone,.slot');if(!t)return;
  if(t.classList.contains('ch'))return answer(t.dataset.v);
- if(t.dataset.d){const d=t.dataset.d;if(d==='ok'){if(typed)answer(typed)}else if(d==='del')typed=typed.slice(0,-1);else if(typed.length<4)typed=(typed==='0'?'':typed)+d;const ds=$('disp');if(ds){ds.textContent=typed||'Tippe deine Antwort';ds.classList.toggle('empty',!typed)}return}
+ if(t.dataset.d){const d=t.dataset.d;if(d==='ok'){if(typed)answer(typed)}else if(d==='del')typed=typed.slice(0,-1);else if(typed.length<4)typed=(typed==='0'?'':typed)+d;const ds=$('disp');if(ds){ds.textContent=typed||T.typeAns;ds.classList.toggle('empty',!typed)}return}
  const act=t.dataset.act;
  if(act==='shop'){closeDlg();return show('shop')}
  if(act==='map'){closeDlg();return show('map')}
  if(act==='train'){closeDlg();show('map');const tr=$('trains');tr&&tr.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(act==='buyst')return buySticker(t.dataset.id);
- if(act==='scene'){curScene=+t.dataset.i;renderShop();$('smsg').textContent='Tippe auf einen Sticker, um ihn zu kaufen.';return}
+ if(act==='scene'){curScene=+t.dataset.i;renderShop();smsg(()=>T.tapSticker);return}
  if(act==='next'){try{SY&&SY.cancel()}catch(e){}return next()}
  if(act==='say'){clearTimeout(auto);const q=R&&R.qs[R.i-1];if(q){const e=document.querySelector('.eqbig');if(e){e.classList.remove('talk');void e.offsetWidth;e.classList.add('talk')}sayEq(q)}return}
+ if(act==='lang'){const l=t.dataset.l;setLang(l);closeDlg();if(t.classList.contains('lgb')){const b=$('langs').querySelector('.on');b&&b.focus()}else $('langbtn').focus();return}
  if(act==='close')return closeDlg();
  if(act==='start')return startRound(+t.dataset.lv);
  if(act==='open'){closeDlg();return openLevel(+t.dataset.lv)}
@@ -856,10 +1089,11 @@ document.addEventListener('keydown',e=>{
 });
 $('go').onclick=()=>{S.started=true;persist();show('map')};
 $('back').onclick=()=>{renderStart();show('start')};
+$('langbtn').onclick=langDialog;
 $('home').onclick=()=>show('map');
 $('shopbtn').onclick=()=>show('shop');
 $('brand').onclick=()=>{renderStart();show('start')};
-$('reset').onclick=()=>dialog('<h2 id="dtitle">Neu beginnen?</h2><p>Alle Münzen, Sterne und offenen Inselteile werden gelöscht.</p><div class="btns"><button class="big ghost" data-act="close">Nein, behalten</button><button class="big" data-act="doreset">Ja, löschen</button></div>');
+$('reset').onclick=()=>dialog(`<h2 id="dtitle">${T.resetT}</h2><p>${T.resetP}</p><div class="btns"><button class="big ghost" data-act="close">${T.resetNo}</button><button class="big" data-act="doreset">${T.resetYes}</button></div>`);
 $('snd').onclick=()=>{S.mute=!S.mute;persist();sndIcon();if(S.mute)try{SY&&SY.cancel()}catch(e){}};
 $('resumeBtn').onclick=()=>{if(S.round){R=Object.assign({},S.round,{seg:0,locked:false});enterPlay()}};
 $('again').onclick=e=>{const lv=+e.currentTarget.dataset.lv;R=null;startRound(lv)};
@@ -869,7 +1103,7 @@ $('dlg').onclick=e=>{if(e.target.id==='dlg')closeDlg()};
 document.addEventListener('visibilitychange',()=>{if(cur==='play'&&R){if(document.hidden){pauseClock()}else if(!R.seg){R.seg=Date.now()}}});
 
 function start(data){
- load();sndIcon();renderStart();
+ load();useLang(firstLang());sndIcon();renderStart();
  if(data&&data.R){R=data.R;S.round=R;enterPlay();return}
  show(S.started?'map':'start');
 }
