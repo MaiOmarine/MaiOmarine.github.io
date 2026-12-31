@@ -19,7 +19,7 @@
 --sea1:light-dark(#4fd3ee,#14507a);--sea2:light-dark(#0a8fc4,#0a2f52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html{height:100%}
 [hidden]{display:none!important}
 html{background:var(--bg2)}
 body{margin:0;min-height:100%;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100vh,var(--bg2) 100%);color:var(--ink);font:17px/1.5 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
@@ -230,6 +230,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .dlg ul{padding-left:20px;margin:10px 0}
 .tog{display:flex;align-items:center;gap:12px;background:var(--panel2);border-radius:18px;padding:12px 14px;margin:12px 0;font-weight:800;cursor:pointer;min-height:44px}
 .tog input{width:28px;height:28px;accent-color:var(--green)}
+
+.albumtop{scroll-margin-top:76px}
 
 /* language */
 .lgd{display:block;width:100%;min-height:62px;margin-top:12px;border-radius:18px;background:var(--panel2);color:var(--ink);font:800 24px/1 "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.14)}
@@ -1034,7 +1036,7 @@ document.addEventListener('click',e=>{
  if(act==='map'){closeDlg();return show('map')}
  if(act==='train'){closeDlg();show('map');const tr=$('trains');tr&&tr.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(act==='buyst')return buySticker(t.dataset.id);
- if(act==='scene'){curScene=+t.dataset.i;renderShop();smsg(()=>T.tapSticker);return}
+ if(act==='scene'){curScene=+t.dataset.i;renderShop();smsg(()=>T.tapSticker);document.querySelector('.albumtop').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
  if(act==='next'){try{SY&&SY.cancel()}catch(e){}return next()}
  if(act==='say'){clearTimeout(auto);const q=R&&R.qs[R.i-1];if(q){const e=document.querySelector('.eqbig');if(e){e.classList.remove('talk');void e.offsetWidth;e.classList.add('talk')}sayEq(q)}return}
  if(act==='lang'){const l=t.dataset.l;setLang(l);closeDlg();$('langbtn').focus();return}
