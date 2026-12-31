@@ -259,7 +259,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
   <div class="pill" title="Dein Schatz" data-tt="treasure"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-coin"/></svg><span id="total">0</span></div>
   <button class="ibtn" id="snd" aria-label="Ton an oder aus" data-ta="sndA"></button>
   <button class="ibtn" id="langbtn" aria-label="Sprache wählen" data-ta="langT"><span id="lgcode">DE</span></button>
-  <button class="stbtn" id="shopbtn" aria-label="Stickeralbum öffnen" data-ta="albumA"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M6 6h22l6 6v22H6z" fill="#fff" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M28 6v6h6" fill="#ffd0cc" stroke="#e8352b" stroke-width="3" stroke-linejoin="round"/><path d="M20 12l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#ffc928" stroke="#c98a00" stroke-width="1.5"/></svg><span data-t="sticker">Sticker</span></button>
+  <button class="stbtn" id="shopbtn" aria-label="Stickeralbum öffnen" data-ta="albumA"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><rect x="9" y="4" width="28" height="30" rx="5" fill="#ffe9b8" stroke="#7a4a1e" stroke-width="2.5" transform="rotate(8 23 19)"/><rect x="4" y="5" width="29" height="31" rx="5" fill="#fff" stroke="#7a4a1e" stroke-width="2.5"/><use href="#i-star" transform="translate(5.3 7.300) scale(.66)"/></svg><span data-t="sticker">Sticker</span></button>
   <button class="ibtn" id="home" aria-label="Zur Karte" data-ta="toMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></button>
 </div></header>
 
@@ -272,7 +272,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
     <image id="i-star0" x="1" y="1.6" width="38" height="36.9" href="img/star0.webp"/>
     <image id="i-chest" x="1" y="4.1" width="38" height="31.8" href="img/chest.webp"/>
     <image id="i-scene" width="424" height="289.8" href="img/scene.webp"/>
-    <g id="i-coin"><circle cx="20" cy="22" r="17" fill="#b87800"/><circle cx="20" cy="19.5" r="17" fill="#ffc928"/><circle cx="20" cy="19.5" r="12" fill="none" stroke="#e09f00" stroke-width="2.5"/><path d="M20 11.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4-3.9-3.8 5.4-.8z" fill="#e09f00"/><ellipse cx="13" cy="11" rx="4" ry="2.4" fill="#fff6c2" transform="rotate(-35 13 11)"/></g>
+    <image id="i-coin" x="1" y="1" width="38" height="38" href="img/coin.webp"/>
     <g id="i-lock"><rect x="7" y="17" width="26" height="20" rx="4" fill="#5b6672"/><path d="M12 17v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#5b6672" stroke-width="4"/><circle cx="20" cy="26" r="3" fill="#fff"/></g>
     <image id="i-fire" x="6.9" y="1.0" width="26.2" height="38.0" href="img/fire.webp"/>
     <g id="i-clock"><circle cx="20" cy="21" r="15" fill="#fff" stroke="#0a8fb5" stroke-width="4"/><path d="M20 12v9l6 4" stroke="#1d2b3a" stroke-width="3" fill="none" stroke-linecap="round"/></g>
@@ -873,7 +873,7 @@ function renderShop(){
 }
 function buySticker(id){const sc=SCENES[curScene],t=sc.st.find(x=>x.id===id);if(!t||owned(id))return;
  if(bal()<t.p){const need=t.p-bal();sBad();smsg(()=>T.shortMsg(t.n,need));
-  dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.moreT}</h2><p>${T.moreP(t.n,need)}</p><p>${T.moreP2}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="map">${T.toTreasureMap}</button><button class="big sea" data-act="train">${T.practise}</button><button class="big ghost" data-act="close">${T.backAlbum}</button></div></div>`);return}
+  dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="110" height="110" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.moreT}</h2><p>${T.moreP(t.n,need)}</p><p>${T.moreP2}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="map">${T.toTreasureMap}</button><button class="big sea" data-act="train">${T.practise}</button><button class="big ghost" data-act="close">${T.backAlbum}</button></div></div>`);return}
  S.stickers=(S.stickers||[]).concat(id);S.spent=(S.spent||0)+t.p;persist();justGot=id;$('total').textContent=bal();
  const done=sceneDone(sc);
  if(done){sWin();confetti();smsg(()=>T.doneMsg)}else{sOk();smsg(()=>T.glued(t.n))}
@@ -1003,7 +1003,7 @@ function finish(){
  show('result');paintResult();
  const passed=pct>=.7;
  if(passed){sWin();confetti()}
- if(stickerHint())setTimeout(()=>{if(cur==='result')dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="90" height="90" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.haveT(bal())}</h2><p>${T.haveP}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="shop">${T.buySt}</button><button class="big ghost" data-act="close">${T.later}</button></div></div>`)},passed?1600:700);
+ if(stickerHint())setTimeout(()=>{if(cur==='result')dialog(`<div style="text-align:center"><svg viewBox="0 0 40 40" width="110" height="110" aria-hidden="true"><use href="#i-coin"/></svg><h2 id="dtitle">${T.haveT(bal())}</h2><p>${T.haveP}</p><div class="btns" style="justify-content:center"><button class="big gold" data-act="shop">${T.buySt}</button><button class="big ghost" data-act="close">${T.later}</button></div></div>`)},passed?1600:700);
 }
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('div');c.className='conf';const col=['#ffc928','#ff5a4e','#22a356','#0a8fb5','#8a5cc4'];
  c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${rnd(0,100)}%;background:${col[i%5]};animation-delay:${Math.random()*0.8}s;animation-duration:${2+Math.random()*1.5}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}
