@@ -53,22 +53,34 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .card{background:var(--panel);border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
 
 /* start */
-.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);text-align:center;min-height:calc(100vh - 124px);min-height:calc(100svh - 124px);padding:10px 0}
-.hero h1{font-size:clamp(34px,min(9vw,8vh),64px);color:#fff;text-shadow:0 4px 0 #075f80}
-.hero .sub{font:800 clamp(18px,min(5vw,3.6vh),28px)/1.1 "Baloo 2",sans-serif;color:var(--gold);text-shadow:0 2px 0 #7a4a1e;margin:4px 0 0}
-.heroart{width:min(100%,calc((100vh - 345px)*1.46));width:min(100%,calc((100svh - 345px)*1.46));min-width:130px}
-.heroart svg{width:100%;height:auto;display:block}
-.herogo{display:flex;gap:14px;align-items:stretch;justify-content:center;max-width:100%}
-.herogo #go{min-height:72px;font-size:clamp(21px,5.6vw,28px);flex:0 1 auto}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;min-height:calc(100vh - 124px);min-height:calc(100svh - 124px);padding:8px 0}
+.hero h1{font-size:clamp(38px,min(12.5vw,11vh),84px);line-height:.95;color:#ffd25a;background:linear-gradient(#fff3b8 12%,#ffcf4a 48%,#e39a1c 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5a3312) drop-shadow(0 6px 14px rgba(0,0,0,.45));padding:.08em 0}
+.hero .sub{font:800 clamp(17px,min(4.6vw,3.6vh),26px)/1.15 "Baloo 2",sans-serif;color:#f6e3b8;margin:4px 0 0}
+.heroart{--w:min(100vw,calc((100vh - 318px)*1.46));--w:min(100vw,calc((100svh - 318px)*1.46));width:var(--w);margin:0 calc((100% - var(--w))/2)}
+.heroart svg{width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 94%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 94%,transparent);mask-composite:intersect}
+.herogo{display:flex;gap:14px;align-items:center;justify-content:center;width:100%}
+.herogo button{border:4px solid #6b3d17;font-family:"Baloo 2",sans-serif;font-weight:800}
+.herogo #go{flex:0 1 380px;min-height:78px;padding:8px 14px;border-radius:24px;font-size:clamp(20px,5.5vw,29px);color:#4a2608;background:linear-gradient(#ffe58a,#ffc933 45%,#eda11f);box-shadow:inset 0 3px 0 #fff4c4,inset 0 -5px 0 #c97f12,0 6px 0 #3d210b,0 0 18px rgba(255,196,60,.35)}
 .herogo #go svg{flex:none}
-.herogo #ask{flex:none;width:72px;padding:0;font-size:42px}
-#s-start{padding:0}
+.herogo #ask{flex:none;width:78px;height:78px;min-height:0;padding:0;border-radius:50%;border-color:#e6ab2e;font-size:44px;line-height:1;color:#ffe08a;background:radial-gradient(circle at 40% 30%,#9a5f2c,#6b3d17 70%);box-shadow:inset 0 0 0 3px #4a2608,0 6px 0 #3d210b}
+.herogo button:active{transform:translateY(4px)}
+#s-start{padding:0;position:relative;isolation:isolate;overflow:hidden}
+html:has(#s-start.on),body:has(#s-start.on){background:#142640}
+/* the night sky continues the colours at the edges of the picture, so no frame shows */
+.heroart{position:relative}
+.heroart:before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:-100vh;bottom:-100vh;background:linear-gradient(#0c1426 0,#0e1629 100vh,#0e1729 calc(100vh + (100% - 200vh)*.25),#122030 calc(100vh + (100% - 200vh)*.5),#182940 calc(100vh + (100% - 200vh)*.78),#142640 calc(100% - 100vh),#142640 100%)}
+.hero{background:radial-gradient(circle at 7% 3%,#ffe9a8 0 1.5px,transparent 2.5px),radial-gradient(circle at 93% 5%,#ffe9a8 0 2px,transparent 3px),radial-gradient(circle at 52% 2%,#cfe3ff 0 1px,transparent 2px),radial-gradient(circle at 3% 27%,#cfe3ff 0 1px,transparent 2px),radial-gradient(circle at 97% 25%,#ffe9a8 0 1.5px,transparent 2.5px),radial-gradient(circle at 76% 1.5%,#cfe3ff 0 1px,transparent 2px),radial-gradient(circle at 26% 4%,#cfe3ff 0 1px,transparent 2px)}
 body:has(#s-start.on) footer{height:60px;padding:0 16px 0 150px!important;display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.25}
-.howcard .link{color:var(--ink);margin-top:10px}
 body:has(.dlg.on) #mo-back{display:none}
-@media(orientation:landscape) and (max-height:520px){
- .hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:28px;align-content:center;text-align:left}
- .heroart{grid-row:1/3;width:calc((100svh - 160px)*1.46);max-width:44vw}.herogo{justify-content:flex-start}}
+/* wide screens: the picture on the left, title and buttons beside it */
+@media(min-aspect-ratio:11/10){
+ #s-start .wrap{max-width:1360px}
+ .hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:clamp(14px,2.5vw,40px);row-gap:clamp(12px,5vh,44px);align-content:center;justify-content:center}
+ .hero>div:first-child{align-self:end}
+ .hero h1{font-size:clamp(34px,min(5.6vw,15vh),84px)}
+ .heroart{grid-column:1;grid-row:1/3;--w:min(56vw,calc((100vh - 146px)*1.46));--w:min(56vw,calc((100svh - 146px)*1.46));margin:0 0 0 -2vw}
+ .herogo{align-self:start}.herogo #go{font-size:clamp(20px,2.3vw,29px)}}
 /* how to play: pictures first, very few words */
 .how{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 16px;padding:0!important;list-style:none}
 .how li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border-radius:18px;background:light-dark(#e8f6fb,#12344f);text-align:center;font:800 16px/1.15 "Baloo 2",sans-serif}
@@ -317,7 +329,7 @@ body:has(.dlg.on) #mo-back{display:none}
     <div><h1 data-t="title">Die Schatzinsel</h1><p class="sub" data-t="sub">Das große Einmaleins-Abenteuer</p></div>
     <div class="heroart" id="heroart"></div>
     <div class="herogo">
-      <button class="big green" id="go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500a1 1 0 0 0-1.500.9z" fill="#fff"/></svg><span data-t="go">Abenteuer starten!</span></button>
+      <button class="big green" id="go"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.800l-14-8.500a1 1 0 0 0-1.500.9z" fill="currentColor"/></svg><span data-t="go">Abenteuer starten!</span></button>
       <button class="big gold" id="ask" aria-label="Anleitung" data-ta="howto">?</button>
     </div>
   </div>
@@ -755,7 +767,7 @@ function fmt(ms){const s=Math.round(ms/1000),m=Math.floor(s/60);return T.fmt(m,s
 function renderStart(){$('heroart').innerHTML=sceneSVG('0 0 424 289.8')}
 function howDialog(){
  const pics=[`3 × 4 = <em>12</em>`,`${icon('i-coin',50)}+10`,`${icon('i-fire',50)}+${icon('i-coin',34)}`,`${icon('i-star',50)}7/10`,`<img src="img/st-schiff.webp" alt="">`,icon('i-chest',60)];
- dialog(`<div class="howhead"><h2 id="dtitle">${T.howto}</h2><button class="howx" data-act="close" aria-label="${T.closeA}">✕</button></div><ol class="how">${pics.map((p,i)=>`<li><i aria-hidden="true">${p}</i>${T.how[i]}</li>`).join('')}</ol><button class="big green" data-act="letsgo">${T.howGo}</button>${S.started||S.total>0?`<div><button class="link" data-act="reset">${T.reset}</button></div>`:''}`);
+ dialog(`<div class="howhead"><h2 id="dtitle">${T.howto}</h2><button class="howx" data-act="close" aria-label="${T.closeA}">✕</button></div><ol class="how">${pics.map((p,i)=>`<li><i aria-hidden="true">${p}</i>${T.how[i]}</li>`).join('')}</ol><button class="big gold" data-act="letsgo">${T.howGo}</button>${S.started||S.total>0?`<div><button class="link" data-act="reset">${T.reset}</button></div>`:''}`);
  $('dcard').classList.add('howcard')}
 function resetDialog(){dialog(`<h2 id="dtitle">${T.resetT}</h2><p>${T.resetP}</p><div class="btns"><button class="big ghost" data-act="close">${T.resetNo}</button><button class="big" data-act="doreset">${T.resetYes}</button></div>`)}
 
