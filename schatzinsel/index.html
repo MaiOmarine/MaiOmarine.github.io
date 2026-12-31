@@ -159,6 +159,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 .fb{margin-top:18px;border-radius:22px;padding:16px 18px;display:none}
 .fb.on{display:block;animation:pop .3s ease}
 .fb.good{background:var(--ok)}
+/* right answer: only shades of green, red is kept for mistakes */
+.fb.good h3,.fb.good .eqbig,.qcard:has(.fb.good) .qtext .q{color:light-dark(#14803c,#6be39a)}
+.fb.good button:focus-visible{outline-color:#22a356}
 .fb.bad{background:var(--bad)}
 .fb h3{font-size:28px;margin-bottom:6px}
 .fb p{margin:6px 0}
@@ -187,7 +190,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--coral);out
 @keyframes talk{50%{transform:scale(1.08)}}
 .say{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:14px;background:var(--panel);font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .say svg{width:22px;height:22px}
-.toast{display:inline-flex;align-items:center;gap:6px;background:var(--coral);color:#fff;border-radius:99px;padding:4px 14px;font-weight:800}
+.toast{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#1f8f4a,#14703a);color:#fff;border-radius:99px;padding:4px 14px;font-weight:800}
 
 /* result */
 .res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
