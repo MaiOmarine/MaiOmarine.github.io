@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mai Omarine · Portfolio</title>
-<meta name="claude:search" content="A personal UI/UX designer portfolio website with an intro, project cards, an about section and contact. Visitors browse design projects and open them, starting with a treasure-island multiplication game. Bold black, white and amber-yellow resume style with a yellow side navigation strip on a light grey textured ground.">
+<meta name="claude:search" content="A personal UI/UX designer portfolio website with an intro, project cards, an about section and contact. Visitors browse design projects and open them, including a hedgehog multiplication game. Bold black, white and amber-yellow resume style with a yellow side navigation strip on a light grey textured ground.">
 <meta name="description" content="Portfolio of Mai, UI/UX designer: simple, useful apps for everyday problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,17 @@ footer{padding-bottom:76px}
 @media(max-width:560px){.gal{gap:8px}.gal figcaption{font-size:9px;letter-spacing:.04em;left:7px;bottom:6px}}
 @media (prefers-reduced-motion:reduce){.marq .trk{animation:none}.marq{transform:none}}
 
+/* more projects */
+.more{margin-top:44px;text-align:center}
+.more summary{display:inline-flex;align-items:center;gap:10px;list-style:none;cursor:pointer}
+.more summary::-webkit-details-marker{display:none}
+.more summary:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.more[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.more .grid{margin-top:28px;text-align:left}
+.more .thumb{overflow:hidden;aspect-ratio:800/547}.more .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.more .two{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:auto}
+.more .go{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:3px;text-underline-offset:5px}
+
 /* contact cards */
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:840px;margin:0 auto;text-align:left}
 .cc{position:relative;display:flex;align-items:center;gap:14px;min-height:84px;padding:16px 18px;background:var(--w);border:2px solid var(--k);color:var(--k);text-decoration:none;box-shadow:5px 5px 0 var(--k);transition:transform .2s,box-shadow .2s,background .2s}
@@ -242,16 +253,31 @@ a.cc:hover .ci,.cc.mail:hover .ci{transform:rotate(-10deg) scale(1.08)}
       </div>
     </article>
     <article class="feat">
-      <a class="pic" href="case-study/schatzinsel.html"><img src="case-study/img/thumb-schatzinsel.jpg" alt="Die Schatzinsel treasure map screen" width="800" height="547"></a>
+      <a class="pic" href="case-study/mal-igel.html"><img src="case-study/img/thumb-mal-igel.jpg" alt="Mal-Igel start screen: a hedgehog holding an apple in an autumn forest" width="800" height="547" loading="lazy"></a>
       <div class="info">
-        <span class="kind">Learning game · Kids UX</span>
-        <h3>Die Schatzinsel</h3>
-        <p>A treasure-island adventure that turns times-table practice into a game for 8–9 year-olds: mistakes become small lessons, and coins fill a sticker album.</p>
-        <span class="tags"><span class="tag">Game UI</span><span class="tag">Kids UX</span><span class="tag">Web app</span></span>
-        <div class="acts"><a class="btn" href="case-study/schatzinsel.html">Read case study</a><a class="btn line" href="schatzinsel/index.html">Play the game</a></div>
+        <span class="kind">Learning app · Kids UX</span>
+        <h3>Mal-Igel</h3>
+        <p>A flashcard app that helps children learn multiplication and division by heart: a friendly hedgehog reads every card aloud, and the hard ones come back until they stick.</p>
+        <span class="tags"><span class="tag">App design</span><span class="tag">Kids UX</span><span class="tag">4 languages</span></span>
+        <div class="acts"><a class="btn" href="case-study/mal-igel.html">Read case study</a><a class="btn line" href="mal-igel/index.html">Play the game</a></div>
       </div>
     </article>
   </div>
+  <details class="more">
+    <summary class="btn line">More projects</summary>
+    <div class="grid">
+      <article class="card">
+        <a class="thumb" href="case-study/schatzinsel.html"><img src="case-study/img/thumb-schatzinsel.jpg" alt="Die Schatzinsel treasure map screen" width="800" height="547" loading="lazy"></a>
+        <div class="body"><h3>Die Schatzinsel</h3><p>A treasure-island adventure that turns times-table practice into a game.</p>
+        <div class="two"><a class="go" href="case-study/schatzinsel.html">Case study</a><a class="go" href="schatzinsel/index.html">Play the game</a></div></div>
+      </article>
+      <article class="card">
+        <a class="thumb" href="plus-igel/index.html"><img src="case-study/img/thumb-plus-igel.jpg" alt="Plus-Igel start screen with the hedgehog holding a plus sign" width="800" height="547" loading="lazy"></a>
+        <div class="body"><h3>Plus-Igel</h3><p>Mal-Igel’s sibling: quick plus and minus in your head, from grade 1 to 6.</p>
+        <div class="two"><a class="go" href="plus-igel/index.html">Play the game</a></div></div>
+      </article>
+    </div>
+  </details>
 </div>
 
 <div class="sheet sec" id="about">
