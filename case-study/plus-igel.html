@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plus-Igel · Case study · Mai Omarine</title>
+<meta name="claude:search" content="A UX case study for a children's addition and subtraction app for school grades 1 to 6. It walks through the problem, the young users, key design decisions such as number lines and a speed measure, what changed from its sister app and the outcome, with screenshots and a link to play it. Black, white and amber-yellow portfolio style.">
+<meta name="description" content="UX case study: designing a plus and minus app that helps children in grades 1 to 6 calculate quickly in their heads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#f7b32b;--y2:#e09a12;--k:#111;--w:#fff;--soft:#555}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--k);font:16px/1.7 Montserrat,system-ui,sans-serif;background:#cfcfcf radial-gradient(circle at 20% 10%,#e6e6e6 0,transparent 45%);overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+.top{background:var(--y);padding:12px clamp(16px,4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top .logo{width:42px;height:42px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.sheet{background:var(--w);max-width:1000px;margin:32px auto;box-shadow:0 20px 40px -18px rgba(0,0,0,.45)}
+.hero{background:var(--k);color:var(--w);padding:clamp(28px,6vw,64px)}
+.kick{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px}
+.hero h1{font-size:clamp(38px,6vw,64px);margin:14px 0 10px}
+.hero h1 span{color:var(--y)}
+.hero p{color:#ccc;max-width:40em;margin:0 0 24px;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:#333;margin-top:28px}
+.facts div{background:var(--k);padding:14px 16px}
+.facts b{display:block;color:var(--y);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.facts span{font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;background:var(--y);color:var(--k);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:13px 26px;border-radius:99px;box-shadow:0 4px 0 var(--y2)}
+.btn.ghost{background:transparent;color:var(--w);border:2px solid var(--w);box-shadow:none}
+.shot{display:block;width:100%;height:auto;border-bottom:2px solid var(--k)}
+.sec{padding:clamp(24px,5vw,56px)}
+.sec+.sec{border-top:1px dashed #ccc}
+.sec h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:14px}
+.sec h2 small{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--y2);margin-bottom:6px}
+.sec p{color:#333;max-width:44em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.two img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.cards div{border-left:4px solid var(--y);padding:4px 0 4px 14px}
+.cards b{display:block;font-size:15px}
+.cards span{font-size:14px;color:var(--soft)}
+.dec{display:grid;gap:36px;margin-top:10px}
+.dec article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.dec article:nth-child(even) .pic{order:2}
+.dec .n{font-size:40px;font-weight:900;color:var(--y);line-height:1}
+.dec h3{font-size:22px;margin:4px 0 8px}
+.dec .pic img{width:100%;height:auto;border:2px solid var(--k);box-shadow:8px 8px 0 var(--y)}
+.it{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.it li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start;border-top:1px solid #eee;padding-top:14px}
+.it .tagk{background:var(--k);color:var(--y);font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;text-align:center}
+.it b{display:block}
+.it span{color:var(--soft);font-size:15px}
+.out{background:var(--y)}
+.out p{color:var(--k)}
+.out ul{margin:10px 0 0;padding-left:20px}
+footer{max-width:1000px;margin:0 auto 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#8c8c8c;padding:0 16px}
+@media(max-width:760px){.two,.dec article{grid-template-columns:minmax(0,1fr)}.dec article:nth-child(even) .pic{order:0}.it li{grid-template-columns:minmax(0,1fr);gap:6px}.it .tagk{justify-self:start}.sheet{margin:16px 8px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="Home">MO</a>
+  <nav><a href="../index.html#more">← All projects</a><a href="../plus-igel/index.html">Play the game</a></nav>
+</header>
+
+<article class="sheet">
+  <div class="hero">
+    <span class="kick">Case study · Learning app</span>
+    <h1>Plus-<span>Igel</span></h1>
+    <p>One app for plus and minus, from a first grader’s 3 + 4 to a sixth grader’s 5 − 9. I designed it to build fast mental maths by showing children an easy way to the answer, not only the answer itself.</p>
+    <div class="btns"><a class="btn" href="../plus-igel/index.html">Play the game</a></div>
+    <div class="facts">
+      <div><b>Role</b><span>UI &amp; UX design</span></div>
+      <div><b>Users</b><span>Primary school children, grades 1–6</span></div>
+      <div><b>Platform</b><span>Web app, designed for the phone first</span></div>
+      <div><b>Languages</b><span>German, Arabic, French and English</span></div>
+    </div>
+  </div>
+  <img class="shot" src="img/cover-plus-igel.jpg" alt="34 + 8 = 42, shown as a jump of 6 and a jump of 2 on a number line" width="1600" height="1094">
+
+  <section class="sec">
+    <h2><small>01 · The problem</small>Six grades, one skill</h2>
+    <div class="two">
+      <div>
+        <p>A times table has a clear end: 100 facts to learn. Plus and minus don’t. Nobody can memorise every sum, so children need two things: a few strategies that always work, and enough practice to use them quickly.</p>
+        <p><b>Goal:</b> one app that grows with the child from grade 1 to 6, and makes both the strategy and the speed visible.</p>
+      </div>
+      <img src="img/plus-grade.jpg" alt="First screen: the hedgehog asks which grade you are in, with six large buttons" width="1200" height="820">
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>02 · The users</small>Who I designed for</h2>
+    <div class="cards">
+      <div><b>Beginners</b><span>Grades 1 and 2 stay within 20 and 100, with pictures to count on.</span></div>
+      <div><b>Older children</b><span>Grades 3 to 6 move up to a million, then to decimals and numbers below zero.</span></div>
+      <div><b>Multilingual families</b><span>Text and voice switch together between four languages, and Arabic runs right to left.</span></div>
+      <div><b>Parents</b><span>They can pick the exact kind of sum to practise and see the latest test results.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>03 · Design decisions</small>What makes it work</h2>
+    <div class="dec">
+      <article>
+        <div class="pic"><img src="img/plus-topics.jpg" alt="Settings for grade 2: plus, minus or both, and four kinds of sums shown as examples" width="1200" height="820"></div>
+        <div><div class="n">1</div><h3>Examples instead of maths terms</h3><p>The app asks one question first: which grade are you in? After that, every kind of sum is shown as an example, such as 34 + 8 or 37 + 25. A child can recognise it from school without knowing its name.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/plus-dots.jpg" alt="Card 7 + 8 = 15 with two rows of dots in two colours" width="1200" height="820"></div>
+        <div><div class="n">2</div><h3>Pictures for the youngest</h3><p>In grade 1 the back of the card shows dots in rows of ten. In 7 + 8 the second colour first fills up the ten, then starts a new row, so the child sees why the answer is 15.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/igel-plus.jpg" alt="Card 34 + 8 = 42 with two jumps on a number line" width="1200" height="820"></div>
+        <div><div class="n">3</div><h3>An easy route on a number line</h3><p>From grade 2 the dots become jumps: 34 + 8 goes to 40 first, then on to 42. It is the same “fill up the ten” idea, drawn in a way that still works with big numbers.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/plus-below-zero.jpg" alt="Card 5 − 9 = −4 with jumps that pass through zero" width="1200" height="820"></div>
+        <div><div class="n">4</div><h3>The same picture up to grade 6</h3><p>The number line carries on into decimals and below zero. 5 − 9 stops at 0 and then goes on to −4, so a new topic starts with a picture the child already knows.</p></div>
+      </article>
+      <article>
+        <div class="pic"><img src="img/plus-result.jpg" alt="Test result: 9 of 10 correct and the average seconds per correct answer" width="1200" height="820"></div>
+        <div><div class="n">5</div><h3>Make speed visible, gently</h3><p>The timed quick test also shows the average seconds per correct answer, so a child can compare with their own last tests. Missed sums go on the practice list and come back more often.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><small>04 · From one app to two</small>What I kept and what I changed</h2>
+    <p>Plus-Igel grew out of <a href="mal-igel.html">Mal-Igel</a>, my multiplication and division app. I reused what already worked and redesigned what plus and minus needed:</p>
+    <ul class="it">
+      <li><span class="tagk">Kept</span><div><b>The cards and the rewards</b><span>Swipe right for “got it” and left for “again”, a practice list, and a puzzle after every round. A child who knows one app can use the other right away.</span></div></li>
+      <li><span class="tagk">Changed</span><div><b>Grades instead of tables</b><span>Times tables are chosen by number. Here the child chooses a grade, then plus, minus or both.</span></div></li>
+      <li><span class="tagk">Added</span><div><b>Strategy and speed</b><span>The dots, the number line and the average time per answer were designed for this app.</span></div></li>
+      <li><span class="tagk">Refined</span><div><b>A look of its own</b><span>Both apps moved to an autumn forest. Here the hedgehog holds a golden apple with a plus sign, so children can tell the two apart.</span></div></li>
+    </ul>
+  </section>
+
+  <section class="sec out">
+    <h2><small style="color:var(--k)">05 · Outcome</small>One app for six school years</h2>
+    <ul>
+      <li>Addition and subtraction for grades 1 to 6, with four kinds of sums in most grades</li>
+      <li>A picture of the strategy on the back of the cards</li>
+      <li>A timed quick test that shows accuracy and speed</li>
+      <li>Four languages, and progress saved in the browser with no sign-up</li>
+    </ul>
+    <p style="margin-top:16px"><b>Next steps:</b> watch children from different grades use it, check the voices on more devices, and add a profile for each child.</p>
+    <div class="btns" style="margin-top:20px"><a class="btn" style="background:var(--k);color:var(--y);box-shadow:none" href="../plus-igel/index.html">Play the game</a></div>
+  </section>
+</article>
+
+<footer><span>© 2026 Mai Omarine. All rights reserved.</span><a href="../index.html">maiomarine.github.io</a></footer>
+<script data-goatcounter="https://maiomarine.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+
